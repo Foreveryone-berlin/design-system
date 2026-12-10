@@ -24,6 +24,9 @@
       "guide": "Use the shared CSS, approved colours, typography, and brand rules.",
       "files": [
         "SKILL.md",
+        "assets/OFL.txt",
+        "assets/Outfit.ttf",
+        "assets/README.md",
         "heading-size.mjs"
       ]
     },

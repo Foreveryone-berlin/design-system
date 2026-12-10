@@ -10,8 +10,10 @@ Follow these rules when writing or editing UI.
    `css/custom-properties.css` (`var(--*)`) and resolve names from `spec/tokens.json`
    (or the local `tokens.json` next to these skills).
 2. **Digital surface only on the web.** Never use `surface: "print"` tokens
-   (`--font-family-accent`, `--color-print-*`, `--color-doc-*`). Filson Pro is digital;
-   Young Serif is print only.
+   (`--font-family-accent`, `--color-print-*`, `--color-doc-*`). Prefer licensed Filson Pro;
+   when unavailable load Outfit from `fe-core/assets/Outfit.ttf` with its OFL license.
+   For slides/documents select the available font explicitly; check exports and wrapping.
+   Outfit has no native italic. Never redistribute Filson Pro. Young Serif is print only.
 3. **Orange is accent only.** `--color-brand-orange` is never text, a button, a link, or
    a background behind text. Orange icons always carry a text label. Structural exceptions:
    QR-code border, white standalone logo icon on orange (no text).

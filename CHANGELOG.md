@@ -11,6 +11,7 @@
 ### Changed
 
 - Headings: Cap ordinary titles at 44px and section headings at 32px; reserve large type for explicit display artwork.
+- Typography: Use Outfit when licensed Filson Pro is unavailable, with bundled fonts and agent setup guidance.
 
 ## [1.24.1] - 2026-11-27
 

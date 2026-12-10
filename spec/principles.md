@@ -55,9 +55,13 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 
 ## Typography
 
-- **Filson Pro** for everything digital (six styles: Regular, Regular Italic,
-  Medium, Medium Italic, Bold, Bold Italic). **Young Serif is print only** —
-  never load or use `--font-family-accent` on the web.
+- **Filson Pro** remains primary (Regular, Regular Italic, Medium, Medium Italic,
+  Bold, Bold Italic). When unavailable, load **Outfit**, the open fallback
+  bundled with `fe-core/assets/Outfit.ttf` under SIL OFL 1.1. Use 400, 500 and 700;
+  Outfit has no native italic and different metrics, so verify wrapping and exports.
+  Never redistribute Filson Pro without the relevant license. For slides/documents,
+  explicitly select the available family. **Young Serif is print only**; never load
+  or use `--font-family-accent` on the web.
 - Roles: Display / H1 / H2 = Bold; Subheading = Medium; Body = Regular; Caption
   = Medium; Emphasis = Italic (publication names, artwork titles, highlighted
   phrases).
