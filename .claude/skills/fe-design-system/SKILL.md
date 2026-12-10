@@ -1,6 +1,6 @@
 ---
 name: fe-design-system
-description: Route ForEveryone UI work to the design-system sources and the matching consumer skill. Use when asked to use the ForEveryone design system, invoke fe-design-system, or locate brand rules, tokens, component contracts, and integration guidance.
+description: Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.
 metadata:
   foreveryone: ">=1.14.0 <2.0.0"
   requires: ""
@@ -50,17 +50,26 @@ Load any prerequisites listed in a skill's frontmatter before that skill.
 
 ## Step 3: Load the task skill
 
-| Task | Skill |
+| Use case | Skill |
 | --- | --- |
-| New UI, allowed colours and fonts, shared CSS | [`fe-core`](../fe-core/SKILL.md) |
+| Website or app UI, allowed colours and fonts, shared CSS | [`fe-core`](../fe-core/SKILL.md) |
+| Restyle an existing interface | [`fe-redesign`](../fe-redesign/SKILL.md) |
 | Resolve or extend tokens and CSS variables | [`fe-tokens`](../fe-tokens/SKILL.md) |
 | Add, change, or remove a token in this repository | [`fe-token-authoring`](../fe-token-authoring/SKILL.md) |
 | Buttons, cards, forms, navigation, and documented patterns | [`fe-components`](../fe-components/SKILL.md) |
 | Add a public component contract in this repository | [`fe-component-authoring`](../fe-component-authoring/SKILL.md) |
 | Contrast, focus, motion, and alternative text | [`fe-a11y`](../fe-a11y/SKILL.md) |
-| Restyle an existing interface | [`fe-redesign`](../fe-redesign/SKILL.md) |
-| OG images and featured artwork | [`fe-og-image`](../fe-og-image/SKILL.md) |
+| Slides, PDFs and documents | [`fe-core`](../fe-core/SKILL.md) print and document rules |
+| OG images, link previews and featured artwork | [`fe-og-image`](../fe-og-image/SKILL.md) |
+| Slack canvas or document cover, 1600 x 560 banner | [`fe-cover-banner`](../fe-cover-banner/SKILL.md) |
 | Photo selection and ranked shortlists | [`photo-curator`](../photo-curator/SKILL.md) |
+
+A format not listed (posters, print, social posts, carousels, video, merch, signage,
+logo variants, new illustration styles) is not covered. Do not improvise. Ask in the
+graphic-design channel on Slack with the format, size and purpose.
+
+Never copy an existing cover, card or specimen and swap its text. Build each asset
+from tokens, packaged assets and a new illustration.
 
 Resolve the brand palette from `spec/brand-palette.json` (only `--color-brand-*` colours are brand; legacy `pink`, `teal`, `light-purple` are not). Resolve implementation details from `llms.txt`, `spec/tokens.json`,
 `spec/principles.md`, and the relevant component contracts. Installed payloads

@@ -34,6 +34,12 @@ Follow these rules when writing or editing UI.
 8. **Respect focus and motion.** Never remove visible keyboard focus. Honour
    `prefers-reduced-motion`.
 
+9. **Start with `fe-design-system`.** It routes each use case to one skill. A format it does not
+   list (posters, print, social posts, carousels, video, merch, signage, logo variants, new
+   illustration styles) is not covered: do not improvise, ask in the graphic-design channel
+   with format, size and purpose. Never copy an existing cover, card or specimen and swap
+   its text.
+
 <!-- palette:agents:start -->
 Approved brand palette (2026-10), machine-readable in `spec/brand-palette.json`. Only these are brand colours; use the `--color-brand-*` names:
 
@@ -70,11 +76,12 @@ Entry point: <https://raw.githubusercontent.com/Foreveryone-berlin/design-system
 
 ### Skills
 - `fe-core`: Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed.
-- `fe-design-system`: Route ForEveryone UI work to the design-system sources and the matching consumer skill. Use when asked to use the ForEveryone design system, invoke fe-design-system, or locate brand rules, tokens, component contracts, and integration guidance.
+- `fe-design-system`: Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.
 - `photo-curator`: Review photo collections and select ranked shortlists only in the ForEveryone design-system and foreveryone repositories. Use there for photo selection, placeholder replacement, atmosphere matching, or comparing similar photographs.
 - `fe-a11y`: Accessibility rules for ForEveryone Berlin UI. Use when checking contrast, keyboard focus, skip links, motion preferences, alt text, or WCAG 2.1 AA conformance.
 - `fe-component-authoring`: Author a public fe-* component in this repository. Use when adding a component contract, its CSS, and its states.
 - `fe-components`: Prefer documented fe-* component contracts for ForEveryone Berlin UI. Use when building or restyling buttons, cards, inputs, tags, FAQ, header, footer, or related patterns.
+- `fe-cover-banner`: Create on-brand 1600 x 560 cover banners for channel and document covers, such as Slack canvas covers for roles, hubs, guides and reports. Use when a banner with a title, subtitle, logo, blob and small illustration is requested. Not for OG images or posters.
 - `fe-og-image`: Create on-brand ForEveryone OG images and featured-image artwork. Use for social link previews, WordPress featured images, or reusable image templates with verified copy, brand assets and export quality.
 - `fe-redesign`: Restyle an existing web app to the ForEveryone Berlin design system. Use when replacing ad-hoc colours, fonts, and components with tokens and fe-* contracts from this repo.
 - `fe-token-authoring`: Author ForEveryone design tokens in this repository. Use when adding, changing, or removing a token and regenerating CSS variables.

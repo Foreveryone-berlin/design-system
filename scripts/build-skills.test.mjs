@@ -249,5 +249,23 @@ if (codexDryRun.status === 0 && codexDryRun.stdout.includes('.agents/skills/fe-c
   ok('default dry run previews Claude Code and Codex without writes');
 } else fail('default dry run previews Claude Code and Codex without writes', codexDryRun.stderr || codexDryRun.stdout);
 
+// Hand-kept skill lists must name every skill directory.
+const listed = {
+  'llms.txt': readFileSync(path.join(repoRoot, 'llms.txt'), 'utf8'),
+  'docs/agent-skills.md': readFileSync(path.join(repoRoot, 'docs/agent-skills.md'), 'utf8'),
+  'docs/AGENTS.md': readFileSync(path.join(repoRoot, 'docs/AGENTS.md'), 'utf8'),
+  'fe-design-system routing table': readFileSync(path.join(repoRoot, 'skills/fe-design-system/SKILL.md'), 'utf8'),
+  'prototype SKILL_ORDER': readFileSync(path.join(repoRoot, 'prototype/app/agent-skills/page.tsx'), 'utf8'),
+  'prototype search index': readFileSync(path.join(repoRoot, 'prototype/app/_components/search-index.ts'), 'utf8'),
+};
+for (const [where, text] of Object.entries(listed)) {
+  const missingSkills = [...skillNames].filter((n) => n !== 'fe-design-system' && !text.includes(n));
+  if (missingSkills.length) fail(`${where} lists every skill`, `missing ${missingSkills.join(', ')}`);
+  else ok(`${where} lists every skill`);
+}
+const siteCopy = readFileSync(path.join(repoRoot, 'prototype/content/site-copy.ts'), 'utf8');
+if (siteCopy.includes(`{ label: "Agent skills", value: "${skillNames.size}"`)) ok('site-copy skill count matches skills/');
+else fail('site-copy skill count matches skills/', `expected ${skillNames.size}`);
+
 console.log(`\n${passed} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

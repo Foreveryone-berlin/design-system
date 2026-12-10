@@ -17,6 +17,7 @@ in another project.
 | **`fe-a11y`** | `fe-core` | Contrast, focus, motion, alt text, WCAG 2.1 AA checks |
 | **`fe-redesign`** | `fe-core` | Restyle an existing app onto ForEveryone ([redesign-from-this-system.md](agents/redesign-from-this-system.md)) |
 | **`fe-og-image`** | `fe-core` | OG and featured images matched to the destination page, with export and metadata checks |
+| **`fe-cover-banner`** | `fe-core` | 1600 x 560 channel and document covers from brand colours, the packaged logo and a new illustration |
 | **`photo-curator`** | none | Photo selection, crops, and consent checks in the `design-system` and `foreveryone` repositories only |
 
 ## Sources and generated copies

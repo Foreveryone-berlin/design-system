@@ -1,6 +1,6 @@
 {
   "name": "foreveryone-design-system",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "docs": "https://github.com/Foreveryone-berlin/design-system",
   "tokens": "tokens.json",
   "brandPalette": "brand-palette.json",
@@ -32,7 +32,7 @@
     },
     {
       "name": "fe-design-system",
-      "description": "Route ForEveryone UI work to the design-system sources and the matching consumer skill. Use when asked to use the ForEveryone design system, invoke fe-design-system, or locate brand rules, tokens, component contracts, and integration guidance.",
+      "description": "Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.",
       "path": "fe-design-system/SKILL.md",
       "foreveryone": ">=1.14.0 <2.0.0",
       "requires": [],
@@ -117,6 +117,37 @@
       "guide": "Build components from documented markup and state contracts.",
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "name": "fe-cover-banner",
+      "description": "Create on-brand 1600 x 560 cover banners for channel and document covers, such as Slack canvas covers for roles, hubs, guides and reports. Use when a banner with a title, subtitle, logo, blob and small illustration is requested. Not for OG images or posters.",
+      "path": "fe-cover-banner/SKILL.md",
+      "foreveryone": ">=1.25.0 <2.0.0",
+      "requires": [
+        "fe-core"
+      ],
+      "docs": [
+        "spec/brand-palette.json",
+        "spec/principles.md",
+        "docs/visual-styles.md",
+        "integrations/slack/canvas-covers.md"
+      ],
+      "guide": "Compose a 1600 x 560 cover banner from brand colours, the packaged logo and a new illustration.",
+      "files": [
+        "SKILL.md",
+        "assets/SOURCES.md",
+        "assets/blob-1.svg",
+        "assets/blob-2.svg",
+        "assets/blob-3.svg",
+        "assets/blob-4.svg",
+        "assets/blob-5.svg",
+        "assets/blob-6.svg",
+        "assets/blob-7.svg",
+        "assets/doodle-swirl.svg",
+        "assets/foreveryone-stacked.png",
+        "references/brief.md",
+        "scripts/compose.mjs"
       ]
     },
     {
