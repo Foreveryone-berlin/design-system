@@ -70,6 +70,11 @@ Source: `tokens/brand-palette.json`. Resolved form: [spec/brand-palette.json](sp
   backgrounds.
 - **Body text is Charcoal on light backgrounds**; body line-height is never
   below 1.5; letter-spacing is 0%.
+- **Ordinary headings are capped by role:** H1/H2/H3 at 44/32/20px at a 16px
+  root; below 768px, 32/24/20px. Use semantic heading tokens, not the 48px/84px
+  display scale unless the brief explicitly requests large display artwork.
+  For point-based documents, PDFs and slides, 44px = 33pt and 32px = 24pt.
+  Preserve user text zoom and inspect the exported layout.
 
 ## Files
 

@@ -49,12 +49,42 @@ The full rule set:
    primary buttons, always with pure white text. White and Charcoal are never full
    backgrounds; use Warm White.
 5. Body text is Charcoal on light backgrounds. Body line-height is at least 1.5.
-   Letter-spacing is 0%. Use only the approved background and text pairings in
-   `spec/principles.md`.
+   Letter-spacing is 0%. Ordinary titles use `font.size.h1` (44px maximum),
+   sections `font.size.h2` (32px maximum), and subsections `font.size.xl` (20px),
+   at a 16px root. Below 768px use `h1-mobile` (32px) and `h2-mobile` (24px).
+   Use the approved background and text pairings in `spec/principles.md`.
 6. Public classes are `fe-*`. Do not invent a public class outside
    `spec/components/*.md`.
 7. If a shade is missing, extend in OKLCH: hold hue and lightness, step chroma.
 8. Keep visible keyboard focus. Honour `prefers-reduced-motion`.
+
+## Heading sizes across formats
+
+Use the ordinary heading roles for HTML, documents, PDFs and slides. A heading
+level describes structure, not permission to choose the largest size token.
+`font.size.3xl` (48px) and `font.size.4xl` (84px) are display sizes only: use them
+when the brief explicitly requests large display artwork, never as automatic
+document, slide or section titles. Do not upscale ordinary headings to fill space.
+
+Select the profile by the **final deliverable**, not the editor window or source
+extension. A responsive HTML page uses web rules. An HTML slide deck uses slide
+rules even on a phone. An HTML report exported to PDF uses the PDF rules at
+export. When delivering both web and PDF, apply each profile separately.
+
+| Output | H1 / H2 / H3 ceilings | Apply at |
+| --- | --- | --- |
+| Responsive web | 2.75 / 2 / 1.25rem; below 768 CSS px: 2 / 1.5 / 1.25rem | Shared responsive CSS, preserving user text zoom |
+| Slides, PDF, fixed-page documents | 33 / 24 / 15pt at final page size | Slide master, document styles or print stylesheet |
+
+Use the bundled `heading-size.mjs` in generators: call `headingSize({ format,
+level, viewportWidth, requestedMax })` for each ordinary heading and write the
+returned value and unit into the renderer. Pass `web`, `slides`, `pdf` or
+`document`. Omit the viewport for fixed pages. Smaller requested sizes stay
+smaller. In an HTML slide or print template, CSS accepts pt directly. If a
+native presentation API expects hundredths of a point, 33pt is 3300, not 33.
+Apply the limit after template and inline overrides. Check the effective size
+including any export scaling; correct oversized headings before delivery. If
+the editor cannot inspect the result, report the export as unverified.
 
 ## Font availability
 

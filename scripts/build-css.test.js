@@ -140,6 +140,18 @@ if (!fs.existsSync(OUTPUT_PATH)) {
     "transition-base",
   ];
   for (const v of requiredVars) assertNonEmptyVar(css, v);
+
+  console.log("\n# ordinary heading size contract");
+  const headingSizes = { h1: "2.75rem", h2: "2rem", "h1-mobile": "2rem", "h2-mobile": "1.5rem" };
+  for (const [role, size] of Object.entries(headingSizes)) {
+    assertIncludes(css, `--font-size-${role}: ${size};`, `${role} emits its semantic heading size`);
+  }
+  const typography = fs.readFileSync(path.join(ROOT_DIR, "css", "typography.css"), "utf8");
+  assertIncludes(typography, "font-size: var(--font-size-h1);", "desktop H1 uses its semantic role");
+  assertIncludes(typography, "font-size: var(--font-size-h2);", "desktop H2 uses its semantic role");
+  if (/font-size:\s*var\(--font-size-(?:3xl|4xl)\)/.test(typography)) {
+    fail("ordinary headings never select display sizes", "display scale used in typography.css");
+  } else ok("ordinary headings never select display sizes");
 }
 
 console.log(`\n# results: ${passed} passed, ${failures} failed`);

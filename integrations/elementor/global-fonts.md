@@ -16,10 +16,10 @@ Map each Elementor slot to the matching token path. Values are from the current 
 
 | Slot | Tokens | Result |
 | --- | --- | --- |
-| **Primary** | `font.family.heading` + `font.weight.bold` + `font.size.4xl` + `lineHeight.tight` + `letterSpacing.tight` | FilsonPro, 700, 84px, line-height 80%, letter-spacing -2% |
+| **Primary** | `font.family.heading` + `font.weight.bold` + `font.size.h1` + `lineHeight.snug` + `letterSpacing.tight` | FilsonPro, 700, 44px, line-height 100%, letter-spacing -2% |
 | **Secondary** | *Not used on the web.* | Leave unset or map to the same as Primary. Young Serif is print-only. |
 | **Body** | `font.family.body` + `font.weight.regular` + `font.size.base` + `lineHeight.normal` + `letterSpacing.normal` | FilsonPro, 400, 16px, line-height 150%, letter-spacing 0% |
-| **Accent** | `font.family.heading` + `font.weight.bold` + `font.size.3xl` + `lineHeight.snug` + `letterSpacing.tight` | FilsonPro, 700, 48px, line-height 100%, letter-spacing -2% |
+| **Accent** | `font.family.heading` + `font.weight.bold` + `font.size.h2` + `lineHeight.snug` + `letterSpacing.tight` | FilsonPro, 700, 32px, line-height 100%, letter-spacing -2% |
 
 ## Step-by-Step Setup
 
@@ -28,9 +28,11 @@ Map each Elementor slot to the matching token path. Values are from the current 
 3. Leave **Secondary** unset (or map it to the same values as Primary). Do not assign Young Serif to any web slot.
 4. Save changes.
 5. Validate in editor preview:
-   - Hero headings use **Primary**.
+   - Ordinary page titles use **Primary**; below 768px use `font.size.h1-mobile` (32px).
    - Body text uses **Body**.
-   - Section headings use **Accent**.
+   - Section headings use **Accent**; below 768px use `font.size.h2-mobile` (24px).
+   - Keep Elementor's own editor breakpoint settings separate from these shared CSS thresholds.
+   - The retained 48px/84px display scale requires an explicit large-display brief; never assign it to ordinary heading slots.
 
 ## Notes
 

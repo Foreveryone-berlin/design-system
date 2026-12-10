@@ -26,7 +26,8 @@
         "SKILL.md",
         "assets/OFL.txt",
         "assets/Outfit.ttf",
-        "assets/README.md"
+        "assets/README.md",
+        "heading-size.mjs"
       ]
     },
     {

@@ -21,8 +21,12 @@ Follow these rules when writing or editing UI.
    primary buttons, always with pure white text. White and Charcoal are never full
    backgrounds; use Warm White.
 5. **Body text is Charcoal on light backgrounds.** Body line-height never below 1.5;
-   letter-spacing is 0%. Use only the approved background ⇄ text pairings in
-   `spec/principles.md`.
+   letter-spacing is 0%. Ordinary H1/H2/H3 sizes are at most 44/32/20px at a
+   16px root; below 768px use 32/24/20px. Resolve `font.size.h1`, `h2`, `xl` and
+   the `-mobile` roles. In point-based documents, PDFs and slides convert units:
+   44px = 33pt and 32px = 24pt. The 48px/84px display scale requires an explicit
+   large-display brief; never select it automatically for a heading. Preserve
+   user text zoom. Use the approved background and text pairings in `spec/principles.md`.
 6. **Classes are `fe-*`.** Prefer documented contracts in `spec/components/*.md` over
    ad-hoc styles. Do not invent new public class names outside that vocabulary.
 7. **Extend in OKLCH.** If a shade is missing, hold hue and lightness, step chroma.

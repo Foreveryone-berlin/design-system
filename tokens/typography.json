@@ -21,14 +21,16 @@
       "lg": { "$value": "1.125rem", "$type": "dimension" },
       "xl": { "$value": "1.25rem", "$type": "dimension", "$description": "20px - H3" },
       "2xl": { "$value": "1.5rem", "$type": "dimension" },
-      "3xl": { "$value": "3rem", "$type": "dimension", "$description": "48px - H2 section headers" },
-      "4xl": { "$value": "5.25rem", "$type": "dimension", "$description": "84px - H1 hero" },
-      "h1-mobile": { "$value": "{font.size.3xl}", "$type": "dimension", "$description": "48px - H1 below 768px (Figma 426px mobile artboard); 4xl from 768px up" },
-      "h2-mobile": { "$value": "2rem", "$type": "dimension", "$description": "32px - H2 below 768px (Figma 426px mobile artboard); 3xl from 768px up" }
+      "3xl": { "$value": "3rem", "$type": "dimension", "$description": "48px - opt-in display scale, not a default document or section heading" },
+      "4xl": { "$value": "5.25rem", "$type": "dimension", "$description": "84px - retained display scale for explicitly requested large-format artwork; never an automatic H1" },
+      "h1": { "$value": "2.75rem", "$type": "dimension", "$description": "44px - ordinary page title maximum at a 16px root; use for HTML and digital documents, not the display scale" },
+      "h2": { "$value": "2rem", "$type": "dimension", "$description": "32px - ordinary section heading maximum at a 16px root" },
+      "h1-mobile": { "$value": "2rem", "$type": "dimension", "$description": "32px - H1 below 768px; semantic h1 size from 768px up" },
+      "h2-mobile": { "$value": "{font.size.2xl}", "$type": "dimension", "$description": "24px - H2 below 768px; semantic h2 size from 768px up" }
     },
     "lineHeight": {
-      "tight": { "$value": "0.8", "$type": "number", "$description": "80% - H1" },
-      "snug": { "$value": "1.0", "$type": "number", "$description": "100% - H2, H3, tags, labels" },
+      "tight": { "$value": "0.8", "$type": "number", "$description": "80% - compact display numerals; ordinary H1 uses snug" },
+      "snug": { "$value": "1.0", "$type": "number", "$description": "100% - ordinary H1, H2, H3, tags, labels" },
       "normal": { "$value": "1.5", "$type": "number", "$description": "150% - body, inputs, buttons. Brand Book v1.0 p.22 requires body line-height not below 1.5." }
     },
     "letterSpacing": {
