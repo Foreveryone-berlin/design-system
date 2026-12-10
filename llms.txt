@@ -11,6 +11,12 @@ Read the spec files below before generating UI, then follow the principles and
 component contracts exactly. Determinism over guesswork: every colour, type
 role, and component has one correct answer.
 
+## Start here
+
+Visual asset work starts with `skills/fe-design-system/SKILL.md`, which routes each use
+case to one skill. A format it does not list is not covered: ask in the graphic-design
+channel with format, size and purpose. Never copy an existing cover and swap the text.
+
 ## How to consume this system
 
 1. Import the generated CSS variables: `css/custom-properties.css` (authored CSS
@@ -93,7 +99,8 @@ Source: `tokens/brand-palette.json`. Resolved form: [spec/brand-palette.json](sp
 ## Agent skills
 
 Guides for AI agents (`fe-design-system`, `fe-core`, `fe-tokens`, `fe-token-authoring`,
-`fe-components`, `fe-component-authoring`, `fe-a11y`, `fe-redesign`, `fe-og-image`)
+`fe-components`, `fe-component-authoring`, `fe-a11y`, `fe-redesign`, `fe-og-image`,
+`fe-cover-banner`, `photo-curator`)
 under `skills/`, built to
 `dist/skills/`, `.claude/skills/` for Claude Code, and `.agents/skills/` for
 Cursor and Codex. They package the rules

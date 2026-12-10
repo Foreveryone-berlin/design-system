@@ -9,6 +9,7 @@ Start from [`docs/getting-started.md`](../docs/getting-started.md) for the three
 | Any framework or plain CSS | [`docs/getting-started.md`](../docs/getting-started.md) | Supported. Import the generated custom properties plus the authored layers; no platform-specific code needed. |
 | React / Next.js | [`prototype/README.md`](../prototype/README.md) | Supported. The app in `prototype/` is the working reference implementation and imports `css/` directly. |
 | WordPress + Elementor Pro | [`elementor/`](elementor/) | Supported. Powers the live marketing site at [foreveryone.berlin](https://foreveryone.berlin/). |
+| Slack | [`slack/canvas-covers.md`](slack/canvas-covers.md) | Canvas cover placement, alt text and first heading. |
 
 ## Before each release
 
