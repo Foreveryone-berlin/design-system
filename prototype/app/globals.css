@@ -1670,13 +1670,13 @@ summary:focus-visible,
 }
 
 /* Typography section: H1 smaller than hero so hero stays the main headline */
-.ds-section .fe-h1 {
+.ds-section:where(:not(#typography)) .fe-h1 {
   font-size: 2rem;
 }
-.ds-section .fe-h2 {
+.ds-section:where(:not(#typography)) .fe-h2 {
   font-size: 1.5rem;
 }
-.ds-section .fe-h3 {
+.ds-section:where(:not(#typography)) .fe-h3 {
   font-size: var(--font-size-base);
 }
 
@@ -2077,7 +2077,7 @@ a.ds-btn {
   pointer-events: none;
 }
 .ds-home-hero .ds-stats .ds-stat-value {
-  font-size: calc((var(--font-size-h2-mobile) + var(--font-size-3xl)) / 2);
+  font-size: calc(var(--font-size-xl) * 2);
   font-weight: var(--font-weight-bold);
 }
 .ds-home-hero .ds-stat-label {

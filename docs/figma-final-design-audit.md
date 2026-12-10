@@ -121,7 +121,7 @@ changes. Reading structure, variables and styles is unaffected.
 | 2 | Figma-side cleanup of findings 5–8 plus the layer-name typos (`Worckshop_card`, `Dropdawn`, `Catagary-label`, `Desabled`, `Hove`). Edits the designers' source of truth, so agree it first | S + sign-off |
 | 3 | State-parity pass on the Figma Default/Hover/Active/Focused/Disabled matrices, and decide whether `Label-emotions` and `Header-Item` need repo equivalents | M |
 | 4 | Extract section patterns with no `fe-*` equivalent: newsletter popup, the three Thank You confirmations, `Landing Page - Google Ads`, `SheLeads` | M–L |
-| 5 | ~~Document how the 426px mobile artboard maps onto the 640/768/1024 min-width breakpoints~~ **Done.** The 426px artboard maps to everything below 768px. `.fe-h1` and `.fe-h2` use the mobile sizes there (`font.size.h1-mobile` 48px, `font.size.h2-mobile` 32px) and switch to the desktop sizes (`font.size.4xl` 84px, `font.size.3xl` 48px) at 768px | S, docs |
+| 5 | ~~Document how the 426px mobile artboard maps onto the 640/768/1024 min-width breakpoints~~ **Done.** The original Figma mapping used 48/32px below 768px and 84/48px above. Current ordinary `.fe-h1`/`.fe-h2` sizes are 32/24px below 768px and semantic `font.size.h1`/`font.size.h2` at 44/32px above. Original display-scale values remain opt-in for explicitly requested large-format artwork. | S, docs |
 
 Building the marketing pages themselves belongs in `integrations/elementor/`, not here:
 `prototype/` is the design-system documentation site, and page-specific markup in the shared

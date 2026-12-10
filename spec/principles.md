@@ -62,6 +62,12 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
   = Medium; Emphasis = Italic (publication names, artwork titles, highlighted
   phrases).
 - Letter-spacing 0% for all weights. Body line-height never below 1.5.
+- Ordinary H1/H2/H3: at most 44/32/20px at a 16px root; below 768px,
+  32/24/20px. Use `font.size.h1`, `h2`, `xl` and the `-mobile` roles, not the
+  display scale. The retained 48px/84px sizes require an explicit large-display
+  brief, including on slides. In point-based documents, PDFs and slides,
+  44px = 33pt and 32px = 24pt. Choose smaller sizes when content needs them;
+  never disable user text zoom. Verify wrapping and clipping in the final export.
 
 ## Layout
 

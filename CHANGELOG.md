@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Headings: Cap ordinary titles at 44px and section headings at 32px; reserve large type for explicit display artwork.
+
 ## [1.24.1] - 2026-11-27
 
 ### Changed
