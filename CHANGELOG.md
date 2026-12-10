@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Clarify when to use dropdowns, FAQ accordions and popups, and how each works with a keyboard.
+
 ## [1.24.1] - 2026-11-27
 
 ### Changed

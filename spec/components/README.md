@@ -1,10 +1,11 @@
 # Component contracts
 
-Deterministic specs for the shipped `.fe-*` component classes (defined in
-`css/utilities.css`, consumed by the Next.js prototype and any host that loads
-the shared CSS). Each contract gives the **one correct class**, the anatomy, the states,
-do/don't, and a minimal snippet so an agent reproduces the component without
-guessing.
+Choose a [dropdown](dropdown.md) for a group of links or actions, an
+[FAQ accordion](faq.md) for an answer revealed in place, or a [popup](popup.md)
+when the background must be unavailable until the dialog closes.
+If no contract matches, check the [pattern collection](../patterns/). If neither
+documents the requested behavior, identify it as undocumented rather than
+inventing a shipped class or variant.
 
 All components consume design tokens via `var(--*)`; never hardcode hex or font
 names. Obey [../principles.md](../principles.md).
