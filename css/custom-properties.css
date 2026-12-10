@@ -163,10 +163,11 @@
   --color-lavender-900: oklch(0.282 0.022 300.2);
 
   /* ── Typography: Font Families ───────────────────────────────────────── */
-  --font-family-heading: 'FilsonPro', sans-serif;
+  --font-family-heading: 'Filson Pro', 'FilsonPro', var(--font-outfit, 'Outfit'), sans-serif;
   /* PRINT-ONLY. Do not reference --font-family-accent from digital surfaces. */
   --font-family-accent:  'Young Serif', serif;
-  --font-family-body:    'FilsonPro', sans-serif;
+  --font-family-body:    'Filson Pro', 'FilsonPro', var(--font-outfit, 'Outfit'), sans-serif;
+  --font-family-fallback: var(--font-outfit, 'Outfit'), sans-serif;
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: 400;

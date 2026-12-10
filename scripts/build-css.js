@@ -150,6 +150,7 @@ ${rampCss}
   /* PRINT-ONLY. Do not reference --font-family-accent from digital surfaces. */
   --font-family-accent:  ${getTokenValue(tokens, "font.family.accent")};
   --font-family-body:    ${getTokenValue(tokens, "font.family.body")};
+  --font-family-fallback: ${getTokenValue(tokens, "font.family.fallback")};
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: ${getTokenValue(tokens, "font.weight.regular")};
