@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Typography: Use Outfit when licensed Filson Pro is unavailable, with bundled fonts and agent setup guidance.
+
 ## [1.24.1] - 2026-11-27
 
 ### Changed
