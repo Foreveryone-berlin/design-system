@@ -18,6 +18,7 @@ essential digital brand rules for consumers without the repository.
 
 Create or revise an OG/social preview or featured-image composition for
 ForEveryone. Deliver an actual image file and its editable source, not only a prompt.
+Document and canvas covers (1600 x 560) belong to [fe-cover-banner](../fe-cover-banner/SKILL.md).
 
 ## Workflow
 

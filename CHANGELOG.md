@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Cover banner skill: Make 1600 x 560 channel and document covers from brand colours, the logo and a new illustration. ([#375](https://github.com/Foreveryone-berlin/design-system/issues/375))
+- Agent guide: Route each design task by use case, and tell agents to ask graphic design when a format is not covered. ([#375](https://github.com/Foreveryone-berlin/design-system/issues/375))
+
 ## [1.25.0] - 2026-12-10
 
 ### Changed

@@ -42,6 +42,12 @@ Follow these rules when writing or editing UI.
 8. **Respect focus and motion.** Never remove visible keyboard focus. Honour
    `prefers-reduced-motion`.
 
+9. **Start with `fe-design-system`.** It routes each use case to one skill. A format it does not
+   list (posters, print, social posts, carousels, video, merch, signage, logo variants, new
+   illustration styles) is not covered: do not improvise, ask in the graphic-design channel
+   with format, size and purpose. Never copy an existing cover, card or specimen and swap
+   its text.
+
 <!-- palette:agents:start -->
 Approved brand palette (2026-10), machine-readable in `spec/brand-palette.json`. Only these are brand colours; use the `--color-brand-*` names:
 

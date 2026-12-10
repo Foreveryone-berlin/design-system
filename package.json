@@ -11,7 +11,7 @@
     "build:css": "node scripts/build-css.js",
     "build:spec": "node scripts/build-spec.js",
     "skills:build": "node scripts/build-skills.mjs",
-    "test": "node scripts/build-palette.js --check && node scripts/validate-palette.js && node scripts/build-css.test.js && node scripts/svg-normalize.test.js && node scripts/svg-validate.test.js && node scripts/svg-standalone-color.mjs --check && node prototype/scripts/build-ui-glyphs.mjs --check && node scripts/build-skills.test.mjs",
+    "test": "node scripts/build-palette.js --check && node scripts/validate-palette.js && node scripts/build-css.test.js && node scripts/svg-normalize.test.js && node scripts/svg-validate.test.js && node scripts/svg-standalone-color.mjs --check && node prototype/scripts/build-ui-glyphs.mjs --check && node scripts/build-skills.test.mjs && node scripts/cover-banner.test.mjs",
     "prototype:dev": "npm --prefix prototype run dev",
     "prototype:build": "npm --prefix prototype run build",
     "prototype:lint": "npm --prefix prototype run lint",

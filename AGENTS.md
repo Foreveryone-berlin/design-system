@@ -11,6 +11,7 @@ and the applicable sections below before changes.
 - Consumers: the Next.js prototype in `prototype/`, any framework or plain-CSS app, and host platforms listed in `integrations/README.md`. Platform-specific code and docs go in `integrations/<target>/` and `css/integrations/<target>.css` only.
 - Brand colours: only `--color-brand-*`, defined once in `tokens/brand-palette.json` and published as `spec/brand-palette.json`. Every other colour token is legacy, technical, status, ramp, or print, never brand. Deprecated `--color-pink`, `--color-teal`, `--color-light-purple` are not brand colours. After editing the palette run `npm run build`; `npm test` validates palette, CSS, docs, and agent files.
 - Never put a platform-specific selector, slot number, or product name in `tokens/`, `spec/`, `docs/`, or the shared `css/*.css`
+- Start visual asset work (covers, banners, OG images, social, print) with `skills/fe-design-system/SKILL.md`. A format it does not list is not covered: ask in the graphic-design channel instead of improvising, and never copy an existing cover or specimen and swap the text.
 - Figma is source of truth for visual decisions. The repo is source of truth for implementation.
 - Never modify files in `tokens/` without updating `CHANGELOG.md`
 - Never hardcode hex values or font names in CSS files: always use CSS custom properties from `css/custom-properties.css`

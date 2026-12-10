@@ -41,5 +41,5 @@ export const stats = [
   { label: "Color tokens", value: "100", href: "/foundations#colors" },
   { label: "Components", value: "27", href: "/components" },
   { label: "Patterns", value: "15", href: "/patterns" },
-  { label: "Agent skills", value: "10", href: "/agent-skills" },
+  { label: "Agent skills", value: "11", href: "/agent-skills" },
 ] as const;
