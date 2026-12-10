@@ -10,6 +10,7 @@
 
 ### Changed
 
+- Clarify when to use dropdowns, FAQ accordions and popups, and how each works with a keyboard.
 - Typography: Use Outfit when licensed Filson Pro is unavailable, with bundled fonts and agent setup guidance.
 
 ## [1.24.1] - 2026-11-27
