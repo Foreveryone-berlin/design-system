@@ -8,6 +8,14 @@
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-10
+
+### Changed
+
+- Cap ordinary titles at 44px and section headings at 32px. Keep large type for explicit display artwork. ([#372](https://github.com/Foreveryone-berlin/design-system/pull/372))
+- Clarify when to use dropdowns, FAQ accordions and popups, and how each works with a keyboard. ([#371](https://github.com/Foreveryone-berlin/design-system/pull/371))
+- Bundle Outfit as the fallback when licensed Filson Pro is unavailable. ([#370](https://github.com/Foreveryone-berlin/design-system/pull/370))
+
 ## [1.24.1] - 2026-11-27
 
 ### Changed

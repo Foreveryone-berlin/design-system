@@ -66,6 +66,7 @@ token (deltaE OK in OKLCH; detail in [`figma-final-design-audit.md`](figma-final
 
 Breakpoint-specific sizes take a `-mobile` suffix on the semantic role, so
 `font.size.h1-mobile` and `font.size.h2-mobile` hold the heading sizes below 768px and the
-scale steps (`font.size.4xl`, `font.size.3xl`) hold the desktop sizes.
+`font.size.h1` and `font.size.h2` hold the desktop sizes. Scale steps
+`font.size.4xl` and `font.size.3xl` are opt-in display sizes, not heading defaults.
 
 If a new token is introduced, use this mapping and document the semantic reason in `$description`.

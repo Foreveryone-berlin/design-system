@@ -268,8 +268,13 @@ const typographyCode = `/* Font Families */
 --font-size-lg: 1.125rem;   /* 18px */
 --font-size-xl: 1.25rem;    /* 20px */
 --font-size-2xl: 1.5rem;    /* 24px */
---font-size-3xl: 3rem;      /* 48px */
---font-size-4xl: 5.25rem;   /* 84px */
+--font-size-3xl: 3rem;      /* 48px, explicit display only */
+--font-size-4xl: 5.25rem;   /* 84px, explicit large-format artwork only */
+/* Ordinary headings, not display artwork */
+--font-size-h1: 2.75rem;    /* 44px maximum */
+--font-size-h2: 2rem;       /* 32px maximum */
+--font-size-h1-mobile: 2rem; /* 32px below 768px */
+--font-size-h2-mobile: 1.5rem; /* 24px below 768px */
 
 /* Line Heights */
 --line-height-tight: 0.8;
@@ -569,15 +574,15 @@ export default function TokensPage() {
           }}
         >
           <div>
-            <div className="fe-label">Display &middot; Bold</div>
+            <div className="fe-label">Heading 1 &middot; Bold</div>
             <h2 className="fe-h1">Real Connections Made Easy</h2>
           </div>
           <div>
-            <div className="fe-label">Heading 1 &middot; Bold</div>
+            <div className="fe-label">Heading 2 &middot; Bold</div>
             <h3 className="fe-h2">Upcoming Workshop at No. 52</h3>
           </div>
           <div>
-            <div className="fe-label">Heading 2 &middot; Bold</div>
+            <div className="fe-label">Heading 3 &middot; Bold</div>
             <h4 className="fe-h3">No Experience Needed.</h4>
           </div>
           <div>

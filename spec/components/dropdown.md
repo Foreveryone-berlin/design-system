@@ -10,9 +10,17 @@
 - Items: plain links or buttons. Use `role="menu"` / `role="menuitem"` only with the
   full menu keyboard pattern (arrow keys, roving tabindex, Escape).
 - Current item: `aria-current="true"` on the active entry.
-- Disabled item: `aria-disabled="true"` (prefer not rendering as a link).
-- Keyboard: items must be reachable by Tab (or roving tabindex if implementing
-  full menu keyboard pattern); focus-visible must remain visible.
+- Disabled destination: the [prototype](../../prototype/app/components/page.tsx)
+  uses `role="link"` and `aria-disabled="true"` without `href`. Do not attach
+  an activation handler. For a disabled button, use native `disabled`.
+
+| Enabled item | Tab / Shift+Tab | Enter | Space |
+|---|---|---|---|
+| Link with `href` | Move focus forward / back | Follow the link | Does not activate the link |
+| Native button | Move focus forward / back | Activate | Activate |
+
+Keep focus visible. The disabled forms above are skipped in tab order.
+The group itself adds no arrow-key navigation.
 
 ## Do / don't
 

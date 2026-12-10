@@ -163,10 +163,11 @@
   --color-lavender-900: oklch(0.282 0.022 300.2);
 
   /* ── Typography: Font Families ───────────────────────────────────────── */
-  --font-family-heading: 'FilsonPro', sans-serif;
+  --font-family-heading: 'Filson Pro', 'FilsonPro', var(--font-outfit, 'Outfit'), sans-serif;
   /* PRINT-ONLY. Do not reference --font-family-accent from digital surfaces. */
   --font-family-accent:  'Young Serif', serif;
-  --font-family-body:    'FilsonPro', sans-serif;
+  --font-family-body:    'Filson Pro', 'FilsonPro', var(--font-outfit, 'Outfit'), sans-serif;
+  --font-family-fallback: var(--font-outfit, 'Outfit'), sans-serif;
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: 400;
@@ -183,14 +184,16 @@
   --font-size-lg:   1.125rem;   /* 18px */
   --font-size-xl:   1.25rem;   /* 20px — H3 */
   --font-size-2xl:  1.5rem;  /* 24px */
-  --font-size-3xl:  3rem;      /* 48px — H2 section headers */
-  --font-size-4xl:  5.25rem;   /* 84px — H1 hero */
-  --font-size-h1-mobile: 3rem;  /* 48px: H1 below 768px */
-  --font-size-h2-mobile: 2rem;  /* 32px: H2 below 768px */
+  --font-size-3xl:  3rem;      /* 48px: opt-in display */
+  --font-size-4xl:  5.25rem;   /* 84px: explicit large-format artwork only */
+  --font-size-h1: 2.75rem;  /* 44px: ordinary page title */
+  --font-size-h2: 2rem;  /* 32px: ordinary section heading */
+  --font-size-h1-mobile: 2rem;  /* 32px: H1 below 768px */
+  --font-size-h2-mobile: 1.5rem;  /* 24px: H2 below 768px */
 
   /* ── Typography: Line Heights ────────────────────────────────────────── */
-  --line-height-tight:  0.8;   /* H1 */
-  --line-height-snug:   1.0;   /* H2, H3, tags */
+  --line-height-tight:  0.8;   /* compact display numerals */
+  --line-height-snug:   1.0;   /* ordinary H1, H2, H3, tags */
   --line-height-normal: 1.5;   /* body, inputs, buttons */
 
   /* ── Typography: Letter Spacing ──────────────────────────────────────── */

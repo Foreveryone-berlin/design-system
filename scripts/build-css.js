@@ -150,6 +150,7 @@ ${rampCss}
   /* PRINT-ONLY. Do not reference --font-family-accent from digital surfaces. */
   --font-family-accent:  ${getTokenValue(tokens, "font.family.accent")};
   --font-family-body:    ${getTokenValue(tokens, "font.family.body")};
+  --font-family-fallback: ${getTokenValue(tokens, "font.family.fallback")};
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: ${getTokenValue(tokens, "font.weight.regular")};
@@ -166,14 +167,16 @@ ${rampCss}
   --font-size-lg:   ${getTokenValue(tokens, "font.size.lg")};   /* 18px */
   --font-size-xl:   ${getTokenValue(tokens, "font.size.xl")};   /* 20px — H3 */
   --font-size-2xl:  ${getTokenValue(tokens, "font.size.2xl")};  /* 24px */
-  --font-size-3xl:  ${getTokenValue(tokens, "font.size.3xl")};      /* 48px — H2 section headers */
-  --font-size-4xl:  ${getTokenValue(tokens, "font.size.4xl")};   /* 84px — H1 hero */
-  --font-size-h1-mobile: ${getTokenValue(tokens, "font.size.h1-mobile")};  /* 48px: H1 below 768px */
-  --font-size-h2-mobile: ${getTokenValue(tokens, "font.size.h2-mobile")};  /* 32px: H2 below 768px */
+  --font-size-3xl:  ${getTokenValue(tokens, "font.size.3xl")};      /* 48px: opt-in display */
+  --font-size-4xl:  ${getTokenValue(tokens, "font.size.4xl")};   /* 84px: explicit large-format artwork only */
+  --font-size-h1: ${getTokenValue(tokens, "font.size.h1")};  /* 44px: ordinary page title */
+  --font-size-h2: ${getTokenValue(tokens, "font.size.h2")};  /* 32px: ordinary section heading */
+  --font-size-h1-mobile: ${getTokenValue(tokens, "font.size.h1-mobile")};  /* 32px: H1 below 768px */
+  --font-size-h2-mobile: ${getTokenValue(tokens, "font.size.h2-mobile")};  /* 24px: H2 below 768px */
 
   /* ── Typography: Line Heights ────────────────────────────────────────── */
-  --line-height-tight:  ${getTokenValue(tokens, "font.lineHeight.tight")};   /* H1 */
-  --line-height-snug:   ${getTokenValue(tokens, "font.lineHeight.snug")};   /* H2, H3, tags */
+  --line-height-tight:  ${getTokenValue(tokens, "font.lineHeight.tight")};   /* compact display numerals */
+  --line-height-snug:   ${getTokenValue(tokens, "font.lineHeight.snug")};   /* ordinary H1, H2, H3, tags */
   --line-height-normal: ${getTokenValue(tokens, "font.lineHeight.normal")};   /* body, inputs, buttons */
 
   /* ── Typography: Letter Spacing ──────────────────────────────────────── */

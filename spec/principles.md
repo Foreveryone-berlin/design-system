@@ -55,13 +55,23 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 
 ## Typography
 
-- **Filson Pro** for everything digital (six styles: Regular, Regular Italic,
-  Medium, Medium Italic, Bold, Bold Italic). **Young Serif is print only** —
-  never load or use `--font-family-accent` on the web.
+- **Filson Pro** remains primary (Regular, Regular Italic, Medium, Medium Italic,
+  Bold, Bold Italic). When unavailable, load **Outfit**, the open fallback
+  bundled with `fe-core/assets/Outfit.ttf` under SIL OFL 1.1. Use 400, 500 and 700;
+  Outfit has no native italic and different metrics, so verify wrapping and exports.
+  Never redistribute Filson Pro without the relevant license. For slides/documents,
+  explicitly select the available family. **Young Serif is print only**; never load
+  or use `--font-family-accent` on the web.
 - Roles: Display / H1 / H2 = Bold; Subheading = Medium; Body = Regular; Caption
   = Medium; Emphasis = Italic (publication names, artwork titles, highlighted
   phrases).
 - Letter-spacing 0% for all weights. Body line-height never below 1.5.
+- Ordinary H1/H2/H3: at most 44/32/20px at a 16px root; below 768px,
+  32/24/20px. Use `font.size.h1`, `h2`, `xl` and the `-mobile` roles, not the
+  display scale. The retained 48px/84px sizes require an explicit large-display
+  brief, including on slides. In point-based documents, PDFs and slides,
+  44px = 33pt and 32px = 24pt. Choose smaller sizes when content needs them;
+  never disable user text zoom. Verify wrapping and clipping in the final export.
 
 ## Layout
 

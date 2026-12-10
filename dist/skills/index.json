@@ -1,6 +1,6 @@
 {
   "name": "foreveryone-design-system",
-  "version": "1.24.1",
+  "version": "1.25.0",
   "docs": "https://github.com/Foreveryone-berlin/design-system",
   "tokens": "tokens.json",
   "brandPalette": "brand-palette.json",
@@ -23,7 +23,11 @@
       ],
       "guide": "Use the shared CSS, approved colours, typography, and brand rules.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "assets/OFL.txt",
+        "assets/Outfit.ttf",
+        "assets/README.md",
+        "heading-size.mjs"
       ]
     },
     {

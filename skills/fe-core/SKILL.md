@@ -38,8 +38,9 @@ Prefer `fe-*` contracts in `spec/components/*.md`. Keep product CSS to layout.
 The full rule set:
 
 1. Never invent hex values or font names.
-2. On the web, use digital-surface tokens only. Filson Pro is digital. Young Serif
-   is print only. Leave `--font-family-accent`, `--color-print-*`, and
+2. Prefer licensed Filson Pro; use Outfit when unavailable. Load the font, not
+   just its CSS name. Follow the font procedure below for UI, slides and documents.
+   Young Serif is print only. Leave `--font-family-accent`, `--color-print-*`, and
    `--color-doc-*` unused on screen.
 3. `--color-brand-orange` (Orange) is accent only: never text, a button, a link,
    or a background behind text. Orange icons always carry a text label. Structural
@@ -48,12 +49,71 @@ The full rule set:
    primary buttons, always with pure white text. White and Charcoal are never full
    backgrounds; use Warm White.
 5. Body text is Charcoal on light backgrounds. Body line-height is at least 1.5.
-   Letter-spacing is 0%. Use only the approved background and text pairings in
-   `spec/principles.md`.
+   Letter-spacing is 0%. Ordinary titles use `font.size.h1` (44px maximum),
+   sections `font.size.h2` (32px maximum), and subsections `font.size.xl` (20px),
+   at a 16px root. Below 768px use `h1-mobile` (32px) and `h2-mobile` (24px).
+   Use the approved background and text pairings in `spec/principles.md`.
 6. Public classes are `fe-*`. Do not invent a public class outside
    `spec/components/*.md`.
 7. If a shade is missing, extend in OKLCH: hold hue and lightness, step chroma.
 8. Keep visible keyboard focus. Honour `prefers-reduced-motion`.
+
+## Heading sizes across formats
+
+Use the ordinary heading roles for HTML, documents, PDFs and slides. A heading
+level describes structure, not permission to choose the largest size token.
+`font.size.3xl` (48px) and `font.size.4xl` (84px) are display sizes only: use them
+when the brief explicitly requests large display artwork, never as automatic
+document, slide or section titles. Do not upscale ordinary headings to fill space.
+
+Select the profile by the **final deliverable**, not the editor window or source
+extension. A responsive HTML page uses web rules. An HTML slide deck uses slide
+rules even on a phone. An HTML report exported to PDF uses the PDF rules at
+export. When delivering both web and PDF, apply each profile separately.
+
+| Output | H1 / H2 / H3 ceilings | Apply at |
+| --- | --- | --- |
+| Responsive web | 2.75 / 2 / 1.25rem; below 768 CSS px: 2 / 1.5 / 1.25rem | Shared responsive CSS, preserving user text zoom |
+| Slides, PDF, fixed-page documents | 33 / 24 / 15pt at final page size | Slide master, document styles or print stylesheet |
+
+Use the bundled `heading-size.mjs` in generators: call `headingSize({ format,
+level, viewportWidth, requestedMax })` for each ordinary heading and write the
+returned value and unit into the renderer. Pass `web`, `slides`, `pdf` or
+`document`. Omit the viewport for fixed pages. Smaller requested sizes stay
+smaller. In an HTML slide or print template, CSS accepts pt directly. If a
+native presentation API expects hundredths of a point, 33pt is 3300, not 33.
+Apply the limit after template and inline overrides. Check the effective size
+including any export scaling; correct oversized headings before delivery. If
+the editor cannot inspect the result, report the export as unverified.
+
+## Font availability
+
+1. Check that the rendering application can load licensed Filson Pro Regular,
+   Medium and Bold. A font-family declaration or `document.fonts.check()` alone
+   does not establish availability: use a local-only `FontFace` load in a browser,
+   or the application's installed-font list for slides and documents. Do not copy,
+   download, embed or redistribute Filson Pro without the relevant license.
+2. If unavailable, use Outfit from `assets/Outfit.ttf` beside this skill. Its
+   `assets/OFL.txt` permits redistribution with the copyright and license intact.
+   On macOS open the file in Font Book; on Windows use the font viewer's Install
+   action; in WSL install it on the OS running the rendering application. Do not
+   install fonts system-wide without the user's authorization. A renderer that
+   supports font-file paths can load it directly, without installation.
+3. On the web, self-host the bundled file with your framework's local-font loader
+   or an `@font-face` declaration named Outfit. If the framework generates its
+   family name, expose it as `--font-outfit` at the root before consuming the
+   heading/body tokens. CSS selects Filson Pro first, then Outfit, then sans-serif.
+   Tokens do not load fonts. Do not add a runtime Google Fonts request.
+4. In slides and documents, explicitly select Filson Pro if licensed and available,
+   otherwise Outfit. CSS stacks do not transfer to presentation or document apps.
+   Use 400 for body, 500 for subheadings/captions and 700 for headlines. Outfit
+   supplies upright weights 100 to 900, not native italic; record synthesized
+   emphasis rather than claiming a matching italic. Keep Young Serif print only.
+5. Verify the actual rendered font and check wrapping, text boxes, German glyphs
+   and exported output. Outfit is a fallback, not a metric-identical replacement
+   or a change to the primary brand typeface. Report if neither font can load.
+
+Source and checksum: [font provenance](assets/README.md).
 
 ## Brand palette
 
