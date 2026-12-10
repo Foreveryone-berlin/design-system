@@ -8,7 +8,7 @@ Automated repo checks are in [validation.md](validation.md). Known gaps are in [
 
 - `css/custom-properties.css` is loaded before any authored layer, so `:root` custom properties resolve.
 - In devtools, inspect `:root` and confirm `--color-brand-primary`, `--font-family-body`, and `--spacing-4` are present.
-- Buttons, headings, body text, and inputs use the expected colours and fonts. If headings fall back to a generic sans-serif, the brand font is not loading; register Filson Pro (or the current `--font-family-*` values) on that host. Per-target font notes: [`integrations/README.md`](../integrations/README.md).
+- Buttons, headings, body text, and inputs use licensed Filson Pro where available, otherwise loaded Outfit, not generic sans-serif. Verify the rendered font, not just its declared stack. Load the bundled Outfit file through the host's local-font mechanism and retain its OFL license; see [`fe-core`](../skills/fe-core/SKILL.md#font-availability). Check wrapping and German glyphs. Per-target font notes: [`integrations/README.md`](../integrations/README.md).
 - Hard refresh and clear any CDN or page cache before judging the result.
 
 ## 2. Skip link
