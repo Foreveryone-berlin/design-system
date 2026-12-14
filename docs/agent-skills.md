@@ -4,7 +4,7 @@ Guides for AI agents that build or restyle UI with this design system. They
 package the rules in `llms.txt`, the token list, and the component docs for use
 in another project.
 
-## Skills
+## 11 installable skills
 
 | Skill | Requires | Use when |
 | --- | --- | --- |

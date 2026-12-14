@@ -51,7 +51,7 @@ export default function AgentSkillsPage() {
     <>
       <h1 className="ds-page-title">Agent skills</h1>
       <p className="ds-intro">
-        Guides for using ForEveryone tokens, components, and brand rules with
+        {skills.length} guides for using ForEveryone tokens, components, and brand rules with
         Claude Code, Cursor, and Codex.
       </p>
 
