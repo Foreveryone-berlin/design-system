@@ -8,9 +8,12 @@
 
 ## [Unreleased]
 
+## [1.26.1] - 2026-12-14
+
 ### Changed
 
-- Show the total of 11 agent skills on the home card and in the skills guide.
+- Show all 11 agent skills in the home page count and the skills guide. ([#380](https://github.com/Foreveryone-berlin/design-system/pull/380))
+- Update the browser and accessibility testing tools and the Node.js and React type definitions.
 
 ## [1.26.0] - 2026-12-10
 
