@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Repo already ships docs/AGENTS.md; do not let next dev write prototype/AGENTS.md.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   async redirects() {
     return [
       {
