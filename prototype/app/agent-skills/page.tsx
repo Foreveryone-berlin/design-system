@@ -5,7 +5,7 @@ import CodeBlock from "../_components/CodeBlock";
 
 export const metadata: Metadata = {
   title: "Agent skills",
-  description: "Guides for using ForEveryone tokens, components, and brand rules with Claude Code, Cursor, and Codex.",
+  description: "Guides for using ForEveryone tokens, components, and brand rules with Claude Code, Codex, Grok Build, and Cursor.",
   alternates: { canonical: "/agent-skills" },
 };
 
@@ -52,7 +52,7 @@ export default function AgentSkillsPage() {
       <h1 className="ds-page-title">Agent skills</h1>
       <p className="ds-intro">
         {skills.length} guides for using ForEveryone tokens, components, and brand rules with
-        Claude Code, Cursor, and Codex.
+        Claude Code, Codex, Grok Build, and Cursor.
       </p>
 
       <section id="skills" className="ds-section">
@@ -88,9 +88,8 @@ export default function AgentSkillsPage() {
           language="bash"
         />
         <p className="fe-body">
-          Claude Code receives skill copies when <code>.claude/</code> exists.
-          Cursor and Codex share discovery in <code>.agents/skills/</code>. The installer
-          preserves unrelated guidance and needs no network access.
+          By default, the installer writes to <code>.claude/skills/</code> for Claude Code
+          and <code>.agents/skills/</code> for Codex. Grok Build and Cursor read either directory.
         </p>
         <p className="fe-body"><a href={REPO_DOCS}>Installer options and file locations</a></p>
       </section>

@@ -1,7 +1,7 @@
 # Agent support
 
 One shared repository contract and one set of skill sources serve Claude Code,
-Cursor, and Codex.
+Codex, Grok Build, and Cursor.
 
 ## Loading map
 
@@ -10,6 +10,7 @@ Cursor, and Codex.
 | Claude Code | `CLAUDE.md` imports root `AGENTS.md` | Native rule pointers to `AGENTS.md`; CSS and token path scopes | Generated `.claude/skills/` |
 | Cursor | Root `AGENTS.md`; `.cursor/AGENTS.md` points to it | `.cursor/rules/*.mdc` point to root rule sections | `.claude/skills/`, `.agents/skills/` links |
 | Codex | Root `AGENTS.md` | Shared rules in the root entry | `.agents/skills/` links |
+| Grok Build | Root `AGENTS.md` and `CLAUDE.md` | Shared rules in `AGENTS.md` | `.agents/skills/` or `.claude/skills/` |
 
 The domain index is [docs/AGENTS.md](../AGENTS.md). The
 [task contract](agent-contract.md) defines verification and source boundaries;
@@ -24,7 +25,7 @@ user's authorization. The prototype audit contract lives in root `AGENTS.md`, im
 - Commit the generated `dist/skills/` and `.claude/skills/` output, and one `.agents/skills/<entry>` link to `../../.claude/skills/<entry>` per entry (`git add -f`). `npm test` and CI check drift.
 
 Other projects use the [consumer installer](../agent-skills.md). It writes `.claude/skills/`
-and `.agents/skills/` by default; `--target cursor` and `--target agents` remain supported.
+and `.agents/skills/` by default. Use `--target grok` for the shared `.agents/skills/` layout or `--target cursor` for `.cursor/skills/`.
 
 ## Official references
 

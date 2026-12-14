@@ -239,6 +239,17 @@ if (overlapInstall.status !== 0 && overlapInstall.stderr.includes('overlaps the 
 
 const dryConsumer = path.join(consumer, 'dry-run');
 mkdirSync(dryConsumer);
+const grokConsumer = path.join(dryConsumer, 'grok');
+mkdirSync(grokConsumer);
+const grokInstall = spawnSync(process.execPath, [cli, 'skills', 'install', '--target', 'grok'], {
+  cwd: grokConsumer, encoding: 'utf8',
+});
+if (grokInstall.status === 0 && skills.every((skill) =>
+  readFileSync(path.join(grokConsumer, '.agents/skills', skill.dir, 'SKILL.md'), 'utf8') === skill.text
+) && !existsSync(path.join(grokConsumer, '.claude')) && !existsSync(path.join(grokConsumer, '.cursor'))) {
+  ok('Grok Build installs only the shared skill layout');
+} else fail('Grok Build layout', grokInstall.stderr);
+
 const codexDryRun = spawnSync(process.execPath, [cli, 'skills', 'install', '--dry-run'], {
   cwd: dryConsumer, encoding: 'utf8',
 });

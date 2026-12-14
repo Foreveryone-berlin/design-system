@@ -4,7 +4,7 @@
 
 The shared design system for ForEveryone, an open and inclusive community space in Berlin. It keeps the brand consistent across the WordPress [site](https://foreveryone.berlin/), the Next.js [app](https://app.foreveryone.berlin), and internal work in Claude Design.
 
-This repository holds the design tokens, reusable CSS, component contracts, and agent skills.
+This repository holds the design tokens, reusable CSS, component contracts, and shared skills for Claude Code, Codex, Grok Build, and Cursor.
 
 Explore the live system: **[https://design.foreveryone.berlin](https://design.foreveryone.berlin)**.
 

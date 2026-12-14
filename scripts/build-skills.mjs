@@ -136,6 +136,6 @@ if (syncPublic) {
 
 console.log(
   `[skills] OK - ${skills.length} skills to ${path.relative(repoRoot, outDir)}${
-    syncPublic ? ' (+ Claude Code, Cursor, Codex discovery)' : ''
+    syncPublic ? ' (+ Claude Code, Codex, Grok Build, Cursor discovery)' : ''
   }`
 );

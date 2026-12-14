@@ -35,7 +35,7 @@ node path/to/design-system/bin/fe-ds.mjs skills install --dry-run
 node path/to/design-system/bin/fe-ds.mjs skills install
 ```
 
-`--target` accepts `claude`, `cursor`, `codex`, `agents`, and `dir`. The
+`--target` accepts `claude`, `codex`, `grok`, `cursor`, `agents`, and `dir`. The
 installer copies the payload from the clone and needs no network access. Options
 are in `docs/agent-skills.md`.
 
