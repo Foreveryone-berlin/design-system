@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-14
+
 ### Added
 
 - Add a Getting started guide with CSS setup, font choices and a keyboard navigation example.
