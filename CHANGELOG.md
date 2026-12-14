@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Show the total of 11 agent skills on the home card and in the skills guide.
+
 ## [1.26.0] - 2026-12-10
 
 ### Added

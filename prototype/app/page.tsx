@@ -1,4 +1,4 @@
-import { hero as heroCopy } from "@/content/site-copy";
+import { hero as heroCopy, stats } from "@/content/site-copy";
 import packageJson from "@/package.json";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,7 +71,7 @@ const chapters: { title: string; cards: OverviewCard[] }[] = [
       {
         href: "/agent-skills",
         title: "Agent skills",
-        desc: "Installable guides for AI agents: core rules, tokens, components, accessibility, redesign, and OG images.",
+        desc: `${stats.find((stat) => stat.href === "/agent-skills")!.value} guides for AI agents, from building accessible components to selecting photos and creating covers.`,
         link: "View agent skills",
       },
       {
