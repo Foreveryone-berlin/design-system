@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a Getting started guide with CSS setup, font choices and a keyboard navigation example.
+- Link the guide from the homepage, sidebar and mobile menu. Include each section in search.
+
 ## [1.26.1] - 2026-12-14
 
 ### Changed

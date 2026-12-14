@@ -13,6 +13,7 @@ const routes = [
   "/guidelines",
   "/accessibility",
   "/governance",
+  "/getting-started",
   "/agent-skills",
   "/credits",
 ] as const;
