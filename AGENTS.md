@@ -1,6 +1,6 @@
 # ForEveryone design system: agent instructions
 
-Shared entry point for Claude Code, Cursor, and Codex. Read
+Shared entry point for Claude Code, Codex, Grok Build, and Cursor. Read
 [docs/AGENTS.md](docs/AGENTS.md) for the documentation index and domain rules,
 and the applicable sections below before changes.
 
@@ -88,14 +88,14 @@ Run from the repository root unless a command changes directories.
 | Prototype type check / build | `npm run prototype:lint` / `npm run prototype:build` |
 | Local browser tests | `cd prototype && PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e` |
 | Screenshot pages | `cd prototype && OUT_DIR=baseline BASE_URL=http://localhost:3100 node scripts/screenshot.mjs` |
-| Headless prototype audit with Codex | `bash scripts/optimize-run.sh --agent codex` |
+| Headless prototype audit | `bash scripts/optimize-run.sh` uses Grok Build. Pass `--agent codex` or `--agent cursor` to switch. |
 | Solo PR and merge to develop | `bash scripts/pr-and-merge.sh` |
 
 ## Skills and maintenance
 
 Edit consumer skills only in `skills/`. `npm run skills:build` generates
 `dist/skills/` and `.claude/skills/` for Claude Code. `.agents/skills/` holds
-committed per-entry links into `.claude/skills/` for Cursor and Codex; add one
+committed links into `.claude/skills/` for Codex, Grok Build, and Cursor; add one
 for a new skill. Keep `foreveryone`, `requires`, and `docs` under `metadata` as
 strings. Do not hand-edit generated copies or create another Cursor skill
 mirror. [Loading map](docs/agents/README.md).
@@ -177,7 +177,7 @@ Read by the user-level `site-audit` skill (performance, a11y, SEO, code quality)
 - Server: `cd prototype && PORT=3100 npm run dev`; one server for the whole pass.
 - Screenshots: `cd prototype && OUT_DIR=<label> BASE_URL=http://localhost:3100 node scripts/screenshot.mjs`. Pages `/`, `/foundations`, `/components`, `/patterns` at 1440, 768, 390 into `test-results/screenshots/<label>/`. Compare PNG dimensions per pair; a height change is a layout shift.
 - Checks: `node node_modules/typescript/bin/tsc --noEmit` in `prototype/`, then `PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e`.
-- Headless alternative: `bash scripts/optimize-run.sh` (flags `--skip-baseline`, `--dimension perf|a11y|seo|cleanup`, `--prompts-only`, `--agent cursor|codex`); lane prompts in `scripts/optimize-prompts/`.
+- Headless alternative: `bash scripts/optimize-run.sh` (flags `--skip-baseline`, `--dimension perf|a11y|seo|cleanup`, `--prompts-only`, `--agent grok|codex|cursor`); lane prompts in `scripts/optimize-prompts/`.
 
 | Lane | Owns | Goals |
 |---|---|---|

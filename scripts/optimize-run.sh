@@ -16,10 +16,10 @@ SKIP_BASELINE=0
 PROMPTS_ONLY=0
 DIMENSION=""
 DEV_PID=""
-AGENT_KIND="cursor"
+AGENT_KIND="grok"
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --agent) AGENT_KIND="${2:?--agent requires cursor or codex}"; shift 2 ;;
+    --agent) AGENT_KIND="${2:?--agent requires grok, codex or cursor}"; shift 2 ;;
     --agent=*) AGENT_KIND="${1#*=}"; shift ;;
     --skip-baseline) SKIP_BASELINE=1; shift ;;
     --prompts-only) PROMPTS_ONLY=1; shift ;;
@@ -30,9 +30,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$AGENT_KIND" in
+  grok) AGENT_BIN="${AGENT_BIN:-grok}" ;;
   cursor) AGENT_BIN="${AGENT_BIN:-agent}" ;;
   codex) AGENT_BIN="${AGENT_BIN:-codex}" ;;
-  *) echo "Unknown agent: $AGENT_KIND (use cursor or codex)" >&2; exit 1 ;;
+  *) echo "Unknown agent: $AGENT_KIND (use grok, codex or cursor)" >&2; exit 1 ;;
 esac
 if [[ "$AGENT_KIND" == cursor ]] && ! command -v "$AGENT_BIN" >/dev/null 2>&1; then
   if [[ -n "${LOCALAPPDATA:-}" && -f "${LOCALAPPDATA}/cursor-agent/agent.cmd" ]]; then
@@ -45,6 +46,8 @@ fi
 run_agent() {
   if [[ "$AGENT_KIND" == codex ]]; then
     "$AGENT_BIN" exec --cd "$REPO_ROOT" "$1"
+  elif [[ "$AGENT_KIND" == grok ]]; then
+    (cd "$REPO_ROOT" && "$AGENT_BIN" -p "$1")
   else
     (cd "$REPO_ROOT" && "$AGENT_BIN" -p --force "$1")
   fi

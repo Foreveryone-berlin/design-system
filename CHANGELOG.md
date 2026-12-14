@@ -12,6 +12,11 @@
 
 - Add a Getting started guide with CSS setup, font choices and a keyboard navigation example.
 - Link the guide from the homepage, sidebar and mobile menu. Include each section in search.
+- Add a Grok Build option to the skills installer. Keep the existing Cursor setup.
+
+### Changed
+
+- Run prototype audits with Grok Build by default. Cursor and Codex remain available.
 
 ## [1.26.1] - 2026-12-14
 

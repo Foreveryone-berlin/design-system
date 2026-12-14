@@ -91,9 +91,8 @@ Record that the visual is generated and retain its prompt and original output.
 
 ## Self-contained composition
 
-Codex, Claude and Cursor use their available tools for page retrieval and visual
-generation; no specific generator is required. Claude WebFetch, an equivalent
-Cursor fetch/search tool, or a Codex web/HTTP tool can supply the same page brief.
+In Claude Code, Codex, Grok Build or Cursor, use the available web tools to
+read the page and prepare the image brief.
 Use a configured image provider when available; do not infer a provider or model
 from a prompt format. If generation is unavailable, reuse an approved, page-related
 image or report generation blocked. The Node composer is shared by all three agents.

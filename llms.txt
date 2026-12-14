@@ -103,7 +103,7 @@ Guides for AI agents (`fe-design-system`, `fe-core`, `fe-tokens`, `fe-token-auth
 `fe-cover-banner`, `photo-curator`)
 under `skills/`, built to
 `dist/skills/`, `.claude/skills/` for Claude Code, and `.agents/skills/` for
-Cursor and Codex. They package the rules
+Codex, Grok Build, and Cursor. They package the rules
 in this file and in `spec/` for use in another project.
 
 ```bash
@@ -112,6 +112,6 @@ node path/to/design-system/bin/fe-ds.mjs skills install
 
 Manifest: [skills/index.json](https://raw.githubusercontent.com/Foreveryone-berlin/design-system/main/dist/skills/index.json).
 How-to: [docs/agent-skills.md](docs/agent-skills.md). Distinct from maintainer workflows in
-`docs/skills/`. Codex loads root `AGENTS.md` and generated `.agents/skills/`;
+`docs/skills/`. Codex and Grok Build read root `AGENTS.md` and `.agents/skills/`;
 Claude and Cursor use their native entry files and rule directories.
 The installer creates `.agents/skills/` by default, including in new projects.
