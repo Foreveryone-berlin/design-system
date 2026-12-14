@@ -12,14 +12,14 @@
 
 ### Added
 
-- Add a Getting started guide with CSS setup, font choices and a keyboard navigation example.
-- Link the guide from the homepage, sidebar and mobile menu. Include each section in search.
-- Add a Grok Build option to the skills installer. Keep the existing Cursor setup.
+- Add a Getting started guide with CSS setup, font choices and a keyboard navigation example. ([#385](https://github.com/Foreveryone-berlin/design-system/pull/385), [#383](https://github.com/Foreveryone-berlin/design-system/issues/383))
+- Link the guide from the homepage, sidebar and mobile menu. Include each section in search. ([#385](https://github.com/Foreveryone-berlin/design-system/pull/385), [#383](https://github.com/Foreveryone-berlin/design-system/issues/383))
+- Add a Grok Build option to the skills installer. Keep the existing Cursor setup. ([#386](https://github.com/Foreveryone-berlin/design-system/pull/386), [#384](https://github.com/Foreveryone-berlin/design-system/issues/384))
 
 ### Changed
 
-- Run prototype audits with Grok Build by default. Cursor and Codex remain available.
-- Update the preview to Next.js 16.5.1 and refresh the browser testing tools.
+- Run prototype audits with Grok Build by default. Cursor and Codex remain available. ([#386](https://github.com/Foreveryone-berlin/design-system/pull/386), [#384](https://github.com/Foreveryone-berlin/design-system/issues/384))
+- Update the preview to Next.js 16.5.1 and refresh the browser testing tools. ([#387](https://github.com/Foreveryone-berlin/design-system/pull/387))
 
 ## [1.26.1] - 2026-12-14
 
