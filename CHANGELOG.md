@@ -17,6 +17,7 @@
 ### Changed
 
 - Run prototype audits with Grok Build by default. Cursor and Codex remain available.
+- Update the preview to Next.js 16.5.1 and refresh the browser testing tools.
 
 ## [1.26.1] - 2026-12-14
 
