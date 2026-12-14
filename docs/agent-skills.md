@@ -33,7 +33,7 @@ implementation.
 | `skills/` | Consumers | Skill sources; edit only here |
 | `dist/skills/` | Installer | Generated payload with `index.json`, `tokens.json`, and the `AGENTS.md` block |
 | `.claude/skills/` | Claude Code in this repo | Generated mirror; never edit |
-| `.agents/skills/` | Cursor and Codex in this repo | Committed links into `.claude/skills/`; one per entry |
+| `.agents/skills/` | Codex, Grok Build, and Cursor | Committed links into `.claude/skills/`; one per entry |
 | `docs/skills/` | Maintainers | Workflows for this repo (token update, release); not consumer skills |
 
 After editing a source, run `npm run skills:build`. It regenerates the distribution and
@@ -53,9 +53,10 @@ node path/to/design-system/bin/fe-ds.mjs skills install
 ```
 
 By default `skills install` writes `.claude/skills/` for Claude Code and `.agents/skills/`
-for Codex and Cursor, which reads both.
+for Codex. Grok Build and Cursor read either directory. Use `--target grok` for
+`.agents/skills/` alone or `--target cursor` for `.cursor/skills/`.
 
-`--target` takes a comma-separated subset of `claude`, `cursor`, `codex`, `agents`
+`--target` takes a comma-separated subset of `claude`, `codex`, `grok`, `cursor`, `agents`
 (payload in `fe-skills/`, or `--dir <path>`, plus a managed
 `<!-- foreveryone:skills:start -->` … `end -->` block in the project's `AGENTS.md`),
 and `dir` (payload only). Re-running the

@@ -48,7 +48,7 @@ Document and canvas covers (1600 x 560) belong to [fe-cover-banner](../fe-cover-
    lettering, logos and approved decorative SVGs in deterministic composition.
    Inspect the generated visual before using it. An unavailable generator is a
    blocked generation step, not permission to label stock or an SVG as AI output.
-   This workflow supports Codex, Claude and Cursor without a hard-coded generator.
+   Claude Code, Codex, Grok Build and Cursor can use any configured image generator.
    Use existing provider configuration; record provider/model only when exposed.
 5. Compose with licensed Filson Pro digital fonts and the approved assets in
    `assets/`. [compose.mjs](scripts/compose.mjs) writes a self-contained HTML

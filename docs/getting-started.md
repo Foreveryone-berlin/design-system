@@ -1,6 +1,6 @@
 # Getting Started
 
-Welcome to the ForEveryone Berlin design system repository.
+To use the existing CSS, follow the [installation guide](../README.md#use-the-system). The steps below are for editing tokens and regenerating CSS.
 
 ## What This Repo Contains
 
@@ -21,7 +21,7 @@ Welcome to the ForEveryone Berlin design system repository.
 
 1. Clone the repository.
 2. Install dependencies:
-   - `npm install`
+   - `npm ci`
 3. Generate custom properties:
    - `node scripts/build-css.js`
 4. Verify output:
@@ -51,6 +51,5 @@ How to load the system from plain CSS, React/Next.js, or a CMS: [integrations/RE
 
 ## Consumer agent skills
 
-AI agents can follow this system via seven installable skills. Start with
-`fe-design-system` for source discovery, or `fe-core` for implementation rules.
-Details: [agent-skills.md](agent-skills.md).
+Use `fe-design-system` to find source files or `fe-core` for implementation rules.
+The [skills guide](agent-skills.md) lists all 11 skills and shows how to install them.

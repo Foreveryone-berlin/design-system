@@ -4,12 +4,12 @@ Canonical narrative, documentation index, and domain rules for this repository.
 
 **Shared entry:** [`../AGENTS.md`](../AGENTS.md) holds the mandatory reads,
 boundaries, commands, and release contract. Claude Code imports it from
-`CLAUDE.md`; Cursor and Codex read it as repository guidance. Tool-specific files
+`CLAUDE.md`; Codex, Grok Build, and Cursor read it directly. Tool-specific files
 do not repeat that contract. [Loading map](agents/README.md).
 
 Shared rules live in root `AGENTS.md`. Native tool rule files reference its
 sections. Consumer skill sources live in `skills/`; the build generates
-`.claude/skills/` for Claude Code and `.agents/skills/` for Cursor and Codex.
+`.claude/skills/` for Claude Code with links in `.agents/skills/` for Codex, Grok Build, and Cursor.
 Do not hand-edit generated skills.
 
 Portable task contract: [agents/agent-contract.md](agents/agent-contract.md).

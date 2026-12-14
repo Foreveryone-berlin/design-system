@@ -8,6 +8,19 @@
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-14
+
+### Added
+
+- Add a Getting started guide with CSS setup, font choices and a keyboard navigation example.
+- Link the guide from the homepage, sidebar and mobile menu. Include each section in search.
+- Add a Grok Build option to the skills installer. Keep the existing Cursor setup.
+
+### Changed
+
+- Run prototype audits with Grok Build by default. Cursor and Codex remain available.
+- Update the preview to Next.js 16.5.1 and refresh the browser testing tools.
+
 ## [1.26.1] - 2026-12-14
 
 ### Changed

@@ -104,6 +104,9 @@ export default function Home() {
           </div>
           <span className="ds-hero-version">v{version}</span>
           <p className="ds-intro">{heroCopy.tagline}</p>
+          <Link className="ds-home-start" href="/getting-started">
+            Set up the design system
+          </Link>
           <HomeStats />
         </div>
         <div className="ds-home-hero-photo">

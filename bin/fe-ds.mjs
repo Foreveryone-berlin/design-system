@@ -5,7 +5,7 @@
  * no network, no postinstall hook.
  *
  *   node bin/fe-ds.mjs skills list
- *   node bin/fe-ds.mjs skills install [--target claude,cursor,codex,agents,dir] [--dir <path>]
+ *   node bin/fe-ds.mjs skills install [--target claude,codex,grok,cursor,agents,dir] [--dir <path>]
  *   node bin/fe-ds.mjs skills path
  */
 import { cp, mkdir, readFile, rm, writeFile, access } from 'node:fs/promises';
@@ -27,7 +27,7 @@ const TOOL_TARGETS = {
   codex: { parent: '.agents', label: '.agents/skills' },
 };
 
-const KNOWN_TARGETS = [...Object.keys(TOOL_TARGETS), 'agents', 'dir'];
+const KNOWN_TARGETS = [...Object.keys(TOOL_TARGETS), 'grok', 'agents', 'dir'];
 
 const USAGE = `fe-ds - agent skills for the ForEveryone Berlin design system
 
@@ -37,9 +37,9 @@ Usage
   node bin/fe-ds.mjs skills path
 
 Install options
-  --target <list>   Comma separated: claude, cursor, codex, agents, dir.
-                    Default: claude and codex. Pass cursor or agents to add
-                    those layouts.
+  --target <list>   Comma separated: claude, codex, grok, cursor, agents, dir.
+                    Default: claude and codex. grok shares .agents/skills
+                    with codex. cursor writes .cursor/skills.
   --dir <path>      Where the "dir" and "agents" targets copy the skills.
                     Default: ./${LOCAL_DIR}
   --dry-run         Print what would be written and exit without writing.
@@ -186,7 +186,8 @@ async function installSkills(options) {
   const cwd = process.cwd();
   const localDir = path.resolve(cwd, options.dir ?? LOCAL_DIR);
 
-  const targets = options.targets ?? ['claude', 'codex'];
+  const requested = options.targets ?? ['claude', 'codex'];
+  const targets = [...new Set(requested.map((name) => name === 'grok' ? 'codex' : name))];
 
   const unknown = targets.filter((t) => !KNOWN_TARGETS.includes(t));
   if (unknown.length) {

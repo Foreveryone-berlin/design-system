@@ -20,6 +20,7 @@ export const navGroups: NavGroup[] = [
   {
     label: "Build",
     links: [
+      { href: "/getting-started", label: "Getting started" },
       { href: "/components", label: "Components" },
       { href: "/patterns", label: "Patterns" },
     ],

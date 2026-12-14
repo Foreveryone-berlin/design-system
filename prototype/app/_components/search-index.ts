@@ -169,6 +169,18 @@ const pages: PageDef[] = [
     ],
   },
   {
+    route: "/getting-started",
+    title: "Getting started",
+    description: "Install the CSS, load fonts and check your first page.",
+    sections: [
+      "Install the CSS",
+      "Load the stylesheets",
+      "Load a font",
+      "Check your page",
+      "Integrate with your site",
+    ],
+  },
+  {
     route: "/agent-skills",
     title: "Agent skills",
     description:
