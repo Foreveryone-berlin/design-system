@@ -1212,6 +1212,10 @@ summary:focus-visible,
     animation-delay: 250ms;
   }
 
+  .ds-home-hero .ds-home-start {
+    animation: ds-home-follow var(--transition-slow) 450ms backwards;
+  }
+
   .ds-home-hero .ds-stats {
     animation: ds-home-enter var(--transition-slow) backwards;
     animation-delay: 650ms;
@@ -1942,6 +1946,16 @@ a.ds-btn {
   justify-self: start;
   min-width: 0;
 }
+.ds-home-hero .ds-home-start {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-brand-secondary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+  text-underline-offset: 0.2em;
+}
+
 .ds-home-hero {
   margin-bottom: var(--spacing-24);
 }
@@ -3128,6 +3142,20 @@ pre.ds-code-block[class*="language-"] code[class*="language-"] {
 .ds-code-block-wrap .token.important,
 .ds-code-block-wrap .token.variable {
   color: var(--color-legacy-pink);
+}
+
+.ds-getting-started .ds-section {
+  scroll-margin-block-start: calc(var(--ds-mobile-header-height) + var(--spacing-16));
+}
+
+.ds-getting-started {
+  container-type: inline-size;
+}
+
+@container (width < 44rem) {
+  .ds-getting-started pre.ds-code-block[class*="language-"] {
+    padding-block-start: var(--spacing-14);
+  }
 }
 
 .ds-code-block-wrap {
