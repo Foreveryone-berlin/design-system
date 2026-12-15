@@ -33,16 +33,17 @@ in this repository.
 ## Step 2: Copy the markup and class names
 
 Match the documented structure. Icon buttons use `.fe-icon-btn` (neutral) or
-`.fe-icon-btn--filled-brand` (Blue ground, white glyph via `currentColor`). Play
-controls use `.fe-play-btn` with a white glyph. For photo masks and section waves,
+`.fe-icon-btn--filled-brand` (dark glyph on Orange via `currentColor`). Play
+controls use `.fe-play-btn` with a white glyph on Blue and a dark glyph on
+Orange on hover. For photo masks and section waves,
 read `docs/visual-styles.md` and reuse a catalog SVG unchanged. State its filename,
 edge, orientation, adjacent surfaces, and responsive height.
 
 ## Step 3: Render every state
 
 Where the contract defines a state matrix, render default, hover, focus or pressed,
-and disabled. Buttons use the documented fills. The focused fill is the focus
-treatment the contract names.
+and disabled. Use the documented fills and keep the keyboard focus ring visible
+even when the focused and pressed fills match.
 
 ```html
 <button class="fe-btn-primary" type="button">Continue</button>
