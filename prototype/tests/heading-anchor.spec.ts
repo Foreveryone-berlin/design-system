@@ -1,5 +1,13 @@
 import { test, expect } from "@playwright/test";
 
+for (const hash of ["testimonial-slider", "testimonial-slider-2"]) {
+  test(`old testimonial bookmarks open the example in Patterns: ${hash}`, async ({ page }) => {
+    await page.goto(`/components?example=1#${hash}`);
+    await expect(page).toHaveURL(/\/patterns\?example=1#testimonial-slider$/);
+    await expect(page.locator("#testimonial-slider")).toBeInViewport();
+  });
+}
+
 test("Link copied pill fully contains its label", async ({ page }) => {
   await page.goto("/foundations", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(

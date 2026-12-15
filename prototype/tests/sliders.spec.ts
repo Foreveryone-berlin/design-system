@@ -43,6 +43,35 @@ test("lightbox opens the selected slide, wraps and returns focus", async ({ page
   await expect(opener).toBeFocused();
 });
 
+test("lightbox retries failed first and subsequent photos without losing the selection", async ({ page }) => {
+  const blocked = new Set(["us-pottery.jpg", "us-wellbeing.jpg"]);
+  await page.route("**/_next/image**", route => {
+    const file = [...blocked].find(name => route.request().url().includes(name));
+    if (!file) return route.continue();
+    blocked.delete(file);
+    return route.abort();
+  });
+  await page.goto("/patterns");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  const opener = page.locator("#slideshow-lightbox .fe-lightbox-trigger").first();
+  await opener.click();
+  const dialog = page.locator("dialog[open]");
+  const retry = dialog.getByRole("button", { name: "Try again" });
+  await expect(dialog.getByRole("alert")).toContainText("Photo 1");
+  await retry.press("Enter");
+  await expect(dialog.getByRole("img")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByRole("alert")).toContainText("Photo 2");
+  await expect(dialog.getByRole("status")).toHaveText("1 of 9");
+  await expect(dialog.getByRole("img")).toBeVisible();
+  await retry.click();
+  await expect(dialog.getByRole("status")).toHaveText("2 of 9");
+  await expect(retry).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+});
+
 test("lightbox reserves the decoded photo's space on slow connections", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   let release!: () => void;

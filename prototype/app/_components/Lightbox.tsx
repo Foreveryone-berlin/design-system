@@ -23,6 +23,9 @@ export default function Lightbox({ photos, label, children }: {
   const outside = useRef(false);
   const [index, setIndex] = useState<number | null>(null);
   const [pending, setPending] = useState<number | null>(null);
+  const [failed, setFailed] = useState<number | null>(null);
+  const retry = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
   const [previous, setPrevious] = useState<number | null>(null);
   const loading = useRef<HTMLImageElement>(null);
   const ratios = photos.map(photo => photo.width / photo.height);
@@ -32,19 +35,25 @@ export default function Lightbox({ photos, label, children }: {
     let active = true;
     image.decode().then(() => {
       if (!active || !dialog.current?.open) return;
+      if (document.activeElement === retry.current) close.current?.focus();
+      setFailed(null);
       setPrevious(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : index);
       setIndex(pending);
       setPending(null);
     }, () => {
-      if (active) setPending(null);
+      if (!active || !dialog.current?.open) return;
+      setFailed(pending);
+      setPending(null);
     });
     return () => { active = false; };
   }, [pending, index]);
 
   function move(step: number) {
     if (photos.length < 2) return;
+    if (document.activeElement === retry.current) close.current?.focus();
+    setFailed(null);
     setPending(target => {
-      const next = ((target ?? index ?? 0) + step + photos.length) % photos.length;
+      const next = ((target ?? failed ?? index ?? 0) + step + photos.length) % photos.length;
       return next === index ? null : next;
     });
   }
@@ -72,6 +81,7 @@ export default function Lightbox({ photos, label, children }: {
         if (outside.current && event.target === event.currentTarget) event.currentTarget.close();
       }}
       onClose={() => {
+        setFailed(null);
         setIndex(null);
         setPending(null);
         setPrevious(null);
@@ -82,7 +92,7 @@ export default function Lightbox({ photos, label, children }: {
         if (event.key === "ArrowRight") move(1);
       }}>
       <div className="fe-popup__content">
-        <button type="button" className="fe-icon-btn fe-lightbox__close" aria-label="Close" onClick={() => dialog.current?.close()}>
+        <button ref={close} type="button" className="fe-icon-btn fe-lightbox__close" aria-label="Close" onClick={() => dialog.current?.close()}>
           <FeIcon set="ui" name="close" size="md" />
         </button>
         <div className="fe-lightbox__frame">
@@ -97,13 +107,19 @@ export default function Lightbox({ photos, label, children }: {
               alt={i === index ? photo.alt : ""} aria-hidden={i !== index}
               onAnimationEnd={i === index ? () => setPrevious(null) : undefined} />;
           })}
+          {failed !== null && <div className="fe-lightbox__error">
+            <p role="alert">{pending !== null ? "Loading photo…" : photos.length === 1
+              ? "This photo couldn’t load." : `Photo ${failed + 1} couldn’t load.`}</p>
+            <button type="button" ref={retry} className="fe-btn-primary"
+              aria-disabled={pending !== null} onClick={() => setPending(failed)}>Try again</button>
+          </div>}
         </div>
         {(photos.length > 1 || photos[0]?.caption) && <div className="fe-lightbox__bar">
           {photos.length > 1 && <>
           <button type="button" className="fe-icon-btn" aria-label="Previous photo" onClick={() => move(-1)}>
             <FeIcon set="ui" name="chevron-down" size="md" />
           </button>
-          <span role="status" aria-atomic="true">{(index ?? pending ?? 0) + 1} of {photos.length}</span>
+          <span role="status" aria-atomic="true">{(index ?? pending ?? failed ?? 0) + 1} of {photos.length}</span>
           <button type="button" className="fe-icon-btn" aria-label="Next photo" onClick={() => move(1)}>
             <FeIcon set="ui" name="chevron-down" size="md" />
           </button>

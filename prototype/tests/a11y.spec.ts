@@ -39,10 +39,14 @@ test("small screens keep figures visible and print tables keyboard-scrollable", 
 
 for (const route of routes) {
   test(`${route} has no WCAG 2.2 AA violations`, async ({ page }) => {
+    // Measure final label contrast, not an intermediate frame of the counter reveal.
+    // The interaction suite exercises the animated and reduced-motion versions.
+    if (route === "/") await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route, { waitUntil: "domcontentloaded" });
     await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
     await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
 
+    if (route === "/") await expect(page.locator(".ds-stats")).toHaveAttribute("data-complete", "true");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();

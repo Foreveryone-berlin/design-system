@@ -16,6 +16,17 @@ export default function NavigationHistory() {
 
   useEffect(() => {
     pathnameRef.current = pathname;
+    if (pathname !== "/components") return;
+    // URL fragments are not sent to the server, so route old bookmarks here.
+    const redirectTestimonial = () => {
+      // The old heading permalink had a suffix because the section owned the base ID.
+      if (["#testimonial-slider", "#testimonial-slider-2"].includes(window.location.hash)) {
+        window.location.replace("/patterns" + window.location.search + "#testimonial-slider");
+      }
+    };
+    redirectTestimonial();
+    window.addEventListener("hashchange", redirectTestimonial);
+    return () => window.removeEventListener("hashchange", redirectTestimonial);
   }, [pathname]);
 
   useEffect(() => {
