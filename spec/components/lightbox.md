@@ -7,10 +7,13 @@ track. Each slide or standalone photo has its own button.
 <button type="button" class="fe-lightbox-trigger" aria-haspopup="dialog" aria-label="Enlarge pottery photo">
   <img src="preview.jpg" alt="Hands shaping a clay pot">
 </button>
-<dialog class="fe-popup fe-lightbox" aria-modal="true" aria-label="Workshop photos">
+<dialog class="fe-popup fe-lightbox" aria-modal="true" aria-label="Workshop photos" style="--photo-ratio: 0.666667">
   <div class="fe-popup__content">
     <button type="button" class="fe-icon-btn fe-lightbox__close" aria-label="Close">×</button>
-    <img class="fe-lightbox__photo" src="pottery.jpg" alt="Hands shaping a clay pot">
+    <div class="fe-lightbox__frame">
+      <img class="fe-lightbox__photo" src="pottery.jpg" width="2400" height="3600"
+        style="--image-ratio: 0.666667" alt="Hands shaping a clay pot">
+    </div>
     <div class="fe-lightbox__bar"><p class="fe-lightbox__caption">Shaping clay on the wheel.</p></div>
   </div>
 </dialog>
@@ -20,7 +23,7 @@ track. Each slide or standalone photo has its own button.
 |---|---|
 | Closed | Show the preview. Hover adds a shadow. Keyboard focus outlines the photo. |
 | Open | Enter, Space or a tap opens the selected photo with `showModal()`. Focus Close. Fit the full image without cropping. Cap the frame at the container maximum. Optional captions sit below photos, never above as titles. |
-| Multiple photos | Use the same `.fe-lightbox__bar` with Previous, a `role="status"` position and Next. Use icon buttons with downward chevrons. Left and Right wrap through the same list. Update the image and alt text together. |
+| Multiple photos | Use Previous, a `role="status"` position and Next. Left and Right wrap. Set `--photo-ratio` to the widest ratio and `--frame-ratio` to the narrowest. Keep the current image visible until the next one decodes. Crossfade unless reduced motion is enabled. |
 | Single photo | Omit navigation and position. |
 | Dismissed | Close, a backdrop click or Escape restores focus to the original preview. |
 
