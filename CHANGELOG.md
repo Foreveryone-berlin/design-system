@@ -23,6 +23,11 @@
 - Retire the venue name, signs and logo guidance from the design system.
 - Show the homepage setup link after the headline underline finishes.
 
+### Fixed
+
+- Make button labels and colour samples easier to read, show keyboard focus and let readers scroll print tables.
+- Keep the About page figures inside the screen on small phones.
+
 ## [1.27.0] - 2026-12-14
 
 ### Added

@@ -1505,7 +1505,6 @@ summary:focus-visible,
 .ds-ramp-step {
   font-size: 0.625rem;
   font-weight: var(--font-weight-medium);
-  /* Colour is set inline per step (white on dark, charcoal on light). */
 }
 
 /* Events pattern */
@@ -1708,9 +1707,10 @@ a.ds-btn {
   text-decoration: none;
 }
 
-.ds-btn:focus {
-  outline: none;
-  box-shadow: none;
+.ds-btn:focus-visible,
+.ds-table-wrap:focus-visible {
+  outline: var(--spacing-1) solid var(--color-focus-visible-accent);
+  outline-offset: var(--spacing-1);
 }
 
 .ds-btn--primary {
@@ -1719,6 +1719,7 @@ a.ds-btn {
 }
 
 .ds-btn--primary:hover {
+  color: var(--color-black);
   background: var(--color-brand-primary);
 }
 
@@ -1755,6 +1756,7 @@ a.ds-btn {
    mirror the real :hover / focused fills so each state is visible at once;
    disabled is the real attribute. */
 .ds-btn--primary.is-hover {
+  color: var(--color-black);
   background: var(--color-brand-primary);
 }
 .ds-btn--secondary.is-hover {
@@ -1766,10 +1768,9 @@ a.ds-btn {
 .ds-btn--outline.is-hover {
   background: var(--color-legacy-light-purple);
 }
-/* Focused fill: keyboard focus reuses this fill (no gold outline); .is-focus is
-   the static demo of the same fill. */
 .ds-btn--primary.is-focus,
 .ds-btn--primary:focus-visible {
+  color: var(--color-black);
   background: var(--color-focus-button);
 }
 .ds-btn--secondary.is-focus,
@@ -1806,6 +1807,7 @@ a.ds-btn {
    row labels the states; the first cell of each row labels the type. */
 .ds-state-grid {
   display: grid;
+  padding: var(--spacing-2);
   grid-template-columns: auto repeat(4, max-content);
   gap: var(--spacing-4) var(--spacing-5);
   align-items: center;
@@ -2055,7 +2057,7 @@ a.ds-btn {
 }
 .ds-stat-value {
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-3xl);
+  font-size: clamp(var(--font-size-xl), 8cqi, var(--font-size-3xl));
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   /* Charcoal, not brand blue: blue is reserved for links. */

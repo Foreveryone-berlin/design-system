@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 async function openPage(page: Page, path: string) {
   await page.goto(path);
@@ -17,6 +18,7 @@ test.describe("interactive accessibility", () => {
     await expect(dialog).toBeVisible();
     // aria-modal alone proves nothing; :modal is true only after showModal().
     expect(await dialog.evaluate((el) => el.matches(":modal"))).toBe(true);
+    await expect((await new AxeBuilder({ page }).include("dialog[open]").analyze()).violations).toEqual([]);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -30,6 +32,7 @@ test.describe("interactive accessibility", () => {
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect((await new AxeBuilder({ page }).include("#faq").analyze()).violations).toEqual([]);
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -58,6 +61,7 @@ test.describe("interactive accessibility", () => {
 
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#ds-mobile-nav")).toBeVisible();
+    await expect((await new AxeBuilder({ page }).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
   });
 
   test("on-this-page disclosure works below the rail breakpoint", async ({

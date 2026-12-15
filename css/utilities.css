@@ -21,16 +21,17 @@
 .fe-btn-primary:hover,
 .fe-btn-primary.is-hover {
   background-color: var(--color-brand-primary);
+  color: var(--color-black);
 }
-/* Focused/pressed fill (matches the style guide). Keyboard focus reuses this
-   fill instead of a gold ring; .is-focus is the static demo of the same fill. */
 .fe-btn-primary:active,
 .fe-btn-primary:focus-visible,
 .fe-btn-primary.is-focus {
   background-color: var(--color-focus-button);
+  color: var(--color-black);
 }
-.fe-btn-primary:focus {
-  outline: none;
+:is(.fe-btn-primary, .fe-btn-secondary, .fe-icon-btn, .fe-icon-btn--filled-brand, .fe-play-btn):focus-visible {
+  outline: var(--spacing-1) solid var(--color-focus-visible-accent);
+  outline-offset: var(--spacing-1);
 }
 .fe-btn-primary:disabled,
 .fe-btn-primary.is-disabled {
@@ -65,17 +66,14 @@
 .fe-btn-secondary.is-hover {
   background-color: var(--color-brand-primary);
   border-color: var(--color-brand-primary);
-  color: var(--color-white);
+  color: var(--color-black);
 }
 .fe-btn-secondary:active,
 .fe-btn-secondary:focus-visible,
 .fe-btn-secondary.is-focus {
   background-color: var(--color-focus-button);
   border-color: var(--color-focus-button);
-  color: var(--color-white);
-}
-.fe-btn-secondary:focus {
-  outline: none;
+  color: var(--color-black);
 }
 .fe-btn-secondary:disabled,
 .fe-btn-secondary.is-disabled {
@@ -107,7 +105,7 @@
 .fe-icon-btn.is-hover {
   background-color: var(--color-accent-icon);
   border-color: var(--color-accent-icon);
-  color: var(--color-white);
+  color: var(--color-brand-dark);
 }
 .fe-icon-btn:active,
 .fe-icon-btn:focus-visible,
@@ -116,9 +114,6 @@
   background-color: var(--color-focus-button);
   border-color: var(--color-focus-button);
   color: var(--color-white);
-}
-.fe-icon-btn:focus {
-  outline: none;
 }
 .fe-icon-btn:disabled,
 .fe-icon-btn.is-disabled {
@@ -157,7 +152,7 @@
   height: 1.25rem;
 }
 
-/* Filled brand icon (category / functional markers: orange + white glyph) */
+/* Filled brand icon */
 .fe-icon-btn--filled-brand {
   display: inline-flex;
   align-items: center;
@@ -168,7 +163,7 @@
   background-color: var(--color-accent-icon);
   border: 2px solid var(--color-accent-icon);
   border-radius: var(--radius-circle);
-  color: var(--color-white);
+  color: var(--color-brand-dark);
   cursor: pointer;
   transition:
     background-color var(--transition-fast),
@@ -181,9 +176,6 @@
   background-color: var(--color-focus-button);
   border-color: var(--color-focus-button);
   color: var(--color-white);
-}
-.fe-icon-btn--filled-brand:focus {
-  outline: none;
 }
 .fe-icon-btn--filled-brand:disabled {
   opacity: 0.5;
@@ -250,22 +242,21 @@
 .fe-play-btn svg.ds-icon-glyph--sm,
 .fe-play-btn svg.ds-icon-glyph--md,
 .fe-play-btn svg.ds-icon-glyph--lg {
-  color: var(--color-white);
+  color: inherit;
   fill: currentColor;
   stroke: none;
 }
 .fe-play-btn:hover,
 .fe-play-btn.is-hover {
   background-color: var(--color-brand-primary);
+  color: var(--color-brand-dark);
 }
 .fe-play-btn:active,
 .fe-play-btn:focus-visible,
 .fe-play-btn.is-pressed,
 .fe-play-btn.is-focus {
   background-color: var(--color-focus-button);
-}
-.fe-play-btn:focus {
-  outline: none;
+  color: var(--color-white);
 }
 .fe-play-btn:disabled,
 .fe-play-btn.is-disabled {

@@ -158,7 +158,7 @@ const rampHex: Record<string, Record<string, string>> = {
   lavender: { "50": "#FBF9FF", "100": "#F7F3FF", "150": "#F2EEFF", "200": "#EEE8FF", "300": "#E6DCFF", "400": "#DDD1FF", "500": "#D5C5FF", "600": "#AA9ECC", "700": "#807699", "800": "#554F66", "900": "#2B2733" },
 };
 
-// Pick a legible step label: white on dark swatches, charcoal on light ones.
+// Use white where it reaches 4.5:1, otherwise use the darkest text.
 function labelColor(hex: string): string {
   const toLin = (c: number) =>
     c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -166,7 +166,7 @@ function labelColor(hex: string): string {
   const g = toLin(parseInt(hex.slice(3, 5), 16) / 255);
   const b = toLin(parseInt(hex.slice(5, 7), 16) / 255);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.35 ? "#FFFFFF" : "#1E1E1E";
+  return 1.05 / (luminance + 0.05) >= 4.5 ? "var(--color-white)" : "var(--color-black)";
 }
 
 const colorRamps = Object.entries(rampHex).map(([family, steps]) => ({

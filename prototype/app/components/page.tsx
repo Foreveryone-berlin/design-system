@@ -66,10 +66,8 @@ export default function ComponentsPage() {
       <section id="button-states" className="ds-section">
         <h3 className="ds-subsection-title">Button states</h3>
         <p className="ds-section-intro">
-          The four pill button variants across Default, Hover, Focused, and
-          Disabled per the style guide. Hover and focused are shown statically
-          here; on real keyboard focus the button shows the same focused fill
-          (no outline). The Focused column is the pressed/selected fill.
+          Compare the four button styles. The Focused column shows the pressed
+          fill. Tab to a button to see its keyboard focus ring.
         </p>
         <div className="ds-state-grid">
           <span aria-hidden="true" />
@@ -138,9 +136,8 @@ export default function ComponentsPage() {
           Neutral circular controls use{" "}
           <code className="ds-code">.fe-icon-btn</code>. Category-style filled
           markers use{" "}
-          <code className="ds-code">.fe-icon-btn--filled-brand</code> (Blue
-          ground, white glyph via <code className="ds-code">currentColor</code>
-          ). Social buttons, WhatsApp included, use the plain neutral{" "}
+          <code className="ds-code">.fe-icon-btn--filled-brand</code> with a
+          dark symbol on Orange. Social buttons, WhatsApp included, use the plain neutral{" "}
           <code className="ds-code">.fe-icon-btn</code> with no network colour
           and darken on hover and press. The play button ships in two sizes
           (<code className="ds-code">.fe-play-btn</code> and{" "}
@@ -186,9 +183,8 @@ export default function ComponentsPage() {
         <h3 className="ds-subsection-title">Icon button states</h3>
         <p className="ds-section-intro">
           The neutral <code className="ds-code">.fe-icon-btn</code> across
-          Default, Hover, Focused, and Disabled per the style guide. Hover and
-          focused are shown statically here; on real keyboard focus the button
-          shows the same focused fill (no gold ring).
+          Default, Hover, Focused and Disabled states. Tab to a button to see
+          its keyboard focus ring.
         </p>
         <div className="ds-state-matrix">
           <span className="ds-state-matrix__label">Default</span>

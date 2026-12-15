@@ -27,7 +27,7 @@ export default function PrintPage() {
 
       <section className="ds-section">
         <h2 className="ds-section-title">Digital vs print at a glance</h2>
-        <div className="ds-table-wrap">
+        <div className="ds-table-wrap" role="region" aria-label="Digital and print comparison" tabIndex={0}>
           <table className="ds-table">
             <thead>
               <tr>
@@ -86,7 +86,7 @@ export default function PrintPage() {
           Print values for Navy, Teal, Pink, and Yellow (October 2026 palette)
           are still being determined: ask Roxana before using them in print.
         </p>
-        <div className="ds-table-wrap">
+        <div className="ds-table-wrap" role="region" aria-label="CMYK values" tabIndex={0}>
           <table className="ds-table">
             <thead>
               <tr>
