@@ -127,7 +127,7 @@ export default function LogoPage() {
               const src = `/images/logo/canva/${variant.toLowerCase()}-${colour.toLowerCase()}.png`;
               return (
                 <AssetTile key={src} src={src} label={`${variant}, ${colour}`} className="ds-icon-specimen">
-                  <img src={src} alt="" width={120} height={120} loading="lazy"
+                  <img src={src} alt="ForEveryone logo" width={120} height={120} loading="lazy"
                     style={{ objectFit: "contain", padding: "var(--spacing-3)", background: colour === "White" ? "var(--color-brand-navy)" : "var(--color-brand-warm-white)" }} />
                 </AssetTile>
               );
