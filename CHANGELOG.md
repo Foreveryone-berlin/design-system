@@ -6,18 +6,18 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ### Changed
 
-- Follow Brand Book v2 for logo sizes, dark sections, print colours, photo consent and image descriptions.
-- Remove the venue’s name, logos and sign examples throughout the guide.
+- Apply Brand Book v2 to logos, colour, photo consent and writing examples. Remove the retired venue’s branding.
+- Update the homepage totals to 28 components and 17 patterns, delay the setup link and simplify 95 release notes.
 
 ### Added
 
-- Add Sand and Stone for web pages and documents, plus 17 workshop illustrations and 25 decorative accents.
-- Add swipeable slideshows and a lightbox with captions, including two examples and credits for all nine photos.
+- Add Sand and Stone and 81 Canva files: 17 illustrations, 25 accents, 18 shapes, 7 icons, 6 logos and 8 QR codes.
+- Add swipeable slideshows and a lightbox with optional captions, a testimonial example and nine credited photos.
 
 ### Fixed
 
-- Keep controls still while photos load and delay the homepage setup link until the title animation ends.
-- Improve button contrast, keyboard focus, table navigation and layouts on small phones.
+- Keep photos steady as they load, offer a retry if they fail and redirect old testimonial links to Patterns.
+- Improve button contrast, keyboard focus, table navigation and phone layouts. Clarify when buttons use Orange.
 
 ## [1.27.0] - 2026-12-14
 
