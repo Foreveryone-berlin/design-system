@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: "/foundations" },
 };
 
-// Primary palette (October 2026 update, ahead of Brand Book v2.0) with the role
+// Core palette (Brand Book v2.0) with the role
 // + usage line for each colour, so the "what is this colour for" decision is
 // visible up front rather than only as a small badge on a swatch.
 const primaryRoles = [
@@ -18,7 +18,7 @@ const primaryRoles = [
     role: "Accent only",
     text: "charcoal",
     usage:
-      "Must appear in every layout, printed piece, and social post. Never for text, buttons, or links, and never a full background behind text.",
+      "Include Orange accents in every layout. Reserve Orange button fills for existing web interaction states.",
   },
   {
     name: "Lime Green",
@@ -53,22 +53,6 @@ const primaryRoles = [
     usage: "Occasional backgrounds for covers and standout moments. White text only.",
   },
   {
-    name: "Teal",
-    var: "var(--color-teal-deep)",
-    hex: "#0F6E6E",
-    role: "Shape",
-    text: "white",
-    usage: "White text on Teal shapes. Never a full background.",
-  },
-  {
-    name: "Blue",
-    var: "var(--color-brand-secondary)",
-    hex: "#3F00EB",
-    role: "Digital only",
-    text: "white",
-    usage: "Shapes and selected digital headline words on Warm White or Lavender. Keep existing web controls.",
-  },
-  {
     name: "Charcoal",
     var: "var(--color-brand-dark)",
     hex: "#1E1E1E",
@@ -86,15 +70,33 @@ const primaryRoles = [
   },
 ];
 
-// Secondary colours (October 2026 update).
+// Supporting colours and functional neutrals.
 const neutralSecondaryRoles = [
+  {
+    name: "Teal",
+    var: "var(--color-teal-deep)",
+    hex: "#0F6E6E",
+    role: "Shape",
+    text: "white",
+    usage: "White text on Teal shapes. Never a full background.",
+  },
+  {
+    name: "Blue",
+    var: "var(--color-brand-secondary)",
+    hex: "#3F00EB",
+    role: "Digital only",
+    text: "white",
+    usage: "Shapes and selected digital headline words on Warm White or Lavender. Keep existing web controls.",
+  },
   ...["Sand", "Stone"].map((name) => ({
     name,
     var: `var(--color-brand-${name.toLowerCase()})`,
     hex: name === "Sand" ? "#C8C0B5" : "#F0EDE7",
     role: "Neutral",
     text: "charcoal",
-    usage: "For documents and the website, not social posts.",
+    usage: name === "Sand"
+      ? "Table headers and dividers on the website and in documents."
+      : "Cards and callouts on the website and in documents.",
   })),
   {
     name: "Pink",
@@ -387,8 +389,7 @@ export default function TokensPage() {
 
         <h3 className="ds-subsection-title">Secondary colours and neutrals</h3>
         <p className="ds-section-intro">
-          Secondary colours support the primary palette without competing with
-          it.
+          Use supporting colours for shapes and emphasis. Keep Sand and Stone off social posts.
         </p>
         <div className="ds-role-grid">
           {neutralSecondaryRoles.map((c) => (
@@ -432,7 +433,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Numeric tints (50–900) from the 2026 style guide. 500 is the brand
           &ldquo;main&rdquo; for orange, green, blue, and lavender; neutral 900
-          is Charcoal. Orange stays accent only, never behind text.
+          is Charcoal. Use Orange for accents rather than section backgrounds.
         </p>
         <div className="ds-ramps">
           {colorRamps.map(({ family, steps }) => (
@@ -467,8 +468,8 @@ export default function TokensPage() {
             color: "var(--color-theme-8)",
           }}
         >
-          Use Navy for dark sections. Teal and Blue fills are for shapes, not layout backgrounds. Orange
-          is accent only: never behind text, and never on buttons or links.
+          Use Navy for dark sections. Teal and Blue fills are for shapes, not layout backgrounds.
+          Web controls follow the interaction states shown in <a href="/components#button-states">Components</a>.
         </p>
         <div className="ds-combos">
           <div
@@ -522,9 +523,13 @@ export default function TokensPage() {
             <strong>Navy</strong>
             <span>White text: covers, standout moments</span>
           </div>
-          <div className="ds-combo" style={{ background: "var(--color-brand-pink)", color: "var(--color-brand-charcoal)" }}>
-            <strong>Pink</strong>
-            <span>Charcoal text with Teal accents</span>
+          <div className="ds-combo" style={{ background: "var(--color-brand-sand)", color: "var(--color-brand-charcoal)" }}>
+            <strong>Sand</strong>
+            <span>Charcoal text on table headers</span>
+          </div>
+          <div className="ds-combo" style={{ background: "var(--color-brand-stone)", color: "var(--color-brand-charcoal)" }}>
+            <strong>Stone</strong>
+            <span>Charcoal text on cards and callouts</span>
           </div>
           <div
             className="ds-combo"
@@ -547,8 +552,8 @@ export default function TokensPage() {
           >
             <strong>Orange #FF7A3A</strong>
             <span>
-              Disallowed behind text and on buttons or links. Accent only:
-              icons, blobs, borders, marks.
+              Do not use for body text, links or section backgrounds. Use for
+              decorative icons, borders and marks.
             </span>
           </div>
         </div>
@@ -756,27 +761,16 @@ export default function TokensPage() {
 
         <h3 className="ds-subsection-title">QR codes</h3>
         <p className="fe-body">
-          Frame each QR code in a solid <strong>Orange</strong> border with four
-          rounded corners, on a White or Warm White background, with Orange in
-          its approved role as a border accent. No tilt, no effects; leave even
-          breathing space between the code and the border.
+          Use Charcoal on Warm White. Leave clear space inside the rounded
+          Orange border. Add a readable address, link it on screen and test
+          the code at its final size. Do not rotate it or add effects.
         </p>
         <div className="ds-qr-demo">
-          <a
-            className="ds-qr-frame"
-            href="https://foreveryone.berlin"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* Real, scannable QR encoding https://foreveryone.berlin.
-                eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/illustrations/qr-foreveryone.svg"
-              alt="QR code linking to foreveryone.berlin"
-              width={132}
-              height={132}
-              className="ds-qr-code"
-            />
+          <a href="https://foreveryone.berlin">
+            <span className="ds-qr-frame">
+              <img src="/illustrations/qr-foreveryone.svg" alt="" width={132} height={132} className="ds-qr-code" />
+            </span>
+            foreveryone.berlin
           </a>
         </div>
       </section>

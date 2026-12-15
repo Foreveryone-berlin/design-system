@@ -24,8 +24,8 @@ export default function GuidelinesPage() {
             primary text colour.
           </li>
           <li>
-            <strong>Orange is decorative only</strong> (icons, strokes, accents,
-            borders). Never a background behind text and never headline text.
+            Use <strong>Orange</strong> for icons, strokes and borders, not for
+            headline text or section backgrounds. Web buttons keep their interaction colours.
           </li>
           <li>
             <strong>Navy</strong> is the dark background, with White text. Teal and Blue fills belong on shapes, not full sections.
