@@ -16,10 +16,11 @@
 - Add 17 workshop illustrations and 25 visual accents from the December brand kit.
 - Crossfade full photos without moving the lightbox controls between portrait and landscape shots.
 - Drag slides with a mouse or swipe on a touchscreen.
-- Credit all nine slideshow photos and the café photo with direct links to Unsplash.
+- Credit all nine slideshow photos and the homepage photo with direct links to Unsplash.
 
 ### Changed
 
+- Retire the venue name, signs and logo guidance from the design system.
 - Show the homepage setup link after the headline underline finishes.
 
 ## [1.27.0] - 2026-12-14

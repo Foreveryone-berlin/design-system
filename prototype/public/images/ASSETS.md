@@ -10,11 +10,11 @@ The hero and four card crops use 2400 px sources. The five additional slideshow 
 
 | File | Slot | Photographer | Unsplash photo | Crop |
 |------|------|--------------|----------------|------|
-| `hero-cafe.jpg` | Home hero and the `/patterns` "Hero with blob photo" specimen | Toa Heftiba ([@heftiba](https://unsplash.com/@heftiba)) | [`0baDgWmslZ8`](https://unsplash.com/photos/0baDgWmslZ8) (`photo-1582298537624-c6a00f906e51`) | 1090×1094, cover, right |
+| `hero-community.jpg` | Home hero and the `/patterns` "Hero with blob photo" specimen | Toa Heftiba ([@heftiba](https://unsplash.com/@heftiba)) | [`0baDgWmslZ8`](https://unsplash.com/photos/0baDgWmslZ8) (`photo-1582298537624-c6a00f906e51`) | 1090×1094, cover, right |
 | `card-pottery.jpg`, `us-pottery.jpg` | Switcher card, Arts and Crafts | Pew Nguyen ([@nguyentrungnguyen](https://unsplash.com/@nguyentrungnguyen)) | [`QTuikYkByFs`](https://unsplash.com/photos/QTuikYkByFs) (`photo-1673339065001-a30d6c343cdd`) | 720×450, cover, attention, brightness ×1.12 |
 | `card-wellbeing.jpg`, `us-wellbeing.jpg` | Switcher card, Balance and Wellness | Jaspinder Singh ([@jaspindersingh](https://unsplash.com/@jaspindersingh)) | [`vpVE1Xk1eR4`](https://unsplash.com/photos/vpVE1Xk1eR4) (`photo-1683056255281-e52a141924f0`) | 720×450, cover, attention |
 | `card-drawing.jpg`, `us-drawing.jpg` | Switcher card, Expression | Júlia Assis ([@julia_assis](https://unsplash.com/@julia_assis)) | [`D9xb8dJYp5E`](https://unsplash.com/photos/D9xb8dJYp5E) (`photo-1770739879041-22f0dfc37301`) | 720×450, cover, attention |
-| `card-community-evening.jpg`, `us-community-evening.jpg` | Switcher card, Community Cafe Evening event | Yael Hofnung ([@yayosh](https://unsplash.com/@yayosh)) | [`TiuO1945oQ8`](https://unsplash.com/photos/TiuO1945oQ8) (`photo-1660807304251-9e2012336d19`) | 720×450 from a 2400×1500 band at y=1400, so no head is clipped |
+| `card-community-evening.jpg`, `us-community-evening.jpg` | Switcher card, Community Games Evening event | Yael Hofnung ([@yayosh](https://unsplash.com/@yayosh)) | [`TiuO1945oQ8`](https://unsplash.com/photos/TiuO1945oQ8) (`photo-1660807304251-9e2012336d19`) | 720×450 from a 2400×1500 band at y=1400, so no head is clipped |
 | `us-knitting.jpg` | Slideshow | Danial Dezfouli | [F3ZuM7Aasvg](https://unsplash.com/photos/F3ZuM7Aasvg) | 1600×2000, uncropped |
 | `us-guitar.jpg` | Slideshow | Peter Vimalis | [NyETq6I5czw](https://unsplash.com/photos/NyETq6I5czw) | 1600×2400, uncropped |
 | `us-flowers.jpg` | Slideshow | Diana Shchurova | [YCfrwmyVMeU](https://unsplash.com/photos/YCfrwmyVMeU) | 1600×2400, uncropped |
@@ -23,7 +23,7 @@ The hero and four card crops use 2400 px sources. The five additional slideshow 
 
 Alt text lives in `app/page.tsx`, `app/patterns/page.tsx`, `content/workshop-listings.ts` and `content/slideshow-photos.ts`.
 
-`hero-cafe.jpg` is also the photo inlined by `prototype/scripts/build-guide-og.mjs` for its `photo` card variant.
+`hero-community.jpg` is also the photo inlined by `prototype/scripts/build-guide-og.mjs` for its `photo` card variant.
 
 Card luminance is kept within a narrow band so the four cards read as one row; check a new pick with `node scripts/normalize-workshop-tones.mjs --dry-run`, which reports the mean and the card-crop mean per file.
 

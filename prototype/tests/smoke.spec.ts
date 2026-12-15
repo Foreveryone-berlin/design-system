@@ -39,6 +39,6 @@ for (const route of routes) {
 
 test("homepage hero image is reachable", async ({ page }) => {
   await page.goto("/");
-  const hero = page.locator('img[src*="hero-cafe"]').first();
+  const hero = page.locator('img[src*="hero-community"]').first();
   await expect(hero).toBeVisible();
 });

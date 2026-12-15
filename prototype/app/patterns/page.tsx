@@ -303,7 +303,7 @@ export default function PatternsPage() {
           </div>
           <div className="ds-hero-image-wrap">
             <Image
-              src="/images/hero-cafe.jpg"
+              src="/images/hero-community.jpg"
               alt="Five friends sitting around a wooden table talking over coffee."
               width={1090}
               height={1094}

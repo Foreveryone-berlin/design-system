@@ -81,7 +81,7 @@ const tools = [
 ];
 
 const photographs = [
-  ["Café", "Toa Heftiba", "0baDgWmslZ8"],
+  ["Friends around a table", "Toa Heftiba", "0baDgWmslZ8"],
   ["Pottery", "Pew Nguyen", "QTuikYkByFs"],
   ["Yoga", "Jaspinder Singh", "vpVE1Xk1eR4"],
   ["Outdoor painting", "Júlia Assis", "D9xb8dJYp5E"],

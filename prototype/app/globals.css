@@ -1966,7 +1966,7 @@ a.ds-btn {
   margin-bottom: 0;
 }
 /* Hero photo in an organic blob mask (Brand Book v1.0 p.27). blob-4.svg
-   is near-square, so the cafe crop fills without heavy letterboxing. */
+   is near-square, so the group photo fills without heavy letterboxing. */
 .ds-hero-image-wrap {
   aspect-ratio: 320 / 333;
   overflow: hidden;

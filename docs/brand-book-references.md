@@ -22,14 +22,14 @@ Which document governs which brand domain, and how the repo relates to each.
 | Domain | Governed by | Repo implementation |
 |---|---|---|
 | Brand voice, tone, personality | Brand Book p.8–9 | `/brand` page; `docs` |
-| Naming (ForEveryone, No. 52 Cafe, UK English) | Brand Book p.6 | `/brand`, `/guidelines` |
+| Naming (ForEveryone, UK English) | Brand Book p.6 | `/brand`, `/guidelines` |
 | Logo system, variations, safe zone, incorrect usage | Brand Book p.10–14 | [`logo-usage.md`](logo-usage.md); `/logo` |
 | Colour palette + accessibility pairings | Brand Book p.15–20 | [`color-audit-2026.md`](color-audit-2026.md); `tokens/colors.json`; `/foundations`, `/accessibility` |
 | Typography (Filson Pro digital; Young Serif print) | Brand Book p.21–24 | `tokens/typography.json`; `/foundations` |
 | Visual elements (workshop icons, illustrations, accent marks, blobs, waves) | Brand Book p.25–28 | [`visual-styles.md`](visual-styles.md); `/visual-elements` |
 | Imagery, photography ethics, alt text | Brand Book p.29–36 | `/accessibility` (alt text), `/governance` (ethics), `visual-styles.md` |
 | Layout, grid, QR codes | Brand Book p.37 | `/foundations` layout section |
-| Print & physical (CMYK, print purple, document greys, cafe signs) | Brand Book p.16–17, 38 | `/print` page; print-namespaced tokens |
+| Print & physical (CMYK, print purple, document greys) | Brand Book p.16–17, 38 | `/print` page; print-namespaced tokens |
 | Contacts, permissions, versioning | Brand Book p.7 | `/governance`; `CHANGELOG.md` |
 
 ## Web implementation

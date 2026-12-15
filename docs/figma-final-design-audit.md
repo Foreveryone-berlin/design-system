@@ -12,11 +12,11 @@ Audit of the ForEveryone website Figma file against this repo, September 2026.
 
 | Group | Sections |
 | --- | --- |
-| Marketing pages, desktop 1440 + mobile 426 | Home, About Us, Contact Us, Cafe, Volunteer Us, Partner Page, Landing Page - Google Ads, EU Project × 3 (Overview, Toolbox, Peer Support) |
+| Marketing pages, desktop 1440 + mobile 426 | Home, About Us, Contact Us, Volunteer Us, Partner Page, Landing Page - Google Ads, EU Project × 3 (Overview, Toolbox, Peer Support) |
 | Transactional | Newsletter popup, Thank You × 3 (newsletter, workshop, contact) |
 | Design system | `Style Guide` (`938:7171`): `Components 👌`, `Colors 👌`, `Typography Guidelines ✌️`, `Space`, `Spacing Guide`, `Branding` |
 | In progress | `WIP`, `SheLeads`, `Desktop Web`, `Clay connection`, `MessyPottery`, four `To Do` boards |
-| Stale | hidden `Old Design` text, hidden `Cafe` (`1000:16563`), hidden 375px `Home_page_mobile`, loose page screenshots, a Slack `.mov` URL as a text layer |
+| Stale | hidden `Old Design` text, hidden 375px `Home_page_mobile`, loose page screenshots, a Slack `.mov` URL as a text layer |
 
 Only `Style Guide` is a source for `tokens/` and `css/`. The page designs are the source for
 the live Elementor site (see [`integrations/elementor/`](../integrations/elementor/)), not
