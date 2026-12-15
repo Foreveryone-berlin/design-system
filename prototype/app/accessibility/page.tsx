@@ -148,8 +148,8 @@ export default function AccessibilityPage() {
             >
               axe-core
             </a>{" "}
-            scan runs over the prototype&rsquo;s key routes and fails the build on
-            serious or critical WCAG 2.1 AA violations.
+            scan checks all 14 pages, including colour samples and button states.
+            Any violation of the selected WCAG rules through 2.2 AA fails the test.
           </li>
           <li>
             <strong>Cross-browser:</strong>{" "}
