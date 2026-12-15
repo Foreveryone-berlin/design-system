@@ -32,14 +32,13 @@ test("one slide fills the scroller at every width", async ({ page, isMobile }) =
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/patterns", { waitUntil: "networkidle" });
 
-    const box = await page.locator(VIEWPORT).boundingBox();
-    const slide = await page.locator(SLIDE).first().boundingBox();
-    expect(box).not.toBeNull();
-    expect(slide).not.toBeNull();
-
-    // flex-basis: 100% resolves against the scroller, so the slide matches the
-    // viewport to within the card's 1px border on each side.
-    expect(Math.abs(slide!.width - box!.width)).toBeLessThanOrEqual(2);
+    await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+    // Measure both boxes in one frame so the sidebar cannot resize between reads.
+    const difference = await page.locator(VIEWPORT).evaluate(viewport => {
+      const slide = viewport.querySelector(".fe-testimonial-slider__slide")!;
+      return Math.abs(slide.getBoundingClientRect().width - viewport.getBoundingClientRect().width);
+    });
+    expect(difference).toBeLessThanOrEqual(2);
   }
 });
 

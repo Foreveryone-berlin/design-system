@@ -236,17 +236,27 @@ test.describe("interactive accessibility", () => {
     for (const counter of await counters.all()) await expect(counter).toBeHidden();
     for (const label of await labels.all()) await expect(label).toBeHidden();
     await expect(stats).toHaveCSS("animation-delay", "0.65s");
-    await stats.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
-    for (let index = 0; index < 4; index++) {
-      await expect.poll(async () => Number(await counters.nth(index).textContent())).toBeGreaterThan(0);
-      await expect(counters.nth(index)).toBeVisible();
-      await expect(labels.nth(index)).toBeVisible();
-      for (let later = index + 1; later < 4; later++) {
-        await expect(counters.nth(later)).toHaveText("0");
-        await expect(counters.nth(later)).toBeHidden();
-        await expect(labels.nth(later)).toBeHidden();
-      }
-    }
+    // Sample each reveal in the page, before browser round trips can miss the next one.
+    const reveals = await stats.evaluate(element => new Promise<string[]>(resolve => {
+      const snapshots: string[] = [];
+      const observer = new MutationObserver(() => {
+        const state = Array.from(element.querySelectorAll(".ds-stat"), tile => {
+          const value = tile.querySelector<HTMLElement>("[data-counter-visible]")!;
+          const label = tile.querySelector<HTMLElement>(".ds-stat-label")!;
+          const visible = (el: HTMLElement) => getComputedStyle(el).visibility === "visible" && el.offsetWidth > 0;
+          if (visible(value) && visible(label)) return "1";
+          return !visible(value) && !visible(label) && value.textContent === "0" ? "0" : "?";
+        }).join("");
+        snapshots.push(state);
+        if (snapshots.length === 4) {
+          observer.disconnect();
+          resolve(snapshots);
+        }
+      });
+      observer.observe(element, { subtree: true, attributeFilter: ["data-counter-visible"] });
+      element.getAnimations().forEach(animation => animation.finish());
+    }));
+    expect(reveals).toEqual(["1000", "1100", "1110", "1111"]);
     await expect(counters).toHaveText(["103", "28", "17", "11"]);
     for (const [name, href] of [["Color tokens", "/foundations#colors"], ["Components", "/components"], ["Patterns", "/patterns"], ["Agent skills", "/agent-skills"]]) {
       await expect(stats.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
