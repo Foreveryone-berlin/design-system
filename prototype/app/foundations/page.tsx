@@ -1,4 +1,5 @@
 import CodeBlock from "../_components/CodeBlock";
+import AssetTile from "../_components/AssetTile";
 
 export const metadata = {
   title: "Foundations",
@@ -18,7 +19,7 @@ const primaryRoles = [
     role: "Accent only",
     text: "charcoal",
     usage:
-      "Include Orange accents in every layout. Reserve Orange button fills for existing web interaction states.",
+      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with dark labels.",
   },
   {
     name: "Lime Green",
@@ -632,7 +633,7 @@ export default function TokensPage() {
           <div className="ds-dodont__do">
             <p className="ds-dodont__label">Do</p>
             <ul>
-              <li>Left-align all headlines and body text.</li>
+              <li>Left-align body text. Centre a short headline only on a title slide or a short sign.</li>
               <li>Use bullet points only for lists of two or more items.</li>
               <li>Keep paragraphs whole; avoid isolated single words or lines.</li>
             </ul>
@@ -642,7 +643,7 @@ export default function TokensPage() {
             <ul>
               <li>Justify text to both the left and right edges.</li>
               <li>Hyphenate words at the end of a line.</li>
-              <li>Centre-align body copy of three or more lines.</li>
+              <li>Tilt dates, times, places or other key details.</li>
             </ul>
           </div>
         </div>
@@ -751,11 +752,10 @@ export default function TokensPage() {
           </li>
           <li>
             <strong>Alignment:</strong> left-align body text and headings by
-            default. Centre display headlines on full-bleed title slides only.
+            default. Only centre short headlines on title slides or signs.
           </li>
           <li>
-            Never align text to both edges; never centre-align body copy of three
-            or more lines.
+            Keep words whole and avoid a single word on the last line.
           </li>
         </ul>
 
@@ -772,6 +772,26 @@ export default function TokensPage() {
             </span>
             foreveryone.berlin
           </a>
+        </div>
+      </section>
+
+      <section className="ds-section">
+        <h2 id="qr-downloads" className="ds-section-title">QR downloads</h2>
+        <p className="fe-body">Download a code from the Canva Brand Kit. Scan the finished layout to check the destination before printing.</p>
+        <div className="ds-icon-specimens">
+          {[
+            ["homepage", "Homepage"], ["workshops-events", "Workshops and events"],
+            ["newsletter", "Newsletter"], ["paypal", "PayPal"],
+            ["instagram", "Instagram"], ["facebook", "Facebook"],
+            ["linkedin", "LinkedIn"], ["google-maps", "Google Maps"],
+          ].map(([file, label]) => {
+            const src = `/images/qr-codes/${file}.png`;
+            return (
+              <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
+                <img src={src} alt="" width={120} height={120} style={{ objectFit: "contain" }} />
+              </AssetTile>
+            );
+          })}
         </div>
       </section>
     </>

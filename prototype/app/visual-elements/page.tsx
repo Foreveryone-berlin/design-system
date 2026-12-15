@@ -21,6 +21,18 @@ import { UI_GLYPH_DIR } from "../_components/ui-glyph-markup";
 
 const brandArtwork = [
   {
+    title: "Contact icons",
+    folder: "contact-icons",
+    guidance: "Use these Charcoal icons beside a contact detail or a link with a clear label.",
+    files: ["Email_1.svg", "Email_2.svg", "Facebook.svg", "Instagram.svg", "LinkedIn_1.svg", "LinkedIn_2.svg", "Location.svg"],
+  },
+  {
+    title: "Canva shapes",
+    folder: "canva-shapes",
+    guidance: "Use these Lime Green shapes on Warm White or Navy to frame a photo or support text. Keep pastels apart. On a pastel background, use a Warm White shape.",
+    files: Array.from({ length: 18 }, (_, i) => `Shape_${i + 1}.svg`),
+  },
+  {
     title: "Workshop illustrations",
     folder: "workshop-illustrations",
     guidance: "Choose an illustration that matches the activity. Keep its colours and proportions, without shadows or effects.",

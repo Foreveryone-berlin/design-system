@@ -106,11 +106,10 @@ export default function GuidelinesPage() {
         <ul className="ds-rule-list">
           <li>
             <strong>Left-align</strong> all body text and headings by default.
-            Centre display headlines on full-bleed title slides only.
+            Centre a short headline only on a title slide or a short sign.
           </li>
           <li>
-            Never align text to both the left and right edges (no justified
-            text), and never centre-align body copy of three or more lines.
+            Keep dates, times and places horizontal. Do not justify body text.
           </li>
           <li>
             Keep generous margins (48&ndash;64px digital) and let photography and

@@ -1,4 +1,5 @@
 import LogoClearSpace from "../_components/LogoClearSpace";
+import AssetTile from "../_components/AssetTile";
 
 export const metadata = {
   title: "Logo",
@@ -14,7 +15,7 @@ const atAGlance = [
   ["Symbol minimum width", "32 px / 8 mm"],
   ["Approved colours", "Charcoal, White"],
   ["Safe zone", "Capital F height for wordmarks, half the symbol height for the symbol"],
-  ["Asset location", "Google Drive, Canva Brand Kit (access-restricted)"],
+  ["Asset location", "Logo downloads below, Google Drive or the Canva Brand Kit"],
 ];
 
 const backgrounds = [
@@ -115,6 +116,24 @@ export default function LogoPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Clear space</h2>
         <LogoClearSpace />
+      </section>
+
+      <section className="ds-section">
+        <h2 id="logo-downloads" className="ds-section-title">Logo downloads</h2>
+        <p className="fe-body">Choose the original Canva file for your background. The Navy preview behind White logos is not part of the download.</p>
+        <div className="ds-icon-specimens">
+          {["Horizontal", "Stacked", "Symbol"].flatMap(variant =>
+            ["Charcoal", "White"].map(colour => {
+              const src = `/images/logo/canva/${variant.toLowerCase()}-${colour.toLowerCase()}.png`;
+              return (
+                <AssetTile key={src} src={src} label={`${variant}, ${colour}`} className="ds-icon-specimen">
+                  <img src={src} alt="" width={120} height={120} loading="lazy"
+                    style={{ objectFit: "contain", padding: "var(--spacing-3)", background: colour === "White" ? "var(--color-brand-navy)" : "var(--color-brand-warm-white)" }} />
+                </AssetTile>
+              );
+            })
+          )}
+        </div>
       </section>
 
       <section className="ds-section">

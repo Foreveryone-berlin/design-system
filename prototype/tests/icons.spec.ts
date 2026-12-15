@@ -1,5 +1,25 @@
 import { test, expect } from "@playwright/test";
 
+for (const [path, folder, count, format] of [
+  ["/visual-elements", "contact-icons", 7, "SVG"],
+  ["/visual-elements", "canva-shapes", 18, "SVG"],
+  ["/logo", "logo/canva", 6, "PNG"],
+  ["/foundations", "qr-codes", 8, "PNG"],
+] as const) {
+  test(`Canva downloads match previews and formats for ${folder}`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const links = page.locator(`a[download][href*="/${folder}/"]`);
+    await expect(links).toHaveCount(count);
+    await expect(page.getByRole("link", { name: new RegExp(`download as ${format}$`) }).and(links)).toHaveCount(count);
+    const mismatches = await links.evaluateAll(items => items.filter(item => {
+      const src = item.getAttribute("href");
+      return !src || item.querySelector("img")?.getAttribute("src") !== src ||
+        item.getAttribute("download") !== src.split("/").pop();
+    }).map(item => item.getAttribute("href")));
+    expect(mismatches).toEqual([]);
+  });
+}
+
 test("visual-elements catalog renders all icon families without double chips", async ({ page }) => {
   await page.goto("/visual-elements", { waitUntil: "networkidle" });
 

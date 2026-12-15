@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" data-name="Layer 1" viewBox="0 0 1079.47 406.68" width="1079.469970703125" height="406.67999267578125">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #d4e6a8;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" y="-27.11" width="1079.47" height="433.79"/>
+    </clipPath>
+  </defs>
+  <g class="cls-3">
+    <path class="cls-2" d="M-225.92,358.88l46.69-50.58c46.69-50.58,140.07-151.75,233.46-205.14,93.39-53.54,186.77-59.15,280.16-49.34s186.77,35.33,280.15,54.79c93.39,19.45,186.77,32.84,280.16,9.34,93.39-23.66,186.77-84.36,233.46-114.71l46.69-30.35v434.23H-225.92v-48.24Z"/>
+  </g>
+</svg>

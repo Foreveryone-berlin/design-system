@@ -5,9 +5,7 @@ import type { ReactNode } from "react";
  * a dense catalog gains no extra link row per item: the `SVG ↓` marker sits next
  * to the name and takes the label's own colour rather than link blue.
  *
- * Downloads the file the page just rendered, so the saved bytes are always real
- * SVG. Use instead of sending people to a GitHub file view to save from: that
- * view is an HTML page, and saving it writes HTML into a .svg file.
+ * Download the original SVG or PNG rather than a file viewer's HTML.
  */
 export default function AssetTile({
   src,
@@ -22,6 +20,7 @@ export default function AssetTile({
   children: ReactNode;
 }) {
   const filename = src.split("/").pop() ?? "asset.svg";
+  const format = filename.toLowerCase().endsWith(".png") ? "PNG" : "SVG";
 
   return (
     <a
@@ -33,10 +32,10 @@ export default function AssetTile({
       <span className="ds-asset-tile__label">
         {label}
         <span className="ds-asset-tile__hint" aria-hidden="true">
-          (SVG&nbsp;&darr;)
+          ({format}&nbsp;&darr;)
         </span>
       </span>
-      <span className="ds-visually-hidden">, download as SVG</span>
+      <span className="ds-visually-hidden">, download as {format}</span>
     </a>
   );
 }

@@ -66,7 +66,7 @@ const voiceTraits = [
 const copyPairs = [
   {
     context: "Workshop invite",
-    use: "Never drawn before? No problem! No experience needed, just come as you are and enjoy the moment with new faces!",
+    use: "Join us for an afternoon of drawing. No experience needed. We’ll show you how to get started.",
     avoid:
       "This workshop is suitable for all skill levels, including those with no prior drawing experience. Attendees are encouraged to participate regardless of their background.",
   },
@@ -77,10 +77,9 @@ const copyPairs = [
       "We are currently seeking motivated individuals to join our volunteer programme and contribute to our organisational objectives.",
   },
   {
-    context: "Impact update",
-    use: "We've welcomed over 200 people through our doors every month this year, and most of them come back. That's the kind of community we're building, one cup of coffee and one workshop at a time.",
-    avoid:
-      "Our organisation has achieved a monthly engagement rate of 200+ participants, demonstrating strong retention metrics and programme efficacy across our service offerings.",
+    context: "Social caption",
+    use: "Let’s paint together! Saturday, 12 December, 14:00–16:00. All materials included. #IntuitivePainting",
+    avoid: "LET’S PAINT TOGETHER. 2–4pm, link in bio. #intuitivepainting",
   },
 ];
 
@@ -223,8 +222,8 @@ export default function BrandPage() {
 
         <h3 className="ds-subsection-title">In practice</h3>
         <p className="fe-body">
-          Hover or focus each example to see the difference between how we write
-          and how we avoid writing.
+          Hover or focus each example to compare the wording. Say “everyone”, not “guys”.
+          Invite people to meet others without labelling anyone as lonely.
         </p>
         <div className="ds-voice-pairs">
           {copyPairs.map((pair) => (
@@ -246,6 +245,12 @@ export default function BrandPage() {
           ))}
         </div>
 
+        <p className="fe-body">
+          For social posts, use a bright photo, left-aligned text and Orange accents.
+          Lime Green and Yellow marks disappear on Lavender. Write dates in full,
+          use 24-hour times and capitalise each word in a hashtag. Screen readers
+          announce every emoji, so use at most one, at the end.
+        </p>
         <h3 className="ds-subsection-title">How tone shifts by context</h3>
         <div className="ds-table-wrap">
           <table className="ds-table">

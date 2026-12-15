@@ -2,6 +2,8 @@
 
 Images in this folder are for **design system prototype use only** (design.foreveryone.berlin).
 
+The December 2026 Canva Brand Kit supplies six logo PNGs in `logo/canva`, eight public QR codes in `qr-codes` and 67 SVGs in `../illustrations`: 17 workshop illustrations, 25 accents, 18 shapes and seven contact icons.
+
 ## Photography
 
 Use only stock photographs covered by the [Unsplash License](https://unsplash.com/license) in this public prototype. Do not use ForEveryone event or participant photos, including in slideshows and lightboxes. Record the photographer, source and file below before adding a photo.
