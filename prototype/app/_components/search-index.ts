@@ -59,7 +59,10 @@ const pages: PageDef[] = [
       "Tags & labels",
       "Navigation",
       "Content & media",
+      "Slideshow",
       "Overlays",
+      "Lightbox",
+      "FAQs",
     ],
   },
   {
@@ -77,8 +80,11 @@ const pages: PageDef[] = [
       "Workshop facts card",
       "Step progression (week by week)",
       "Split list band",
-      "Team roster grid",
       "Profile cards with bio",
+      "Facilitator gallery",
+      "Team roster grid",
+      "Testimonial slideshow",
+      "Slideshow with lightbox",
     ],
   },
   {

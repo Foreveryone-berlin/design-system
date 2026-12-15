@@ -10,9 +10,13 @@
 
 ### Added
 
+- Show slideshows and lightboxes separately, with examples for testimonials and photo galleries in Patterns.
 - Use Navy for dark layouts and reserve Teal and Blue fills for shapes, keeping web controls unchanged.
 - Add Sand and Stone for web pages and documents and update logo sizes, clear space and colour pairings.
 - Add 17 workshop illustrations and 25 visual accents from the December brand kit.
+- Crossfade full photos without moving the lightbox controls between portrait and landscape shots.
+- Drag slides with a mouse or swipe on a touchscreen.
+- Credit all nine slideshow photos and the café photo with direct links to Unsplash.
 
 ### Changed
 

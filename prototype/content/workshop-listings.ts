@@ -4,6 +4,7 @@ import type { CategoryIconName } from "@/app/_components/FeIcon";
 export type Listing = {
   image: string;
   alt: string;
+  caption?: string;
   category: CategoryIconName;
   categoryLabel: string;
   spots: string;
@@ -18,6 +19,7 @@ export const listings: Listing[] = [
   {
     image: "/images/card-pottery.jpg",
     alt: "Two clay-covered hands shaping a pot with a wooden tool in a pottery studio.",
+    caption: "Shaping a clay pot on the wheel.",
     category: "arts-crafts",
     categoryLabel: "Arts and Crafts",
     spots: "3 free spots",
@@ -30,6 +32,7 @@ export const listings: Listing[] = [
   {
     image: "/images/card-wellbeing.jpg",
     alt: "Three people stretching forward on mats together in a bright, airy studio.",
+    caption: "A seated stretch during a group yoga class.",
     category: "balance-wellness",
     categoryLabel: "Balance and Wellness",
     spots: "5 free spots",
@@ -42,6 +45,7 @@ export const listings: Listing[] = [
   {
     image: "/images/card-drawing.jpg",
     alt: "People painting small canvases on easels at an outdoor art session in a park.",
+    caption: "Painting outdoors on miniature easels.",
     category: "expression",
     categoryLabel: "Expression",
     spots: "2 free spots",
@@ -58,6 +62,7 @@ export const listings: Listing[] = [
     categoryLabel: "Balance and Wellness",
     spots: "Open to all",
     date: "Friday, Sept 20 · 19:00–21:00",
+    caption: "A card game around the café table.",
     title: "Community Cafe Evening",
     blurb: "Drop in for conversation, board games, and a warm drink at No. 52.",
     price: "Free",

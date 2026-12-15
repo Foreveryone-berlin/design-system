@@ -1,0 +1,119 @@
+"use client";
+
+import Image from "next/image";
+import { type CSSProperties, useEffect, useRef, useState, type ReactNode } from "react";
+import FeIcon from "./FeIcon";
+
+type Photo = {
+  image: string;
+  preview?: { src: string; width: number; height: number };
+  caption?: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export default function Lightbox({ photos, label, children }: {
+  photos: Photo[];
+  label: string;
+  children: (slides: { id: string; content: ReactNode; caption?: string }[]) => ReactNode;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const outside = useRef(false);
+  const [index, setIndex] = useState<number | null>(null);
+  const [pending, setPending] = useState<number | null>(null);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const loading = useRef<HTMLImageElement>(null);
+  const ratios = photos.map(photo => photo.width / photo.height);
+  useEffect(() => {
+    const image = loading.current;
+    if (pending === null || !image) return;
+    let active = true;
+    image.decode().then(() => {
+      if (!active || !dialog.current?.open) return;
+      setPrevious(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : index);
+      setIndex(pending);
+      setPending(null);
+    }, () => {
+      if (active) setPending(null);
+    });
+    return () => { active = false; };
+  }, [pending, index]);
+
+  function move(step: number) {
+    if (photos.length < 2) return;
+    setPending(target => {
+      const next = ((target ?? index ?? 0) + step + photos.length) % photos.length;
+      return next === index ? null : next;
+    });
+  }
+
+  return <>
+    {children(photos.map(({ image, preview, alt, width, height, caption }, i) => ({
+      id: image,
+      caption,
+      content: (
+        <button type="button" className="fe-lightbox-trigger" aria-haspopup="dialog"
+          aria-label={`Enlarge photo ${i + 1}: ${alt}`}
+          onClick={event => {
+            trigger.current = event.currentTarget;
+            setPending(i);
+            dialog.current?.showModal();
+          }}>
+          <Image src={preview?.src ?? image} alt={alt} width={preview?.width ?? width} height={preview?.height ?? height} />
+        </button>
+      ),
+    })))}
+    <dialog ref={dialog} className="fe-popup fe-lightbox" aria-modal="true" aria-label={label}
+      style={{ "--photo-ratio": Math.max(...ratios), "--frame-ratio": Math.min(...ratios) } as CSSProperties}
+      onPointerDown={event => { outside.current = event.target === event.currentTarget; }}
+      onClick={event => {
+        if (outside.current && event.target === event.currentTarget) event.currentTarget.close();
+      }}
+      onClose={() => {
+        setIndex(null);
+        setPending(null);
+        setPrevious(null);
+        trigger.current?.focus();
+      }}
+      onKeyDown={event => {
+        if (event.key === "ArrowLeft") move(-1);
+        if (event.key === "ArrowRight") move(1);
+      }}>
+      <div className="fe-popup__content">
+        <button type="button" className="fe-icon-btn fe-lightbox__close" aria-label="Close" onClick={() => dialog.current?.close()}>
+          <FeIcon set="ui" name="close" size="md" />
+        </button>
+        <div className="fe-lightbox__frame">
+          {[previous === pending ? null : previous, index, pending].map(i => {
+            if (i === null) return null;
+            const photo = photos[i];
+            return <Image key={photo.image} ref={i === pending ? loading : null}
+              className={i === pending ? "fe-lightbox__pending" : i === index ? "fe-lightbox__photo" : "fe-lightbox__outgoing"}
+              src={photo.image} width={photo.width} height={photo.height}
+              style={{ "--image-ratio": ratios[i] } as CSSProperties}
+              sizes="(max-width: 1280px) 100vw, 1280px" loading="eager"
+              alt={i === index ? photo.alt : ""} aria-hidden={i !== index}
+              onAnimationEnd={i === index ? () => setPrevious(null) : undefined} />;
+          })}
+        </div>
+        {(photos.length > 1 || photos[0]?.caption) && <div className="fe-lightbox__bar">
+          {photos.length > 1 && <>
+          <button type="button" className="fe-icon-btn" aria-label="Previous photo" onClick={() => move(-1)}>
+            <FeIcon set="ui" name="chevron-down" size="md" />
+          </button>
+          <span role="status" aria-atomic="true">{(index ?? pending ?? 0) + 1} of {photos.length}</span>
+          <button type="button" className="fe-icon-btn" aria-label="Next photo" onClick={() => move(1)}>
+            <FeIcon set="ui" name="chevron-down" size="md" />
+          </button>
+          </>}
+          {photos.map((photo, i) => photo.caption && (
+            <p key={photo.image} className={i === index ? "fe-lightbox__caption" : "fe-lightbox__reserve"}
+              aria-hidden={i !== index}>{photo.caption}</p>
+          ))}
+        </div>}
+      </div>
+    </dialog>
+  </>;
+}

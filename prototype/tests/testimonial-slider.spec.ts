@@ -6,14 +6,14 @@ const SLIDE = `${SECTION} .fe-testimonial-slider__slide`;
 const DOT = `${SECTION} .fe-testimonial-slider__dot`;
 
 test("every slide has a dot", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
   const slides = await page.locator(SLIDE).count();
   expect(slides).toBeGreaterThan(1);
   await expect(page.locator(DOT)).toHaveCount(slides);
 });
 
 test("the track keeps list semantics", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   // list-style: none strips list semantics in WebKit, which is why the markup
   // states role="list" explicitly. That role is what announces "3 of 5".
@@ -30,7 +30,7 @@ test("one slide fills the scroller at every width", async ({ page, isMobile }) =
 
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/components", { waitUntil: "networkidle" });
+    await page.goto("/patterns", { waitUntil: "networkidle" });
 
     const box = await page.locator(VIEWPORT).boundingBox();
     const slide = await page.locator(SLIDE).first().boundingBox();
@@ -44,7 +44,7 @@ test("one slide fills the scroller at every width", async ({ page, isMobile }) =
 });
 
 test("native scrolling updates the active dot", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   // Drives the IntersectionObserver by scrolling the container rather than by
   // clicking a dot, so this covers swipe and keyboard scrolling too.
@@ -69,7 +69,7 @@ test("smooth scrolling is off under reduced motion", async ({ page }) => {
   // the fixture form does not reach the context here (matchMedia reports no
   // preference), so this asserts against emulation that is actually applied.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   expect(
     await page.evaluate(

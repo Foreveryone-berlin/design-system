@@ -15,10 +15,12 @@ Composite layouts on `/patterns` in the Next.js prototype, in page order. Each p
 | `#step-progression` | Step progression (week by week) | `.fe-steps`, `.fe-step` (+ `__number`/`__body`/`__connector`), `illustrations/accents/doodle-arrow.svg` |
 | `#inclusive-pricing` | Inclusive pricing tiers | Equal experience, contribution-level selection |
 | `#split-list-band` | Split list band | `.fe-split-list` (+ `__heading`/`__lead`/`__items`/`__item`), `check` UI icon |
-| `#team-grid` | Team roster grid | `.fe-people-grid`, `.fe-person` (+ `__photo`/`__name`/`__role`), `illustrations/avatars/*.svg` |
+| `#evening-agenda` | Evening agenda | Compact within-session sequence |
 | `#profile-cards` | Profile cards with bio | `.fe-people-grid--cards`, `.fe-person--card` (+ `__bio`) |
 | `#facilitator-slider` | Facilitator portrait gallery | `.fe-facilitator-gallery`, `.fe-person`, paged arrow and dot navigation |
-| `#evening-agenda` | Evening agenda | Compact within-session sequence |
+| `#team-grid` | Team roster grid | `.fe-people-grid`, `.fe-person` (+ `__photo`/`__name`/`__role`), `illustrations/avatars/*.svg` |
+| `#testimonial-slider` | Testimonial slideshow | `.fe-testimonial` inside the slideshow |
+| `#slideshow-lightbox` | Slideshow with lightbox | Each slide opens the same `.fe-lightbox` at its own index |
 
 The benefit grid (`.ds-benefit-grid` with `.fe-card-benefit`) left the Patterns page in 1.2.0; the benefit card itself stays available for the live site and is documented on `/components`.
 

@@ -15,10 +15,12 @@ names. Obey [../principles.md](../principles.md).
 | Button | `.fe-btn-primary`, `.fe-btn-secondary` | [button.md](button.md) |
 | Category tag | `.fe-tag-pill` | [tag-pill.md](tag-pill.md) |
 | Card | `.fe-card` | [card.md](card.md) |
-| Testimonial | `.fe-testimonial`, `.fe-testimonial-slider` | [testimonial.md](testimonial.md) |
+| Testimonial | `.fe-testimonial` | [testimonial.md](testimonial.md) |
+| Slideshow | `.fe-testimonial-slider` | [Slide structure](testimonial.md#anatomy), with any content in each list item |
 | Input | `.fe-input` | [input.md](input.md) |
 | FAQ accordion | `.fe-faq-item` | [faq.md](faq.md) |
 | Header | `.fe-header` | [header.md](header.md) |
 | Dropdown | `.fe-dropdown` | [dropdown.md](dropdown.md) |
 | Popup | `.fe-popup` | [popup.md](popup.md) |
+| Lightbox | `.fe-lightbox` | [lightbox.md](lightbox.md) |
 | Footer | `.fe-footer` | [footer.md](footer.md) |
