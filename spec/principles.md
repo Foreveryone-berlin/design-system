@@ -17,9 +17,9 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 | Lavender `#E5DCFF` | `--color-brand-lavender` | Charcoal `#1E1E1E` | 12.71:1 |
 | Warm White `#FDFCF7` | `--color-brand-warm-white` | Charcoal `#1E1E1E` | 16.23:1 |
 | Navy `#1F3A6E` | `--color-brand-navy` | White `#FFFFFF` | 11.12:1 |
-| Teal `#0F6E6E` | `--color-brand-teal` | White `#FFFFFF` | 6.04:1 |
-| Blue `#3F00EB` | `--color-brand-blue` | White `#FFFFFF` | 8.71:1 |
 | Pink `#FADCD2` | `--color-brand-pink` | Charcoal `#1E1E1E` | 12.89:1 |
+| Sand `#C8C0B5` | `--color-brand-sand` | Charcoal `#1E1E1E` | 9.26:1 |
+| Stone `#F0EDE7` | `--color-brand-stone` | Charcoal `#1E1E1E` | 14.27:1 |
 <!-- palette:pairings:end -->
 
 ### Never use (fails contrast)
@@ -37,18 +37,16 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
   the QR-code border, and the white standalone logo icon on orange (no text).
 - **Warm White, Lavender, Lime Green** are the default backgrounds; Charcoal
   text only.
-- **Navy, Teal** are occasional backgrounds for covers and standout moments;
-  white text only.
-- **Blue** (`--color-brand-blue`) is flexible: backgrounds and primary
-  buttons, white text only. Digital only, never print. Button hover and pressed
-  states use Orange (`--color-brand-orange`, `--color-focus-button`), pending brand-team confirmation.
+- **Navy** is the dark layout background with White text. Teal and Blue fills are for shapes.
+- **Blue** can highlight selected digital headline words on Warm White or Lavender.
+  Keep existing web controls and focus states unchanged.
 - **Pink** (`--color-brand-pink`) is for occasional backgrounds and supportive UI
   (charts, tags, chips, active states); Charcoal text only.
-- **Yellow** (`--color-brand-yellow`) is decorative shapes and marks on Navy or Teal
+- **Yellow** (`--color-brand-yellow`) is decorative shapes and marks on Navy
   only; never text or a background.
 - **Charcoal** (`--color-brand-charcoal`) and **White** (`--color-brand-white`) are text
   and logo only; never a full background. Use Warm White for page backgrounds.
-- The brand palette is exactly the eleven colours in
+- The brand palette is exactly the thirteen colours in
   [brand-palette.md](brand-palette.md). Deprecated `--color-light-purple`, `--color-pink`, and `--color-teal` and every other colour outside it are legacy or technical, not brand; do not use them in new work.
 - **Extending the palette:** work in OKLCH — hold hue and lightness, step the
   chroma. Never invent hex values.

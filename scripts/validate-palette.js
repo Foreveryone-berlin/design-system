@@ -22,7 +22,7 @@ const fail = (name, detail) => {
 };
 const check = (cond, name, detail) => (cond ? ok(name) : fail(name, detail));
 
-// Regression fixture: the approved October 2026 palette. Changing a brand
+// Regression fixture: the approved December 2026 palette. Changing a brand
 // colour means changing this list and tokens/brand-palette.json together.
 const APPROVED = {
   orange: "#FF7A3A",
@@ -36,6 +36,8 @@ const APPROVED = {
   white: "#FFFFFF",
   pink: "#FADCD2",
   yellow: "#FFD84D",
+  sand: "#C8C0B5",
+  stone: "#F0EDE7",
 };
 
 const palette = P.loadPalette();
@@ -46,14 +48,14 @@ const byId = new Map(palette.colors.map((c) => [c.id, c]));
 check(
   JSON.stringify(Object.fromEntries(palette.colors.map((c) => [c.id, c.hex.toUpperCase()]))) ===
     JSON.stringify(APPROVED),
-  "palette matches the approved October 2026 hex values",
+  "palette matches the approved December 2026 hex values",
   "tokens/brand-palette.json differs from the approved palette fixture",
 );
 check(byId.size === palette.colors.length, "palette ids are unique", "duplicate id");
 for (const c of palette.colors) {
   const missing = ["id", "name", "hex", "oklch", "classification", "role", "usage"].filter((k) => !c[k]);
   check(!missing.length, `${c.id}: required fields`, `missing ${missing.join(", ")}`);
-  check(["primary", "secondary"].includes(c.classification), `${c.id}: classification`, c.classification);
+  check(["primary", "secondary", "neutral"].includes(c.classification), `${c.id}: classification`, c.classification);
   check(c.textOnIt === null || ["charcoal", "white"].includes(c.textOnIt), `${c.id}: textOnIt`, String(c.textOnIt));
   check(Array.isArray(c.restrictions) && Array.isArray(c.surfaces), `${c.id}: restrictions and surfaces`, "not arrays");
   let hex = null;

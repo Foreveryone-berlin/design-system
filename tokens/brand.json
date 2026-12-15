@@ -29,12 +29,12 @@
       "teal": {
         "$value": "oklch(0.4891 0.0798 194.9)",
         "$type": "color",
-        "$description": "APPROVED BRAND COLOUR: Teal (#0F6E6E), primary. Occasional background for covers and standout moments. Text on it: White only. White text only."
+        "$description": "APPROVED BRAND COLOUR: Teal (#0F6E6E), secondary. Shapes, including expressive marks on Pink. Never a full background. Text on it: White only. White text on shapes."
       },
       "blue": {
         "$value": "oklch(0.4486 0.2813 275.3)",
         "$type": "color",
-        "$description": "APPROVED BRAND COLOUR: Blue (#3F00EB), primary. Flexible usage, including backgrounds and primary buttons. Text on it: White only. White text only. Digital only, never print."
+        "$description": "APPROVED BRAND COLOUR: Blue (#3F00EB), secondary. Shapes and selected digital headline words on Warm White or Lavender. Never a full background. Text on it: White only. White text on shapes. Digital only, never print."
       },
       "charcoal": {
         "$value": "oklch(0.235 0 89.9)",
@@ -54,7 +54,17 @@
       "yellow": {
         "$value": "oklch(0.892 0.157 93)",
         "$type": "color",
-        "$description": "APPROVED BRAND COLOUR: Yellow (#FFD84D), secondary. Decorative shapes, marks and accents on Navy or Teal backgrounds only. Never for text or backgrounds."
+        "$description": "APPROVED BRAND COLOUR: Yellow (#FFD84D), secondary. Decorative shapes and marks on Navy. Never for text or backgrounds."
+      },
+      "sand": {
+        "$value": "oklch(0.81123 0.01767 76.086)",
+        "$type": "color",
+        "$description": "APPROVED BRAND COLOUR: Sand (#C8C0B5), neutral. Neutral background for documents and the website. Text on it: Charcoal only. Not for social posts."
+      },
+      "stone": {
+        "$value": "oklch(0.94676 0.00864 84.573)",
+        "$type": "color",
+        "$description": "APPROVED BRAND COLOUR: Stone (#F0EDE7), neutral. Light neutral background for documents and the website. Text on it: Charcoal only. Not for social posts."
       }
     }
   }

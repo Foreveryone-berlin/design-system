@@ -19,6 +19,65 @@ import { WAVE_PROFILES } from "../_components/shape-assets";
 import { FILE_GLYPHS, SOCIAL_ICONS, UI_GLYPHS } from "../_components/ui-glyphs";
 import { UI_GLYPH_DIR } from "../_components/ui-glyph-markup";
 
+const brandArtwork = [
+  {
+    title: "Workshop illustrations",
+    folder: "workshop-illustrations",
+    guidance: "Choose an illustration that matches the activity. Keep its colours and proportions, without shadows or effects.",
+    files: [
+      "Flat_Bowl_1.svg",
+      "Flat_Brushes_Vase.svg",
+      "Flat_Brush_Pot.svg",
+      "Flat_Cup_Leaves.svg",
+      "Flat_Cup_Tulips.svg",
+      "Flat_Easel.svg",
+      "Flat_Knitting_Sock.svg",
+      "Flat_Mittens.svg",
+      "Flat_Mug.svg",
+      "Flat_Notes_Pencil_1.svg",
+      "Flat_Paintbrush.svg",
+      "Flat_Speech_Bubble.svg",
+      "Flat_Theatre_Masks.svg",
+      "Flat_Vase_Scallop.svg",
+      "Flat_Vase_Zigzag.svg",
+      "Flat_Yoga_Pose_Balance.svg",
+      "Flat_Yoga_Pose_Stretch.svg",
+    ],
+  },
+  {
+    title: "Visual accents",
+    folder: "visual-accents",
+    guidance: "Use Orange strokes to draw attention to a word. Expressive marks can also use Yellow on Navy or Teal on Pink.",
+    files: [
+      "Doodle_3_Sparkles.svg",
+      "Doodle_Arrow_1.svg",
+      "Doodle_Arrow_2.svg",
+      "Doodle_Circle_1.svg",
+      "Doodle_Circle_2.svg",
+      "Doodle_Cloud.svg",
+      "Doodle_Donation.svg",
+      "Doodle_Double_Underlines_1.svg",
+      "Doodle_Double_Underlines_2_2.svg",
+      "Doodle_Emphasis_Lines_1.svg",
+      "Doodle_Emphasis_Lines_2.svg",
+      "Doodle_Emphasis_Lines_3.svg",
+      "Doodle_Flower.svg",
+      "Doodle_Leaves.svg",
+      "Doodle_Music_Note_1.svg",
+      "Doodle_Music_Note_2.svg",
+      "Doodle_Music_Note_3.svg",
+      "Doodle_Smile.svg",
+      "Doodle_Sparkle.svg",
+      "Doodle_Sparkle_1.svg",
+      "Doodle_Sparkle_2.svg",
+      "Doodle_Sparkle_3.svg",
+      "Doodle_Swirl.svg",
+      "Doodle_Underline.svg",
+      "Movement.svg",
+    ],
+  },
+];
+
 export const metadata = {
   title: "Visual Elements",
   description:
@@ -150,7 +209,7 @@ export default function VisualElementsPage() {
         <strong>graphic shapes</strong> are functional,{" "}
         <strong>illustrations</strong> and <strong>accent marks</strong>{" "}
         atmospheric. Orange (<code>#FF7A3A</code>) throughout; no shadows,
-        gradients, or outlines. Brand Book v1.0, p.24&ndash;27.
+        gradients, or outlines. Brand Book v2.0, pp. 25&ndash;28.
       </p>
       <p className="fe-callout">
         <strong>Need a file?</strong> Click any icon, illustration, or shape on
@@ -311,14 +370,29 @@ export default function VisualElementsPage() {
         </div>
       </section>
 
+      {brandArtwork.map(({ title, folder, guidance, files }) => (
+        <section key={folder} id={folder} className="ds-section">
+          <h2 className="ds-section-title">{title}</h2>
+          <p className="fe-body">{guidance}</p>
+          <div className="ds-icon-specimens">
+            {files.map(file => {
+              const src = `/illustrations/${folder}/${file}`;
+              const label = file.replace(/^(Flat|Doodle)_/, "").replace(/\.svg$/, "").replaceAll("_", " ");
+              return (
+                <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
+                  <img src={src} alt="" width={96} height={96} style={{ objectFit: "contain" }} />
+                </AssetTile>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
       <section className="ds-section">
         <h2 className="ds-section-title">Line illustrations</h2>
         <p className="fe-body">
-          <strong>Atmospheric.</strong> Organic, hand-drawn elements that add
-          personality and warmth. Use them as a supporting touch, not the
-          dominant element. Unlike workshop icons they need no category label, so
-          you can pick one that suits the mood of a post or document. Orange is
-          prioritised; no shadows, gradients, or outlines.
+          Editorial line drawings are for internal documents only. Use workshop
+          illustrations or photographs for public pages and posts.
         </p>
         <div className="ds-illo-specimens">
           {illustrations.map((illo) => (

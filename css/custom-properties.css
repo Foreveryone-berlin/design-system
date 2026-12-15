@@ -20,6 +20,8 @@
   --color-brand-white: oklch(1 0 89.9);
   --color-brand-pink: oklch(0.917 0.036 39.3);
   --color-brand-yellow: oklch(0.892 0.157 93);
+  --color-brand-sand: oklch(0.81123 0.01767 76.086);
+  --color-brand-stone: oklch(0.94676 0.00864 84.573);
 
   /* ── Colors: Aliases of brand colours (same value, older names) ─────── */
   /* Backward-compatible names. Prefer the --color-brand-* name above.      */
@@ -91,7 +93,7 @@
   /* chrome, not part of the brand palette. (Brand Book v1.0 p.17)           */
   --color-print-purple-home:  oklch(0.519 0.119 291.2);
   --color-print-purple-press: oklch(0.488 0.130 295.7);
-  --color-doc-grey-light:     oklch(0.947 0.009 84.6);
+  --color-doc-grey-light:     oklch(0.94676 0.00864 84.573);
   --color-doc-grey-dark:      oklch(0.866 0.011 76.6);
 
   /* ── Colors: Ramps (2026 style guide, 50–900) ───────────────────────── */

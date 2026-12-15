@@ -107,7 +107,7 @@ export default function BrandPage() {
         always-current home of the Brand Book&rsquo;s introduction, personality,
         and voice sections. Source of truth: the{" "}
         <a href="https://github.com/Foreveryone-berlin/design-system/blob/main/docs/brand-book-references.md">
-          ForEveryone Brand Book v1.0
+          ForEveryone Brand Book v2.0
         </a>
         .
       </p>

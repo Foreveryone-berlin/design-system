@@ -56,9 +56,9 @@ const primaryRoles = [
     name: "Teal",
     var: "var(--color-teal-deep)",
     hex: "#0F6E6E",
-    role: "Standout background",
+    role: "Shape",
     text: "white",
-    usage: "Occasional backgrounds for covers and standout moments. White text only.",
+    usage: "White text on Teal shapes. Never a full background.",
   },
   {
     name: "Blue",
@@ -66,7 +66,7 @@ const primaryRoles = [
     hex: "#3F00EB",
     role: "Digital only",
     text: "white",
-    usage: "Flexible use, including backgrounds and primary buttons. White text only. Never print.",
+    usage: "Shapes and selected digital headline words on Warm White or Lavender. Keep existing web controls.",
   },
   {
     name: "Charcoal",
@@ -88,6 +88,14 @@ const primaryRoles = [
 
 // Secondary colours (October 2026 update).
 const neutralSecondaryRoles = [
+  ...["Sand", "Stone"].map((name) => ({
+    name,
+    var: `var(--color-brand-${name.toLowerCase()})`,
+    hex: name === "Sand" ? "#C8C0B5" : "#F0EDE7",
+    role: "Neutral",
+    text: "charcoal",
+    usage: "For documents and the website, not social posts.",
+  })),
   {
     name: "Pink",
     var: "var(--color-blush)",
@@ -102,7 +110,7 @@ const neutralSecondaryRoles = [
     hex: "#FFD84D",
     role: "Decorative",
     text: "charcoal",
-    usage: "Decorative shapes, marks, and accents on Navy or Teal only. Never text and never a background.",
+    usage: "Decorative shapes, marks, and accents on Navy only. Never text and never a background.",
   },
 ];
 
@@ -351,9 +359,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Every brand colour has one job. The role on each card below is the
           first decision: a <strong>background</strong> colour can sit behind
-          text, an <strong>accent</strong> colour cannot (October 2026 palette
-          update, ahead of Brand Book v2.0). Print values are still being set:
-          confirm with the brand team before using these colours in print.
+          text, an <strong>accent</strong> colour cannot. Sand and Stone are the two neutrals in Brand Book v2.0.
         </p>
 
         <h3 className="ds-subsection-title">Primary colours</h3>
@@ -379,7 +385,7 @@ export default function TokensPage() {
           ))}
         </div>
 
-        <h3 className="ds-subsection-title">Secondary colours</h3>
+        <h3 className="ds-subsection-title">Secondary colours and neutrals</h3>
         <p className="ds-section-intro">
           Secondary colours support the primary palette without competing with
           it.
@@ -461,7 +467,7 @@ export default function TokensPage() {
             color: "var(--color-theme-8)",
           }}
         >
-          Background and text pairs allowed by the October 2026 palette. Orange
+          Use Navy for dark sections. Teal and Blue fills are for shapes, not layout backgrounds. Orange
           is accent only: never behind text, and never on buttons or links.
         </p>
         <div className="ds-combos">
@@ -516,25 +522,9 @@ export default function TokensPage() {
             <strong>Navy</strong>
             <span>White text: covers, standout moments</span>
           </div>
-          <div
-            className="ds-combo"
-            style={{
-              background: "var(--color-teal-deep)",
-              color: "var(--color-white)",
-            }}
-          >
-            <strong>Teal</strong>
-            <span>White text: covers, standout moments</span>
-          </div>
-          <div
-            className="ds-combo"
-            style={{
-              background: "var(--color-background-alert)",
-              color: "var(--color-white)",
-            }}
-          >
-            <strong>Blue</strong>
-            <span>White text: digital only, never print</span>
+          <div className="ds-combo" style={{ background: "var(--color-brand-pink)", color: "var(--color-brand-charcoal)" }}>
+            <strong>Pink</strong>
+            <span>Charcoal text with Teal accents</span>
           </div>
           <div
             className="ds-combo"
@@ -545,7 +535,7 @@ export default function TokensPage() {
             }}
           >
             <strong>Yellow</strong>
-            <span>Decorative marks on Navy or Teal only; never text or a background</span>
+            <span>Decorative marks on Navy only; never text or a background</span>
           </div>
           <div
             className="ds-combo ds-combo--disallowed"

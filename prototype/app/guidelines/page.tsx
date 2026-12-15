@@ -13,8 +13,7 @@ export default function GuidelinesPage() {
         How to combine the foundations and components on-brand: colour usage,
         typography, and illustration. For brand personality, voice &amp; tone, and
         how to represent us in writing, see <a href="/brand">About &amp; Brand</a>.
-        Figma stays the visual source of truth; these rules follow the Brand Book
-        v1.0.
+        Figma stays the visual source of truth; Brand Book v2.0 covers brand usage. The web palette retains its existing background rules.
       </p>
 
       <section className="ds-section">
@@ -29,8 +28,7 @@ export default function GuidelinesPage() {
             borders). Never a background behind text and never headline text.
           </li>
           <li>
-            <strong>Blue</strong> is reserved for announcements and alerts;
-            always pair it with white text.
+            <strong>Navy</strong> is the dark background, with White text. Teal and Blue fills belong on shapes, not full sections.
           </li>
           <li>
             <strong>Lime green</strong> and <strong>soft lavender</strong> are
@@ -44,7 +42,7 @@ export default function GuidelinesPage() {
         <ul className="ds-rule-list">
           <li>
             <strong>Filson Pro</strong> for everything on the web: headlines,
-            body, UI. Headlines are a single colour (charcoal), never two-tone.
+            body, UI. Blue can highlight selected digital headline words on Warm White or Lavender.
           </li>
           <li>
             <strong>Young Serif is print only.</strong> Do not load or use it on
@@ -103,7 +101,7 @@ export default function GuidelinesPage() {
           White space is a deliberate design decision. Breathing room around
           text, images, and shapes gives the layout the brand&rsquo;s open,
           welcoming character. When in doubt, reduce content rather than reduce
-          spacing (Brand Book v1.0 p.33).
+          spacing (Brand Book v2.0 p.37).
         </p>
         <ul className="ds-rule-list">
           <li>

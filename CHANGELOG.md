@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- Use Navy for dark layouts and reserve Teal and Blue fills for shapes, keeping web controls unchanged.
+- Add Sand and Stone for web pages and documents and update logo sizes, clear space and colour pairings.
+- Add 17 workshop illustrations and 25 visual accents from the December brand kit.
+
 ### Changed
 
 - Show the homepage setup link after the headline underline finishes.

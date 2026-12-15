@@ -1,7 +1,7 @@
 {
   "color": {
     "brand-primary": { "$value": "{color.brand.orange}", "$type": "color", "$description": "Brand Orange (palette, #FF7A3A). Accent only (October 2026 palette): must appear in every layout, printed piece, and social post. Never use for text, buttons, or links, and never as a full background behind text. Allowed: filled-icon fills, blob shapes, decorative marks, borders. Sanctioned exceptions: the QR-code border and the white standalone logo icon on Orange with no text." },
-    "brand-secondary": { "$value": "{color.brand.blue}", "$type": "color", "$description": "Brand Blue (palette, #3F00EB). Flexible use for digital surfaces, including backgrounds and primary buttons; text on it is white only. Digital only, never print." },
+    "brand-secondary": { "$value": "{color.brand.blue}", "$type": "color", "$description": "Brand Blue (palette, #3F00EB). Shapes, selected digital headline words and existing web controls. White text on Blue fills. Digital only, never print." },
     "brand-dark": { "$value": "{color.brand.charcoal}", "$type": "color", "$description": "Charcoal (palette, #1E1E1E). Text and logo only; never a full background." },
     "accent": { "$value": "{color.brand.warm-white}", "$type": "color", "$description": "Warm White (palette, #FDFCF7). Default background for most layouts and documents, and the replacement for white as a full background; text on it is Charcoal only." },
     "focus-button": { "$value": "{color.orange.600}", "$type": "color", "$description": "Dark orange (#CC622E). Button pressed / focus fill, pending brand-team confirmation that Orange is allowed on button states. Not for links or text backgrounds." },
@@ -28,7 +28,7 @@
     "background-default": { "$value": "{color.brand.warm-white}", "$type": "color", "$description": "Semantic: default page and section background. Alias of Warm White (#FDFCF7); pair with Charcoal text. Use instead of white for full backgrounds." },
     "background-soft":    { "$value": "{color.brand.lavender}", "$type": "color", "$description": "Semantic: decorative content background (cards, sections). Alias of Lavender (#E5DCFF); pair with Charcoal text." },
     "background-title":   { "$value": "{color.brand.lime}", "$type": "color", "$description": "Semantic: title / key layout background. Alias of Lime Green (#D4E6A8); pair with Charcoal text." },
-    "background-alert":   { "$value": "{color.brand.blue}", "$type": "color", "$description": "Semantic: Blue background (#3F00EB) for announcements and other standout digital surfaces; pair with white text. Digital only." },
+    "background-alert":   { "$value": "{color.brand.blue}", "$type": "color", "$description": "Semantic: Blue background (#3F00EB) for compact alert controls, not page or section backgrounds; pair with white text. Digital only." },
     "accent-icon":        { "$value": "{color.brand.orange}", "$type": "color", "$description": "Semantic: filled-icon fill and decorative marks. Alias of Brand Orange (#FF7A3A); never on buttons, links, or behind text." },
     "accent-border":      { "$value": "{color.brand.orange}", "$type": "color", "$description": "Semantic: decorative border accent. Alias of Brand Orange (#FF7A3A); never on buttons or links, and never as a fill behind text." },
     "focus-ring":         { "$value": "{color.brand.charcoal}", "$type": "color", "$description": "Semantic: Charcoal focus outline (#1E1E1E). ~17:1 on light brand backgrounds. Retained for non-keyboard/opt-out outlines; keyboard :focus-visible uses focus-visible-accent." },
@@ -60,7 +60,7 @@
       "purple-press": { "$value": "oklch(0.488 0.130 295.7)", "$type": "color", "$description": "PRINT ONLY (Brand Book v1.0 p.17, #674DA0). Professional-press substitute for Brand Blue in CMYK. Press CMYK 71/82/0/0. NEVER load or use on web." }
     },
     "doc": {
-      "grey-light": { "$value": "oklch(0.947 0.009 84.6)", "$type": "color", "$description": "DOCUMENT CHROME ONLY (Brand Book v1.0 p.17, #F0EDE7). Warm grey for the Brand Book's own tables, callout boxes, and reference notes. NOT part of the ForEveryone brand palette; never use in product UI." },
+      "grey-light": { "$value": "{color.brand.stone}", "$type": "color", "$description": "Document table and callout backgrounds. For website backgrounds use color.brand.stone directly." },
       "grey-dark": { "$value": "oklch(0.866 0.011 76.6)", "$type": "color", "$description": "DOCUMENT CHROME ONLY (Brand Book v1.0 p.17, #D7D2CB). Darker warm grey companion to doc.grey-light for document tables/notes. NOT part of the brand palette; never use in product UI." }
     },
 
