@@ -1,9 +1,6 @@
 # Design principles (deterministic rules for agents)
 
-Source of truth: ForEveryone Brand Book v1.0 (June 2026), with the colour rules
-superseded by the October 2026 palette update (ahead of Brand Book v2.0). These are the
-non-negotiable rules an agent must apply when generating or redesigning UI with
-this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
+Source: ForEveryone Brand Book v2.0 (December 2026). Pages 7 and 20 leave web controls and focus states to this design system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 `css/custom-properties.css`.
 
 ## Colour
@@ -32,9 +29,8 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 ### Colour rules
 
 - **Orange** (`--color-brand-orange`) is **accent only** and must appear in
-  every layout: filled icons, blobs, marks, borders. Never text, buttons, or
-  links, and never a full background behind text. Only structural exceptions:
-  the QR-code border, and the white standalone logo icon on orange (no text).
+  every layout. Use it for icons, shapes, marks and borders, not for body text or section backgrounds.
+  Keep existing web control states with contrasting labels.
 - **Warm White, Lavender, Lime Green** are the default backgrounds; Charcoal
   text only.
 - **Navy** is the dark layout background with White text. Teal and Blue fills are for shapes.
@@ -78,7 +74,7 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
   centre-align body copy of 3+ lines; never hyphenate line ends; bullets only
   for 2+ items.
 - White space is an active decision: when in doubt, reduce content, not spacing.
-- QR codes: solid Orange rounded-corner border on White/Warm White.
+- QR codes: Charcoal on Warm White. Leave clear space inside the rounded Orange border. Add a readable address, link it on screen and test at final size.
 
 ## Spacing, radius, shadow, motion
 
@@ -91,12 +87,11 @@ this system. Tokens are in [tokens.json](tokens.json); CSS variables are in
 
 - `surface: "print"` tokens (`--color-print-*`, `--color-doc-*`,
   `--font-family-accent`) are **print/physical only** and must never appear in
-  web UI. Blue is substituted by print purple in CMYK; document greys are Brand
-  Book chrome, not the brand palette.
-- Print values for the October 2026 colours are still being set: confirm with
-  the brand team before using any of them in print.
+  web UI. The older purple values remain for existing files, not new print layouts.
+- Blue is screen only. Use Brand Book v2.0 pp. 15 to 16 for professional CMYK values.
+- Use Sand for dividers and table headers and Stone for cards and callouts on the website and in documents.
 
-## Logo — at a glance
+## Logo at a glance
 
 | Logo | Minimum width on screen | Minimum width in print | Clear space |
 |---|---|---|---|

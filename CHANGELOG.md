@@ -20,6 +20,7 @@
 
 ### Changed
 
+- Update print colours, photo consent, image descriptions and date examples to match Brand Book v2.
 - Retire the venue name, signs and logo guidance from the design system.
 - Show the homepage setup link after the headline underline finishes.
 

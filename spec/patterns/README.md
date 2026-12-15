@@ -10,7 +10,7 @@ Composite layouts on `/patterns` in the Next.js prototype, in page order. Each p
 | `#category-filter` | Category filter bar | `.fe-tag-pill--*` |
 | `#hero-pattern` | Hero with blob photo | `.ds-pattern-hero-specimen`, `.ds-headline-with-underline`, `.ds-hero-image-wrap`, hero photo |
 | `#events-workshops-switcher` | Events and workshops switcher | `.ds-events-switcher`, `.fe-event-tabs`, `.fe-tag-pill`, `.fe-card` |
-| `#facts-card` | Workshop facts card | `.fe-facts-card` (+ `__grid`/`__item`/`__label`/`__value`/`__cta`), line illustrations via `--fe-facts-illo`, container query |
+| `#facts-card` | Workshop facts card | `.fe-facts-card` (+ `__grid`/`__item`/`__label`/`__value`/`__cta`), decorative ticks via `--fe-facts-illo`, container query |
 | `#session-chooser` | Session chooser | Separate stages, prerequisites, selection feedback |
 | `#step-progression` | Step progression (week by week) | `.fe-steps`, `.fe-step` (+ `__number`/`__body`/`__connector`), `illustrations/accents/doodle-arrow.svg` |
 | `#inclusive-pricing` | Inclusive pricing tiers | Equal experience, contribution-level selection |

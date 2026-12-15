@@ -2619,6 +2619,7 @@ a.ds-btn {
   height: 2.25rem;
 }
 .ds-asset-tile--marker {
+  position: relative;
   display: inline-block;
 }
 /* Accent rows: the marks vary from a square sparkle to an 18rem underline, so
@@ -2677,7 +2678,7 @@ a.ds-btn {
   display: inline-block;
   width: 160px;
   height: 160px;
-  background-color: var(--color-legacy-light-purple);
+  background-color: var(--color-brand-lavender);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;

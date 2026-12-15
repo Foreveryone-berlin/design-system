@@ -85,7 +85,7 @@ export const metadata = {
   alternates: { canonical: "/visual-elements" },
 };
 
-// Doodle strokes + sparkle/asterisk/music-note decorations (Brand Book v1.0
+// Doodle strokes + sparkle/asterisk/music-note decorations (Brand Book v2.0
 // p.26). Each is an orange line-art SVG tinted via CSS mask, so it picks up the
 // brand colour from a token rather than baking the hex into the asset.
 const accents = [
@@ -108,7 +108,7 @@ const accents = [
   { src: "/illustrations/accents/music-note.svg", label: "Music note" },
 ];
 
-// Organic, hand-drawn spot illustrations (Brand Book v1.0 p.25). Orange line-art
+// Organic, hand-drawn spot illustrations (Brand Book v2.0 p.27). Orange line-art
 // SVGs, tinted via CSS mask from the brand token.
 const illustrations = [
   { src: "/illustrations/smiley.svg", label: "Smiley" },
@@ -204,12 +204,9 @@ export default function VisualElementsPage() {
     <>
       <h1 className="ds-page-title">Visual Elements</h1>
       <p className="ds-intro">
-        Four visual-element families plus the icon catalog, never
-        interchangeable: <strong>workshop icons</strong> and{" "}
-        <strong>graphic shapes</strong> are functional,{" "}
-        <strong>illustrations</strong> and <strong>accent marks</strong>{" "}
-        atmospheric. Orange (<code>#FF7A3A</code>) throughout; no shadows,
-        gradients, or outlines. Brand Book v2.0, pp. 25&ndash;28.
+        Use workshop illustrations for activities, accents for emphasis and
+        shapes to frame photos or text. Keep editorial drawings for internal
+        materials (Brand Book v2.0, pp. 25&ndash;28).
       </p>
       <p className="fe-callout">
         <strong>Need a file?</strong> Click any icon, illustration, or shape on
@@ -454,18 +451,14 @@ export default function VisualElementsPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Graphic shapes</h2>
         <p className="fe-body">
-          Two types with distinct roles that <strong>must not</strong> be used
-          interchangeably. <strong>Blob shapes</strong> are organic, rounded
-          containers for photos or colour blocks behind text (they soften
-          photography and frame imagery). <strong>Wave shapes</strong> are soft
-          horizontal dividers at the top or bottom edge of a section.
+          Use rounded shapes to frame photos and support text. A wavy edge
+          can separate one section from the next.
         </p>
 
         <h3 className="ds-subsection-title">Blob shapes</h3>
         <p className="fe-body">
-          Organic, rounded shapes used as containers for photos or as colour
-          blocks behind text. Approved fills: Soft Lavender, Lime Green, or Warm
-          White; never Orange behind the full wordmark.
+          Place Warm White shapes on Lime Green, Lavender or Pink. On Warm White
+          or Navy, use a pastel shape. Keep different pastels apart.
         </p>
         <div className="ds-blob-specimens">
           {[1, 2, 3, 4, 5, 6, 7].map((n) => (

@@ -56,36 +56,30 @@ const liveStats = [
 // Specimen copy is deliberately placeholder: these blocks document layout and
 // semantics, not live workshop content. Labels stay real because they define
 // the pattern; values do not.
-const workshopFacts: { label: string; value: string; illoSrc: string }[] = [
+const workshopFacts: { label: string; value: string }[] = [
   {
     label: "Location",
     value: "Placeholder venue, Berlin",
-    illoSrc: "/illustrations/cloud.svg",
   },
   {
     label: "Dates",
     value: "Placeholder date range",
-    illoSrc: "/illustrations/flower.svg",
   },
   {
     label: "Duration",
     value: "Placeholder duration",
-    illoSrc: "/illustrations/sprout.svg",
   },
   {
     label: "Group size",
     value: "Placeholder group size",
-    illoSrc: "/illustrations/smiley.svg",
   },
   {
     label: "Language",
     value: "Placeholder language",
-    illoSrc: "/illustrations/coffee-cup.svg",
   },
   {
     label: "Price",
     value: "From €00 per session",
-    illoSrc: "/illustrations/donation-box.svg",
   },
 ];
 
@@ -330,7 +324,7 @@ export default function PatternsPage() {
         <h3 className="ds-subsection-title">Workshop facts card</h3>
         <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
           The &ldquo;Course Details&rdquo; block from a workshop landing page:
-          six label-and-value tiles led by a line illustration, closed by a
+          six facts marked with a tick, closed by a
           booking action. Marked up as a description list, so each value is
           programmatically tied to its label. Values shown are placeholders.
         </p>
@@ -342,7 +336,7 @@ export default function PatternsPage() {
                 key={fact.label}
                 style={
                   {
-                    "--fe-facts-illo": `url(${fact.illoSrc})`,
+                    "--fe-facts-illo": `url(/icons/ui/check-circle.svg)`,
                   } as React.CSSProperties
                 }
               >

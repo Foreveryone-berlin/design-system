@@ -1,16 +1,23 @@
 export const metadata = {
   title: "Print & Media",
   description:
-    "The boundary between digital and print: what is print or physical only (Young Serif, CMYK, print purple, document greys) and must not be used on the web.",
+    "Compare print and digital type, logo sizes, professional CMYK values and neutral colours.",
   alternates: { canonical: "/print" },
 };
 
 const cmyk = [
-  { name: "Orange", hex: "#FF7A3A", home: "0 / 51 / 80 / 0", press: "0 / 65 / 84 / 0" },
-  { name: "Lime Green", hex: "#D4E6A8", home: "9 / 0 / 36 / 0", press: "18 / 0 / 43 / 0" },
-  { name: "Lavender", hex: "#E5DCFF", home: "6 / 12 / 0 / 0", press: "16 / 22 / 0 / 0" },
-  { name: "Warm White", hex: "#FDFCF7", home: "0 / 0 / 2 / 1", press: "0 / 0 / 3 / 1" },
-  { name: "Charcoal", hex: "#1E1E1E", home: "0 / 0 / 0 / 88", press: "0 / 0 / 0 / 88" },
+  { name: "Warm White", hex: "#FDFCF7", press: "0 / 0 / 3 / 1" },
+  { name: "Lime Green", hex: "#D4E6A8", press: "18 / 0 / 43 / 0" },
+  { name: "Lavender", hex: "#E5DCFF", press: "14 / 15 / 0 / 0" },
+  { name: "Navy", hex: "#1F3A6E", press: "97 / 74 / 0 / 43" },
+  { name: "Charcoal", hex: "#1E1E1E", press: "0 / 0 / 0 / 100" },
+  { name: "White", hex: "#FFFFFF", press: "0 / 0 / 0 / 0" },
+  { name: "Orange", hex: "#FF7A3A", press: "0 / 65 / 84 / 0" },
+  { name: "Teal", hex: "#0F6E6E", press: "87 / 28 / 48 / 32" },
+  { name: "Pink", hex: "#FADCD2", press: "0 / 17 / 16 / 0" },
+  { name: "Yellow", hex: "#FFD84D", press: "0 / 15 / 79 / 0" },
+  { name: "Sand", hex: "#C8C0B5", press: "0 / 4 / 13 / 30" },
+  { name: "Stone", hex: "#F0EDE7", press: "0 / 0 / 4 / 10" },
 ];
 
 export default function PrintPage() {
@@ -18,11 +25,8 @@ export default function PrintPage() {
     <>
       <h1 className="ds-page-title">Print &amp; Media</h1>
       <p className="ds-intro">
-        This design system is <strong>digital-first</strong>. The rules on this
-        page are <strong>print / physical-only</strong> and must not be used on the
-        web. They come from the Brand Book v1.0 (p.16&ndash;17, 21, 36&ndash;40)
-        and exist so the digital system and physical materials stay consistent
-        without bleeding into each other.
+        Use HEX or RGB on screen. For print, start with the CMYK values in the
+        Brand Book v2.0 (pp. 15 to 16) and check a sample before printing a full run.
       </p>
 
       <section className="ds-section">
@@ -45,17 +49,17 @@ export default function PrintPage() {
               <tr>
                 <th scope="row">Colour model</th>
                 <td>HEX / RGB (sRGB)</td>
-                <td>CMYK (Home or Press values)</td>
+                <td>CMYK for professional printing</td>
               </tr>
               <tr>
-                <th scope="row">Blue</th>
+                <th scope="row" id="print-purple-substitutes-blue">Blue</th>
                 <td>Brand Blue <code>#3F00EB</code></td>
-                <td>Print purple (Blue does not print well)</td>
+                <td>Screen only. Choose a print colour from the table below.</td>
               </tr>
               <tr>
                 <th scope="row">Minimum logo size</th>
-                <td>32px wide</td>
-                <td>8mm wide</td>
+                <td>Horizontal 80 px, stacked 48 px, symbol 32 px</td>
+                <td>Horizontal 20 mm, stacked 12 mm, symbol 8 mm</td>
               </tr>
             </tbody>
           </table>
@@ -77,14 +81,8 @@ export default function PrintPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">CMYK values</h2>
         <p className="fe-body">
-          Use HEX/RGB for digital; use CMYK for print. <strong>Home</strong> =
-          in-house or desktop printer; <strong>Press</strong> = professional print
-          service. Confirm the print method and CMYK values with Roxana before
-          producing printed materials.
-        </p>
-        <p className="fe-body">
-          Print values for Navy, Teal, Pink, and Yellow (October 2026 palette)
-          are still being determined: ask Roxana before using them in print.
+          The numbers give cyan, magenta, yellow and black percentages, in that order.
+          For home and office printers, test a few settings and compare the samples.
         </p>
         <div className="ds-table-wrap" role="region" aria-label="CMYK values" tabIndex={0}>
           <table className="ds-table">
@@ -92,7 +90,6 @@ export default function PrintPage() {
               <tr>
                 <th scope="col">Colour</th>
                 <th scope="col">HEX</th>
-                <th scope="col">CMYK Home</th>
                 <th scope="col">CMYK Press</th>
               </tr>
             </thead>
@@ -110,7 +107,6 @@ export default function PrintPage() {
                   <td>
                     <code>{c.hex}</code>
                   </td>
-                  <td>{c.home}</td>
                   <td>{c.press}</td>
                 </tr>
               ))}
@@ -120,52 +116,11 @@ export default function PrintPage() {
       </section>
 
       <section className="ds-section">
-        <h2 className="ds-section-title">Print purple (substitutes Blue)</h2>
+        <h2 className="ds-section-title"><span id="document-greys">Sand and Stone</span></h2>
         <p className="fe-body">
-          Brand Blue is digital only and does not reproduce well in CMYK, so
-          print uses a purple in its place.
-        </p>
-        <div className="ds-print-swap">
-          <div className="ds-print-swap__card">
-            <span
-              className="ds-print-swap__chip"
-              style={{ background: "var(--color-brand-secondary)" }}
-              aria-hidden="true"
-            />
-            <p className="ds-print-swap__label">Digital: Blue</p>
-            <code>#3F00EB</code>
-          </div>
-          <span className="ds-print-swap__arrow" aria-hidden="true">
-            &rarr;
-          </span>
-          <div className="ds-print-swap__card">
-            <span
-              className="ds-print-swap__chip"
-              style={{ background: "var(--color-print-purple-home)" }}
-              aria-hidden="true"
-            />
-            <p className="ds-print-swap__label">Print: Purple (Home)</p>
-            <code>#6A5AA7</code>
-          </div>
-          <div className="ds-print-swap__card">
-            <span
-              className="ds-print-swap__chip"
-              style={{ background: "var(--color-print-purple-press)" }}
-              aria-hidden="true"
-            />
-            <p className="ds-print-swap__label">Print: Purple (Press)</p>
-            <code>#674DA0</code>
-          </div>
-        </div>
-      </section>
-
-      <section className="ds-section">
-        <h2 className="ds-section-title">Document greys</h2>
-        <p className="fe-body">
-          Two warm greys (<code>#F0EDE7</code>, <code>#D7D2CB</code>) belong to the
-          Brand Book&rsquo;s own document design only (tables, callout boxes,
-          reference notes). They are <strong>not</strong> part of the
-          ForEveryone brand palette and must not appear in product UI.
+          Use Sand (<code>#C8C0B5</code>) for table headings and dividers, and Stone
+          (<code>#F0EDE7</code>) for cards and callouts. Both take Charcoal text.
+          Use them on the website and in documents, not in social posts.
         </p>
       </section>
 

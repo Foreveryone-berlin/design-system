@@ -24,7 +24,7 @@ export default function GuidelinesPage() {
             primary text colour.
           </li>
           <li>
-            <strong>Orange is decorative only</strong> (blobs, icons, accents,
+            <strong>Orange is decorative only</strong> (icons, strokes, accents,
             borders). Never a background behind text and never headline text.
           </li>
           <li>
@@ -49,8 +49,8 @@ export default function GuidelinesPage() {
             digital surfaces.
           </li>
           <li>
-            Use one accent per headline at most: the sketched underline, not
-            colour.
+            Keep the headline readable without its accent. Use an Orange underline
+            or highlight selected words in Blue.
           </li>
         </ul>
       </section>
@@ -59,8 +59,8 @@ export default function GuidelinesPage() {
         <h2 className="ds-section-title">Illustration &amp; blobs</h2>
         <ul className="ds-rule-list">
           <li>
-            Line illustrations are decorative orange doodles for warmth, never
-            wayfinding. Use them sparingly, paired with blob shapes.
+            Keep editorial line drawings in internal documents. For public posts,
+            use workshop artwork in its original colours and proportions.
           </li>
           <li>
             Filled category icons are orange with high-contrast labels; they
@@ -80,14 +80,14 @@ export default function GuidelinesPage() {
             <p className="ds-dodont__label">Do</p>
             <ul>
               <li>Charcoal headlines with a sketched orange underline.</li>
-              <li>Orange for icons, blobs, and accents.</li>
+              <li>Orange for icons, strokes and decorative accents.</li>
               <li>High-contrast text on light tints.</li>
             </ul>
           </div>
           <div className="ds-dodont__dont">
             <p className="ds-dodont__label">Don&rsquo;t</p>
             <ul>
-              <li>Orange or two-tone headline text.</li>
+              <li>Orange headline text or Blue words on Navy.</li>
               <li>White text on an orange background.</li>
               <li>Young Serif or many colours in a title.</li>
             </ul>

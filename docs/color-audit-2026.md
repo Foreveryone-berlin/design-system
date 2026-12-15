@@ -1,6 +1,6 @@
 # Colour audit: brand palette vs repo (2026)
 
-The approved October 2026 palette lives in one place: [`tokens/brand-palette.json`](../tokens/brand-palette.json). Everything below the marker is generated from it. Authority: [`brand-book-references.md`](brand-book-references.md). Host-platform colour-slot maps live under [`integrations/`](../integrations/).
+The approved December 2026 palette lives in one place: [`tokens/brand-palette.json`](../tokens/brand-palette.json). Everything below the marker is generated from it. Authority: [`brand-book-references.md`](brand-book-references.md). Host-platform colour-slot maps live under [`integrations/`](../integrations/).
 
 ## Approved palette
 
@@ -53,9 +53,9 @@ Every colour token has one class in `spec/tokens.json` (`class`), assigned in `t
 
 ## Interactive states
 
-Orange left every resting button fill, link, tag, and dropdown. Button hover and pressed states keep Orange (`color.brand.orange`, `color.focus-button`) pending brand-team confirmation. Tag, chip, and active-item tints use Pink. Page and header backgrounds use Warm White.
+Orange left every resting button fill, link, tag, and dropdown. Button hover and pressed states keep Orange (`color.brand.orange`, `color.focus-button`) with dark labels. Tag, chip, and active-item tints use Pink. Page and header backgrounds use Warm White.
 
-Print values for the October 2026 colours are still being set; confirm with the brand team before print use. Live pairing demo: `/foundations#color-combinations` in the prototype.
+Use the professional print values on the Print & Media page (Brand Book v2.0, pp. 15 to 16). Blue is screen only. Live pairing demo: `/foundations#color-combinations` in the prototype.
 
 ## Deprecation
 

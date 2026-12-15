@@ -617,8 +617,7 @@ export default function TokensPage() {
         </div>
         <p className="fe-callout">
           <strong>Spacing:</strong> keep letter-spacing at 0% for all weights, and
-          do not compress body line-height below <strong>1.5</strong> (Brand Book
-          v1.0 p.22). Filson Pro ships six styles: Regular, Regular Italic, Medium,
+          do not compress body line-height below <strong>1.5</strong>. Filson Pro ships six styles: Regular, Regular Italic, Medium,
           Medium Italic, Bold, Bold Italic. Young Serif is print only.
         </p>
         <CodeBlock code={typographyCode} />
@@ -737,7 +736,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Layouts are open, warm, and well structured, with generous white space,
           photography and community content in the lead, and no visual clutter
-          (Brand Book v1.0 p.33). White space is a deliberate design decision:
+          (Brand Book v2.0, p. 37). White space is a deliberate design decision:
           when in doubt, reduce content rather than spacing.
         </p>
         <ul className="ds-rule-list">

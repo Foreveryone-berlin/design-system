@@ -29,7 +29,7 @@ Which document governs which brand domain, and how the repo relates to each.
 | Visual elements (workshop icons, illustrations, accent marks, blobs, waves) | Brand Book p.25–28 | [`visual-styles.md`](visual-styles.md); `/visual-elements` |
 | Imagery, photography ethics, alt text | Brand Book p.29–36 | `/accessibility` (alt text), `/governance` (ethics), `visual-styles.md` |
 | Layout, grid, QR codes | Brand Book p.37 | `/foundations` layout section |
-| Print & physical (CMYK, print purple, document greys) | Brand Book p.16–17, 38 | `/print` page; print-namespaced tokens |
+| Print & physical (CMYK, Sand and Stone) | Brand Book p.15–16 | `/print` page; print-namespaced tokens |
 | Contacts, permissions, versioning | Brand Book p.7 | `/governance`; `CHANGELOG.md` |
 
 ## Web implementation

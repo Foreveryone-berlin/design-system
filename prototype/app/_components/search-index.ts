@@ -119,13 +119,12 @@ const pages: PageDef[] = [
     route: "/print",
     title: "Print & Media",
     description:
-      "The digital to print boundary: Young Serif, CMYK values, document greys.",
+      "Print and digital type, logo sizes, CMYK values, Sand and Stone.",
     sections: [
       "Digital vs print at a glance",
       "Young Serif (print only)",
       "CMYK values",
-      "Print purple (substitutes Blue)",
-      "Document greys",
+      "Sand and Stone",
       "Adjusting photos (Canva)",
     ],
   },

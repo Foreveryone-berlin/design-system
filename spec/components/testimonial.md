@@ -94,7 +94,7 @@ alone (WCAG 1.4.1).
   `scrollIntoView` with that option bypass CSS `scroll-behavior` *and* the
   reduced-motion media query, silently breaking the opt-out. Assign `scrollLeft`
   and let CSS decide.
-- **Don't** centre-align a quote of three or more lines (Brand Book v1.0 p.23) —
+- **Don't** centre-align a quote of three or more lines (Brand Book v2.0 p.24):
   use the default card variant.
 - **Don't** add autoplay without a visible pause control, plus pause on hover and
   focus-within (WCAG 2.2.2). The shipped slider is manual for this reason.
