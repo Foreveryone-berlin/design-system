@@ -1212,8 +1212,8 @@ summary:focus-visible,
     animation-delay: 250ms;
   }
 
-  .ds-home-hero .ds-home-start {
-    animation: ds-home-follow var(--transition-slow) 450ms backwards;
+  .ds-home-hero .ds-home-start:not(:focus) {
+    animation: ds-home-follow var(--transition-slow) 1s backwards;
   }
 
   .ds-home-hero .ds-stats {

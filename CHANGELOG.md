@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Show the homepage setup link after the headline underline finishes.
+
 ## [1.27.0] - 2026-12-14
 
 ### Added
