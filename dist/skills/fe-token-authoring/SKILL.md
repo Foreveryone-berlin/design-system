@@ -6,6 +6,7 @@ metadata:
   requires: "fe-core, fe-tokens"
   docs: "tokens/brand-palette.json, docs/token-naming.md, docs/skills/token-update.md, spec/tokens.json"
   guide: "Add or change a design token and regenerate the CSS variables."
+  scope: "repo"
 ---
 
 # Author a design token

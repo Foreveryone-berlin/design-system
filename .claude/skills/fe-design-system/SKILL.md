@@ -1,6 +1,6 @@
 ---
 name: fe-design-system
-description: Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.
+description: Route ForEveryone UI and visual asset work (slides and decks, covers, banners, OG images) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations. Posters, print and social posts are not covered.
 metadata:
   foreveryone: ">=1.14.0 <2.0.0"
   requires: ""
@@ -37,7 +37,9 @@ node path/to/design-system/bin/fe-ds.mjs skills install
 
 `--target` accepts `claude`, `codex`, `grok`, `cursor`, `agents`, and `dir`. The
 installer copies the payload from the clone and needs no network access. Options
-are in `docs/agent-skills.md`.
+are in `docs/agent-skills.md`. Skills for work inside this repository
+(`fe-token-authoring`, `fe-component-authoring`, `photo-curator`) install only with
+`--include-repo-skills`.
 
 ## Step 2: Read the skill index and load fe-core
 
@@ -59,7 +61,8 @@ Load any prerequisites listed in a skill's frontmatter before that skill.
 | Buttons, cards, forms, navigation, and documented patterns | [`fe-components`](../fe-components/SKILL.md) |
 | Add a public component contract in this repository | [`fe-component-authoring`](../fe-component-authoring/SKILL.md) |
 | Contrast, focus, motion, and alternative text | [`fe-a11y`](../fe-a11y/SKILL.md) |
-| Slides, PDFs and documents | [`fe-core`](../fe-core/SKILL.md) print and document rules |
+| Slides, decks, presentations, pitches, keynotes | [`fe-slides`](../fe-slides/SKILL.md) |
+| PDFs and documents | [`fe-core`](../fe-core/SKILL.md) print and document rules |
 | OG images, link previews and featured artwork | [`fe-og-image`](../fe-og-image/SKILL.md) |
 | Slack canvas or document cover, 1600 x 560 banner | [`fe-cover-banner`](../fe-cover-banner/SKILL.md) |
 | Photo selection and ranked shortlists | [`photo-curator`](../photo-curator/SKILL.md) |
@@ -116,3 +119,5 @@ means the import path is wrong.
 
 - [Agent skills and installer](https://github.com/Foreveryone-berlin/design-system/blob/main/docs/agent-skills.md)
 - [Brand authority](https://github.com/Foreveryone-berlin/design-system/blob/main/docs/brand-book-references.md)
+- [`llms.txt`](https://github.com/Foreveryone-berlin/design-system/blob/main/llms.txt), [`spec/principles.md`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/principles.md), [`spec/tokens.json`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/tokens.json), [`spec/brand-palette.json`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/brand-palette.json)
+- [Host integrations](https://github.com/Foreveryone-berlin/design-system/blob/main/integrations/README.md)

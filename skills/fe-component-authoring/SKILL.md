@@ -6,6 +6,7 @@ metadata:
   requires: "fe-core, fe-components"
   docs: "spec/components/README.md, docs/validation.md, docs/visual-styles.md"
   guide: "Add a public component contract, its CSS, and its states."
+  scope: "repo"
 ---
 
 # Author a component

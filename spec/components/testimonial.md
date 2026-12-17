@@ -39,9 +39,11 @@ the one to use inside the slider; the card variant is the one to use in the grid
 | `<button>` | `.fe-testimonial-slider__arrow` | `type="button"`, `aria-label`, `aria-controls` targeting the viewport ID |
 
 Use `__arrow--previous` and `__arrow--next` for the two directions. Each has a
-48px target and a Charcoal chevron on a neutral circular button. Hover shows a
-white chevron on Orange; keyboard focus adds a Gold outline. Arrows wrap between the first and last slides. Dots and native scrolling
+48px target and a Charcoal chevron on a neutral circular button. Hover keeps the
+Charcoal chevron on Orange, as `.fe-icon-btn` does; keyboard focus adds a Gold outline. Arrows wrap between the first and last slides. Dots and native scrolling
 update the same live status with the current position. Navigation is hidden for a single slide.
+Mouse drag is a script enhancement: set `data-draggable` on the viewport only while drag
+handling is active, which turns on the grab cursor and text-selection lock.
 
 The prototype's `ContentSlider` also hosts `.fe-person` portraits and names for
 the `.fe-facilitator-gallery` pattern. It shows two, three, or four portraits per

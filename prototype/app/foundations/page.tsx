@@ -18,6 +18,7 @@ const primaryRoles = [
     hex: "#FF7A3A",
     role: "Accent only",
     text: "charcoal",
+    tone: "light",
     usage:
       "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with dark labels.",
   },
@@ -27,6 +28,7 @@ const primaryRoles = [
     hex: "#D4E6A8",
     role: "Background",
     text: "charcoal",
+    tone: "light",
     usage: "Default background for most layouts, documents, and posts. Charcoal text only.",
   },
   {
@@ -35,6 +37,7 @@ const primaryRoles = [
     hex: "#E5DCFF",
     role: "Background",
     text: "charcoal",
+    tone: "light",
     usage: "Default background for most layouts, documents, and posts. Charcoal text only.",
   },
   {
@@ -43,6 +46,7 @@ const primaryRoles = [
     hex: "#FDFCF7",
     role: "Background",
     text: "charcoal",
+    tone: "light",
     usage: "Default background, and the replacement for white as a full background. Charcoal text only.",
   },
   {
@@ -51,6 +55,7 @@ const primaryRoles = [
     hex: "#1F3A6E",
     role: "Standout background",
     text: "white",
+    tone: "dark",
     usage: "Occasional backgrounds for covers and standout moments. White text only.",
   },
   {
@@ -59,6 +64,7 @@ const primaryRoles = [
     hex: "#1E1E1E",
     role: "Text & logo",
     text: "white",
+    tone: "dark",
     usage: "Text and logo only; never a full background.",
   },
   {
@@ -67,6 +73,7 @@ const primaryRoles = [
     hex: "#FFFFFF",
     role: "Text & logo",
     text: "charcoal",
+    tone: "light",
     usage: "Text and logo only; never a full background. Use Warm White for backgrounds.",
   },
 ];
@@ -79,6 +86,7 @@ const neutralSecondaryRoles = [
     hex: "#0F6E6E",
     role: "Shape",
     text: "white",
+    tone: "dark",
     usage: "White text on Teal shapes. Never a full background.",
   },
   {
@@ -87,6 +95,7 @@ const neutralSecondaryRoles = [
     hex: "#3F00EB",
     role: "Digital only",
     text: "white",
+    tone: "dark",
     usage: "Shapes and selected digital headline words on Warm White or Lavender. Keep existing web controls.",
   },
   ...["Sand", "Stone"].map((name) => ({
@@ -95,6 +104,7 @@ const neutralSecondaryRoles = [
     hex: name === "Sand" ? "#C8C0B5" : "#F0EDE7",
     role: "Neutral",
     text: "charcoal",
+    tone: "light",
     usage: name === "Sand"
       ? "Table headers and dividers on the website and in documents."
       : "Cards and callouts on the website and in documents.",
@@ -105,6 +115,7 @@ const neutralSecondaryRoles = [
     hex: "#FADCD2",
     role: "Supportive",
     text: "charcoal",
+    tone: "light",
     usage: "Occasional backgrounds and supportive elements: graphs, charts, and UI elements. Charcoal text only.",
   },
   {
@@ -113,6 +124,7 @@ const neutralSecondaryRoles = [
     hex: "#FFD84D",
     role: "Decorative",
     text: "charcoal",
+    tone: "light",
     usage: "Decorative shapes, marks, and accents on Navy only. Never text and never a background.",
   },
 ];
@@ -374,7 +386,7 @@ export default function TokensPage() {
           {primaryRoles.map((c) => (
             <div key={c.name} className="ds-role-card">
               <div
-                className={`ds-role-card__swatch ds-role-card__swatch--${c.text}`}
+                className={`ds-role-card__swatch ds-role-card__swatch--${c.tone}`}
                 style={{ backgroundColor: c.var }}
               >
                 <span className="ds-role-card__badge">{c.role}</span>
@@ -396,7 +408,7 @@ export default function TokensPage() {
           {neutralSecondaryRoles.map((c) => (
             <div key={c.name} className="ds-role-card">
               <div
-                className={`ds-role-card__swatch ds-role-card__swatch--${c.text}`}
+                className={`ds-role-card__swatch ds-role-card__swatch--${c.tone}`}
                 style={{ backgroundColor: c.var }}
               >
                 <span className="ds-role-card__badge">{c.role}</span>

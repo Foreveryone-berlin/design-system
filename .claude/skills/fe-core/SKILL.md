@@ -1,6 +1,6 @@
 ---
 name: fe-core
-description: Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed.
+description: Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed. For slides, decks and presentations also load fe-slides.
 metadata:
   foreveryone: ">=1.9.0 <2.0.0"
   requires: ""
@@ -45,8 +45,8 @@ The full rule set:
 3. `--color-brand-orange` (Orange) is accent only: never text, a button, a link,
    or a background behind text. Orange icons always carry a text label. Structural
    exceptions: a QR-code border, and a white standalone logo icon on orange with no text.
-4. `--color-brand-blue` (Blue) is digital only. It works for backgrounds and
-   primary buttons, always with pure white text. White and Charcoal are never full
+4. `--color-brand-blue` (Blue) is digital only and never a full background. Use it for
+   shapes, selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
    backgrounds; use Warm White.
 5. Body text is Charcoal on light backgrounds. Body line-height is at least 1.5.
    Letter-spacing is 0%. Ordinary titles use `font.size.h1` (44px maximum),
@@ -170,6 +170,8 @@ grep -rnE --include='*.css' --include='*.scss' --include='*.tsx' --include='*.js
 grep -rn --include='*.css' --include='*.scss' 'font-family:' .
 grep -rnE --include='*.css' --include='*.scss' --include='*.tsx' --include='*.jsx' -- '--color-(print|doc)-|--font-family-accent' .
 ```
+
+The `font-family:` hits inside an `@font-face` rule (a self-contained deck or page declares its own faces) are expected; every other hit must be a `var(--font-family-*)`.
 
 A hit in authored CSS is a failure. Then load the page and confirm the variables
 resolved:
