@@ -96,13 +96,14 @@ export default function AccessibilityPage() {
             Web buttons use dark labels on Orange when hovered.
           </li>
           <li>
-            Use <strong>Navy</strong> with White text for dark sections. Teal and Blue
+            Use <strong>Navy</strong> sparingly for a short heading or phrase on
+            light backgrounds. Use White text on Navy sections. Teal and Blue
             fills belong on shapes. Blue can highlight selected words in digital
             headlines on Warm White or Lavender.
           </li>
           <li>
             <strong>Lime green</strong> and <strong>soft lavender</strong> are the
-            readable section tints, always with charcoal text.
+            readable section tints. Use Charcoal for body text.
           </li>
           <li>
             The <strong>keyboard focus ring</strong> is a warm gold in the brand

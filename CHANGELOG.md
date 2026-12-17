@@ -6,6 +6,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ### Changed
 
+- Show when to use Navy for emphasis or Blue for a digital headline word. Keep Charcoal as the default.
 - Size the sketched underline to the word or heading it marks, with the same proportions on every screen.
 - Credit Ruby as Graphic Designer.
 
