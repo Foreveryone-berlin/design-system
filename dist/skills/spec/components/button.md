@@ -22,8 +22,8 @@ outline-only at rest.
 | State | Behaviour |
 |---|---|
 | Default | Primary: Blue fill, white text. Secondary: Blue outline, Blue text, transparent fill. |
-| Hover | Orange fill with dark text. The secondary button also has an Orange border. |
-| Active / focus-visible | Pressed fill `--color-focus-button` with `--color-black` text. Keyboard focus adds a visible ring. |
+| Hover | Orange fill with white text. The secondary button also has an Orange border. |
+| Active / focus-visible | Pressed fill `--color-focus-button` with `--color-white` text. Keyboard focus adds a visible ring. |
 | Disabled | Primary: `--color-legacy-light-purple` fill, white text. Secondary: light-purple border and text, transparent fill. |
 
 Use Orange for interactive states, not the resting fill of a text button.

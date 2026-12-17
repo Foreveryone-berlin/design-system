@@ -4,7 +4,7 @@
       "orange": {
         "$value": "oklch(0.726 0.179 43.9)",
         "$type": "color",
-        "$description": "APPROVED BRAND COLOUR: Orange (#FF7A3A), primary. Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills."
+        "$description": "APPROVED BRAND COLOUR: Orange (#FF7A3A), primary. Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use white labels on Orange hover and pressed fills."
       },
       "lime": {
         "$value": "oklch(0.896 0.083 121.2)",

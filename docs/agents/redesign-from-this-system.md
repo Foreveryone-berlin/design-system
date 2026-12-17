@@ -68,7 +68,7 @@ Never:
 - Invent hex values or font names — extend palettes in OKLCH (hold hue +
   lightness, step chroma).
 - Use any token whose surface is "print" on the web.
-- Put text on an Orange background, or white text on a light tint.
+- Put text on Orange outside existing web button states, or white text on a light tint.
 - Put any text but pure white on Blue, or use Blue in print.
 
 Then verify: run the app, check the documented contrast ratios hold, keyboard

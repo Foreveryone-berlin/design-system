@@ -68,7 +68,8 @@ cd prototype && PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e
 
 ## Do not
 
-- Put text on Orange, or white text on a light tint.
+- Treat white labels on Orange buttons as AA compliant.
+- Put white text on a light tint.
 - Rely on colour alone to convey meaning.
 - Ship motion that ignores reduced-motion preferences.
 - Leave icon-only controls without an accessible name.

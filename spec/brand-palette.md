@@ -6,7 +6,7 @@ Palette version: 2026-12. Only the colours below are brand colours.
 
 ## Primary colours
 
-- **Orange** `#FF7A3A` (`--color-brand-orange`): Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills. Exceptions: QR-code border; White standalone logo icon on Orange with no text.
+- **Orange** `#FF7A3A` (`--color-brand-orange`): Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use white labels on Orange hover and pressed fills. Exceptions: QR-code border; White standalone logo icon on Orange with no text.
 - **Lime Green** `#D4E6A8` (`--color-brand-lime`): Default background. Charcoal by default.
 - **Lavender** `#E5DCFF` (`--color-brand-lavender`): Default background. Charcoal by default.
 - **Warm White** `#FDFCF7` (`--color-brand-warm-white`): Default background, replacing pure White. Charcoal by default.

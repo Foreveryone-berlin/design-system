@@ -14,8 +14,8 @@ Follow these rules when writing or editing UI.
    when unavailable load Outfit from `fe-core/assets/Outfit.ttf` with its OFL license.
    For slides/documents select the available font explicitly; check exports and wrapping.
    Outfit has no native italic. Never redistribute Filson Pro. Young Serif is print only.
-3. **Orange is accent only.** `--color-brand-orange` is never text, a button, a link, or
-   a background behind text. Orange icons always carry a text label. Structural exceptions:
+3. **Orange is accent only.** `--color-brand-orange` is never text, a resting text button, a link, or
+   a section background. Orange icons always carry a text label. Structural exceptions:
    QR-code border, white standalone logo icon on orange (no text).
 4. **Blue is digital only and never a full background.** `--color-brand-blue` is for shapes,
    selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
@@ -45,7 +45,7 @@ Approved brand palette (2026-12), machine-readable in `spec/brand-palette.json`.
 
 | Colour | HEX | CSS variable | Class | Approved usage |
 |---|---|---|---|---|
-| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills. |
+| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use white labels on Orange hover and pressed fills. |
 | Lime Green | `#D4E6A8` | `--color-brand-lime` | primary | Default background. Charcoal by default. |
 | Lavender | `#E5DCFF` | `--color-brand-lavender` | primary | Default background. Charcoal by default. |
 | Warm White | `#FDFCF7` | `--color-brand-warm-white` | primary | Default background, replacing pure White. Charcoal by default. |

@@ -93,7 +93,11 @@ export default function AccessibilityPage() {
           </li>
           <li>
             Use <strong>Orange</strong> for accents, not body text or page backgrounds.
-            Web buttons use dark labels on Orange when hovered.
+            <strong>Orange buttons</strong> use white labels and icons. On bright
+            Orange, both fall below the WCAG AA contrast minimums of 4.5:1 for
+            normal text and 3:1 for icons. The darker orange used for focus and
+            press meets the icon minimum but still falls short for normal text.
+            Keyboard focus also has a visible outline.
           </li>
           <li>
             Use <strong>Navy</strong> sparingly for a short heading or phrase on
@@ -114,9 +118,9 @@ export default function AccessibilityPage() {
           </li>
         </ul>
         <p className="fe-body" style={{ marginBlockStart: "var(--spacing-4)" }}>
-          Verified colour pairs (WebAIM Contrast Checker):
+          Colour contrast results:
         </p>
-        <div className="ds-motion-table" role="table" aria-label="Contrast results">
+        <div className="ds-motion-table ds-motion-table--3col" role="table" aria-label="Contrast results">
           <div className="ds-motion-table__head" role="row">
             <span role="columnheader">Pair</span>
             <span role="columnheader">Ratio</span>
@@ -125,7 +129,9 @@ export default function AccessibilityPage() {
           {[
             ["Charcoal on Warm White, Lime, Lavender or Pink", "12.45:1+", "AA + AAA"],
             ["White text on Blue controls", "8.71:1", "AA + AAA"],
-            ["Joy badge: Charcoal on Orange", "6.42:1", "AA"],
+            ["White on Orange buttons", "2.59:1", "Below AA for text and icons"],
+            ["White on dark orange buttons (focus and press)", "3.92:1", "Passes for icons, below AA for normal text"],
+            ["Joy badge: Charcoal on Pink", "12.89:1", "AA + AAA"],
             ["Keyboard focus gold on white (non-text)", "3.19:1", "Passes 1.4.11 (3:1)"],
           ].map(([pair, ratio, result]) => (
             <div className="ds-motion-table__row" role="row" key={pair}>
@@ -150,7 +156,9 @@ export default function AccessibilityPage() {
               axe-core
             </a>{" "}
             scan checks all 14 pages, including colour samples and button states.
-            Any violation of the selected WCAG rules through 2.2 AA fails the test.
+            The scan reports four known contrast failures on the orange button
+            examples. Any other violation of the selected WCAG rules through
+            2.2 AA fails the test.
           </li>
           <li>
             <strong>Cross-browser:</strong>{" "}
