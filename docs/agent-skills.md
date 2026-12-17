@@ -31,7 +31,7 @@ implementation.
 | Path | Audience | Role |
 | --- | --- | --- |
 | `skills/` | Consumers | Skill sources; edit only here |
-| `dist/skills/` | Installer | Generated payload with `index.json`, `tokens.json`, and the `AGENTS.md` block |
+| `dist/skills/` | Installer | Generated payload with `index.json`, `tokens.json`, `css/`, `spec/components/`, and the `AGENTS.md` block |
 | `.claude/skills/` | Claude Code in this repo | Generated mirror; never edit |
 | `.agents/skills/` | Codex, Grok Build, and Cursor | Committed links into `.claude/skills/`; one per entry |
 | `docs/skills/` | Maintainers | Workflows for this repo (token update, release); not consumer skills |
@@ -39,8 +39,9 @@ implementation.
 After editing a source, run `npm run skills:build`. It regenerates the distribution and
 `.claude/skills/`. `npm test` fails when a mirror is stale or an `.agents/skills/` link is missing.
 Frontmatter carries `name` and `description` at the top level and `foreveryone`, `requires`,
-`docs`, and `guide` under `metadata` as strings, lists comma-separated, per the
-[Agent Skills spec](https://agentskills.io/specification).
+`docs`, `guide`, and optional `scope` under `metadata` as strings, lists comma-separated, per the
+[Agent Skills spec](https://agentskills.io/specification). `scope: "repo"` marks a skill that
+only works inside this repository: it stays in this repo's mirrors and the installer skips it.
 
 ## Install
 
@@ -59,8 +60,12 @@ for Codex. Grok Build and Cursor read either directory. Use `--target grok` for
 `--target` takes a comma-separated subset of `claude`, `codex`, `grok`, `cursor`, `agents`
 (payload in `fe-skills/`, or `--dir <path>`, plus a managed
 `<!-- foreveryone:skills:start -->` … `end -->` block in the project's `AGENTS.md`),
-and `dir` (payload only). Re-running the
-installer replaces the payload and the managed block in place. Codex reads root
+and `dir` (payload only). Every target gets the same layout as `dist/skills/`. Repo-only skills
+(`fe-token-authoring`, `fe-component-authoring`, `photo-curator`) install only with
+`--include-repo-skills`. Re-running the installer replaces the payload and the managed block in
+place, and removes skills recorded in `.fe-ds-installed.json` that left the index. Grok Build and
+Cursor read both `.claude/skills/` and `.agents/skills/`; give each tool one directory with
+`--target` to avoid duplicates. Codex reads root
 `AGENTS.md`, not `CLAUDE.md` or editor rule folders
 ([Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)).
 The installer needs no network or API key; the package is private and not on npm.

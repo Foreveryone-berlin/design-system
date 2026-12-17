@@ -5,6 +5,8 @@
  *   _shared/conventions.md    → dist/skills/AGENTS.foreveryone.md
  *   spec/tokens.json          → dist/skills/tokens.json
  *   spec/brand-palette.json   → dist/skills/brand-palette.json
+ *   css/custom-properties.css, css/utilities.css, spec/components/*.md
+ *                             → dist/skills/ at the same relative paths
  *   dist/skills/              → .claude/skills/
  *
  * .agents/skills/ holds committed per-entry links into .claude/skills/, so the
@@ -12,7 +14,7 @@
  *
  * Run with: `npm run skills:build`, or `--out <dir>` to build somewhere else.
  */
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   readSkills,
@@ -41,8 +43,19 @@ const syncPublic = outFlag === -1 && !process.argv.includes('--no-sync');
 // Agents fetch from GitHub; the prototype site is closed to AI crawlers.
 const homepage = 'https://github.com/Foreveryone-berlin/design-system';
 const rawBase = 'https://raw.githubusercontent.com/Foreveryone-berlin/design-system/main/dist/skills';
+// Written into consumer AGENTS.md; bin/fe-ds.mjs replaces it with the real clone path.
+const REFRESH_PLACEHOLDER = 'node path/to/design-system/bin/fe-ds.mjs skills install --target agents';
 
-function buildIndex(skills, shared, version) {
+// Repo files the skills name relative to the payload root (fe-core, fe-components).
+async function payloadAssets() {
+  const components = (await readdir(path.join(repoRoot, 'spec', 'components')))
+    .filter((file) => file.endsWith('.md'))
+    .sort()
+    .map((file) => `spec/components/${file}`);
+  return ['css/custom-properties.css', 'css/utilities.css', ...components];
+}
+
+function buildIndex(skills, shared, version, assets) {
   return {
     name: 'foreveryone-design-system',
     version,
@@ -51,6 +64,7 @@ function buildIndex(skills, shared, version) {
     brandPalette: 'brand-palette.json',
     agentsBlock: 'AGENTS.foreveryone.md',
     shared: shared.map((s) => `${sharedDirName}/${s.file}`),
+    assets,
     skills: skills.map((skill) => ({
       name: skill.data.name,
       description: skill.data.description,
@@ -59,6 +73,7 @@ function buildIndex(skills, shared, version) {
       requires: skill.data.requires,
       docs: skill.data.docs ?? [],
       guide: skill.data.guide,
+      scope: skill.data.scope ?? 'consumer',
       files: skill.files,
     })),
   };
@@ -74,12 +89,12 @@ function buildAgentsBlock(shared, skills) {
   if (!match) throw new Error('conventions.md is missing its agents:start / agents:end markers');
 
   const lines = [match[1].trim(), '', '### Skills'];
-  for (const skill of skills) {
+  for (const skill of skills.filter((s) => s.data.scope !== 'repo')) {
     lines.push(`- \`${skill.data.name}\`: ${skill.data.description}`);
   }
   lines.push('', 'Local copies of these skills are in `fe-skills/`.');
   lines.push(
-    `Published copies: <${rawBase}/index.json>. Refresh with \`node bin/fe-ds.mjs skills install\`.`
+    `Published copies: <${rawBase}/index.json>. Refresh with \`${REFRESH_PLACEHOLDER}\`.`
   );
 
   return `${lines.join('\n')}\n`;
@@ -118,7 +133,13 @@ await cp(
   path.join(outDir, 'brand-palette.json')
 );
 
-const index = buildIndex(skills, shared, pkg.version);
+const assets = await payloadAssets();
+for (const asset of assets) {
+  await mkdir(path.dirname(path.join(outDir, asset)), { recursive: true });
+  await cp(path.join(repoRoot, asset), path.join(outDir, asset));
+}
+
+const index = buildIndex(skills, shared, pkg.version, assets);
 await writeFile(path.join(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8');
 
 await writeFile(

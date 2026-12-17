@@ -6,6 +6,7 @@ metadata:
   requires: ""
   docs: "spec/principles.md, docs/visual-styles.md"
   guide: "Select photographs for a brief, with ranked shortlists, placements, crops, and consent checks."
+  scope: "repo"
 ---
 
 # Photo curator

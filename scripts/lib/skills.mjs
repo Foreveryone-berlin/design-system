@@ -22,7 +22,10 @@ export const FRONTMATTER_SCHEMA = {
 };
 
 /** Keys that live under `metadata` as strings, never at the top level. */
-export const METADATA_KEYS = ['foreveryone', 'requires', 'docs', 'guide'];
+export const METADATA_KEYS = ['foreveryone', 'requires', 'docs', 'guide', 'scope'];
+
+/** Optional `metadata.scope` values. `repo` skills stay in this repository's mirrors. */
+export const SCOPES = ['repo'];
 
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
@@ -211,6 +214,9 @@ export function validateSkill(skill, { version, skillNames }) {
     }
   }
 
+  if (data.scope !== undefined && !SCOPES.includes(data.scope)) {
+    errors.push(`${where}: scope "${data.scope}" must be one of ${SCOPES.join(', ')} or omitted`);
+  }
   if (data.name !== skill.dir) {
     errors.push(`${where}: name "${data.name}" does not match directory "${skill.dir}"`);
   }
