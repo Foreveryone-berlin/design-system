@@ -1,6 +1,6 @@
 {
-  "$description": "Canonical ForEveryone brand palette (October 2026). Single source of truth for brand colour names, hex values, roles, and usage restrictions. Generators derive tokens/brand.json, spec/brand-palette.json, spec/brand-palette.md, and the marked blocks in llms.txt, spec/principles.md, and the skills. Edit only when the brand team changes the palette, then run `npm run build`.",
-  "version": "2026-10",
+  "$description": "Canonical ForEveryone brand palette (December 2026). Single source of truth for brand colour names, hex values, roles, and usage restrictions. Generators derive tokens/brand.json, spec/brand-palette.json, spec/brand-palette.md, and the marked blocks in llms.txt, spec/principles.md, and the skills. Edit only when the brand team changes the palette, then run `npm run build`.",
+  "version": "2026-12",
   "colors": [
     {
       "id": "orange",
@@ -13,7 +13,7 @@
       "textOnIt": null,
       "surfaces": ["digital", "print"],
       "usage": "Mandatory accent in every layout, printed piece and social post.",
-      "restrictions": ["Never for text, buttons, links or full backgrounds behind text."],
+      "restrictions": ["Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills."],
       "exceptions": ["QR-code border", "White standalone logo icon on Orange with no text"]
     },
     {
@@ -77,28 +77,28 @@
       "name": "Teal",
       "hex": "#0F6E6E",
       "oklch": "oklch(0.4891 0.0798 194.9)",
-      "classification": "primary",
-      "role": "occasional-background",
-      "background": true,
+      "classification": "secondary",
+      "role": "shape",
+      "background": false,
       "textOnIt": "white",
       "surfaces": ["digital", "print"],
-      "usage": "Occasional background for covers and standout moments.",
-      "restrictions": ["White text only."],
-      "exceptions": []
+      "usage": "Shapes, including expressive marks on Pink. Never a full background.",
+      "restrictions": ["White text on shapes."],
+      "exceptions": ["Existing web controls and focus states retain their colours."]
     },
     {
       "id": "blue",
       "name": "Blue",
       "hex": "#3F00EB",
       "oklch": "oklch(0.4486 0.2813 275.3)",
-      "classification": "primary",
-      "role": "flexible",
-      "background": true,
+      "classification": "secondary",
+      "role": "shape",
+      "background": false,
       "textOnIt": "white",
       "surfaces": ["digital"],
-      "usage": "Flexible usage, including backgrounds and primary buttons.",
-      "restrictions": ["White text only.", "Digital only, never print."],
-      "exceptions": []
+      "usage": "Shapes and selected digital headline words on Warm White or Lavender. Never a full background.",
+      "restrictions": ["White text on shapes.", "Digital only, never print."],
+      "exceptions": ["Existing web controls and focus states retain their colours."]
     },
     {
       "id": "charcoal",
@@ -152,8 +152,36 @@
       "background": false,
       "textOnIt": null,
       "surfaces": ["digital", "print"],
-      "usage": "Decorative shapes, marks and accents on Navy or Teal backgrounds only.",
+      "usage": "Decorative shapes and marks on Navy.",
       "restrictions": ["Never for text or backgrounds."],
+      "exceptions": []
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "hex": "#C8C0B5",
+      "oklch": "oklch(0.81123 0.01767 76.086)",
+      "classification": "neutral",
+      "role": "background",
+      "background": true,
+      "textOnIt": "charcoal",
+      "surfaces": ["digital", "print"],
+      "usage": "Neutral background for documents and the website.",
+      "restrictions": ["Not for social posts."],
+      "exceptions": []
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "hex": "#F0EDE7",
+      "oklch": "oklch(0.94676 0.00864 84.573)",
+      "classification": "neutral",
+      "role": "background",
+      "background": true,
+      "textOnIt": "charcoal",
+      "surfaces": ["digital", "print"],
+      "usage": "Light neutral background for documents and the website.",
+      "restrictions": ["Not for social posts."],
       "exceptions": []
     }
   ],

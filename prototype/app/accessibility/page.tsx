@@ -92,13 +92,13 @@ export default function AccessibilityPage() {
             high-contrast pairing.
           </li>
           <li>
-            <strong>Orange is decorative only</strong>: icons, blobs, accents,
-            and borders. It is never a background behind text and never used as
-            text on white, because those combinations fail contrast.
+            Use <strong>Orange</strong> for accents, not body text or page backgrounds.
+            Web buttons use dark labels on Orange when hovered.
           </li>
           <li>
-            <strong>Blue</strong> is reserved for announcements and alerts, always
-            paired with white text.
+            Use <strong>Navy</strong> with White text for dark sections. Teal and Blue
+            fills belong on shapes. Blue can highlight selected words in digital
+            headlines on Warm White or Lavender.
           </li>
           <li>
             <strong>Lime green</strong> and <strong>soft lavender</strong> are the
@@ -122,8 +122,8 @@ export default function AccessibilityPage() {
             <span role="columnheader">Result</span>
           </div>
           {[
-            ["Charcoal text on Warm White / light tints", "12.5:1+", "AA + AAA"],
-            ["White text on Brand Blue (alerts)", "8.71:1", "AA + AAA"],
+            ["Charcoal on Warm White, Lime, Lavender or Pink", "12.45:1+", "AA + AAA"],
+            ["White text on Blue controls", "8.71:1", "AA + AAA"],
             ["Joy badge: Charcoal on Orange", "6.42:1", "AA"],
             ["Keyboard focus gold on white (non-text)", "3.19:1", "Passes 1.4.11 (3:1)"],
           ].map(([pair, ratio, result]) => (
@@ -148,8 +148,8 @@ export default function AccessibilityPage() {
             >
               axe-core
             </a>{" "}
-            scan runs over the prototype&rsquo;s key routes and fails the build on
-            serious or critical WCAG 2.1 AA violations.
+            scan checks all 14 pages, including colour samples and button states.
+            Any violation of the selected WCAG rules through 2.2 AA fails the test.
           </li>
           <li>
             <strong>Cross-browser:</strong>{" "}
@@ -191,10 +191,8 @@ export default function AccessibilityPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Alt text</h2>
         <p className="fe-body">
-          Alt text is a short written description that screen readers read aloud
-          for people who are blind or have low vision. It is one way we make
-          ForEveryone mean everyone, and it improves
-          search visibility too (Brand Book v1.0 p.29, 37).
+          Describe the information someone would miss if they could not see the
+          image (Brand Book v2.0, pp. 31 to 32).
         </p>
         <div className="ds-dodont">
           <div className="ds-dodont__do">
@@ -204,7 +202,7 @@ export default function AccessibilityPage() {
                 Describe what is <em>happening</em>, including the activity and
                 setting, as well as what is in the frame.
               </li>
-              <li>Keep it to one sentence.</li>
+              <li>Use one or two sentences and include essential words from the image.</li>
               <li>Leave alt text empty for purely decorative graphics.</li>
             </ul>
           </div>
@@ -219,7 +217,7 @@ export default function AccessibilityPage() {
         </div>
         <p className="fe-callout">
           <strong>Example:</strong> &ldquo;A group of people laughing while painting
-          at No. 52 Cafe&rdquo; says more than &ldquo;people in a room&rdquo;. On
+          at a workshop&rdquo; says more than &ldquo;people in a room&rdquo;. On
           social platforms (Instagram, Facebook, LinkedIn) add alt text in the
           post&rsquo;s advanced settings; on the website the web team manages alt
           text in the CMS, so send suggested alt text alongside each image.
@@ -242,7 +240,7 @@ export default function AccessibilityPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Status</h2>
         <p className="fe-body">
-          This statement was last reviewed on <strong>8 October 2026</strong>. It
+          This statement was last reviewed on <strong>15 December 2026</strong>. It
           evolves with the design system and the brand book. Known gaps and
           partial conformance items are tracked in the{" "}
           <a href="https://github.com/Foreveryone-berlin/design-system/blob/main/docs/a11y-conformance.md">

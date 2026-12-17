@@ -1,25 +1,27 @@
 # Colour audit: brand palette vs repo (2026)
 
-The approved October 2026 palette lives in one place: [`tokens/brand-palette.json`](../tokens/brand-palette.json). Everything below the marker is generated from it. Authority: [`brand-book-references.md`](brand-book-references.md). Host-platform colour-slot maps live under [`integrations/`](../integrations/).
+The approved December 2026 palette lives in one place: [`tokens/brand-palette.json`](../tokens/brand-palette.json). Everything below the marker is generated from it. Authority: [`brand-book-references.md`](brand-book-references.md). Host-platform colour-slot maps live under [`integrations/`](../integrations/).
 
 ## Approved palette
 
 <!-- palette:audit:start -->
-Approved brand palette (2026-10), machine-readable in `spec/brand-palette.json`. Only these are brand colours; use the `--color-brand-*` names:
+Approved brand palette (2026-12), machine-readable in `spec/brand-palette.json`. Only these are brand colours; use the `--color-brand-*` names:
 
 | Colour | HEX | CSS variable | Class | Approved usage |
 |---|---|---|---|---|
-| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, buttons, links or full backgrounds behind text. |
+| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills. |
 | Lime Green | `#D4E6A8` | `--color-brand-lime` | primary | Default background. Charcoal text only. |
 | Lavender | `#E5DCFF` | `--color-brand-lavender` | primary | Default background. Charcoal text only. |
 | Warm White | `#FDFCF7` | `--color-brand-warm-white` | primary | Default background, replacing pure White. Charcoal text only. |
 | Navy | `#1F3A6E` | `--color-brand-navy` | primary | Occasional background for covers and standout moments. White text only. |
-| Teal | `#0F6E6E` | `--color-brand-teal` | primary | Occasional background for covers and standout moments. White text only. |
-| Blue | `#3F00EB` | `--color-brand-blue` | primary | Flexible usage, including backgrounds and primary buttons. White text only. Digital only, never print. |
+| Teal | `#0F6E6E` | `--color-brand-teal` | secondary | Shapes, including expressive marks on Pink. Never a full background. White text on shapes. |
+| Blue | `#3F00EB` | `--color-brand-blue` | secondary | Shapes and selected digital headline words on Warm White or Lavender. Never a full background. White text on shapes. Digital only, never print. |
 | Charcoal | `#1E1E1E` | `--color-brand-charcoal` | primary | Text and logo only. Never a full background. |
 | White | `#FFFFFF` | `--color-brand-white` | primary | Text and logo only. Never a full background; use Warm White. |
 | Pink | `#FADCD2` | `--color-brand-pink` | secondary | Occasional backgrounds, graphs, charts and supportive UI elements. Charcoal text only. |
-| Yellow | `#FFD84D` | `--color-brand-yellow` | secondary | Decorative shapes, marks and accents on Navy or Teal backgrounds only. Never for text or backgrounds. |
+| Yellow | `#FFD84D` | `--color-brand-yellow` | secondary | Decorative shapes and marks on Navy. Never for text or backgrounds. |
+| Sand | `#C8C0B5` | `--color-brand-sand` | neutral | Neutral background for documents and the website. Not for social posts. |
+| Stone | `#F0EDE7` | `--color-brand-stone` | neutral | Light neutral background for documents and the website. Not for social posts. |
 
 Deprecated names that look like brand colours but are not:
 
@@ -51,9 +53,9 @@ Every colour token has one class in `spec/tokens.json` (`class`), assigned in `t
 
 ## Interactive states
 
-Orange left every resting button fill, link, tag, and dropdown. Button hover and pressed states keep Orange (`color.brand.orange`, `color.focus-button`) pending brand-team confirmation. Tag, chip, and active-item tints use Pink. Page and header backgrounds use Warm White.
+Orange left every resting button fill, link, tag, and dropdown. Button hover and pressed states keep Orange (`color.brand.orange`, `color.focus-button`) with dark labels. Tag, chip, and active-item tints use Pink. Page and header backgrounds use Warm White.
 
-Print values for the October 2026 colours are still being set; confirm with the brand team before print use. Live pairing demo: `/foundations#color-combinations` in the prototype.
+Use the professional print values on the Print & Media page (Brand Book v2.0, pp. 15 to 16). Blue is screen only. Live pairing demo: `/foundations#color-combinations` in the prototype.
 
 ## Deprecation
 

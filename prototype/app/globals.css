@@ -91,6 +91,10 @@ summary:focus-visible,
   overflow-x: clip;
 }
 
+.ds-light-only:has(#testimonial-slider:target) {
+  scroll-behavior: auto;
+}
+
 #tokens,
 #components {
   scroll-margin-top: var(--spacing-8);
@@ -1212,8 +1216,8 @@ summary:focus-visible,
     animation-delay: 250ms;
   }
 
-  .ds-home-hero .ds-home-start {
-    animation: ds-home-follow var(--transition-slow) 450ms backwards;
+  .ds-home-hero .ds-home-start:not(:focus) {
+    animation: ds-home-follow var(--transition-slow) 1s backwards;
   }
 
   .ds-home-hero .ds-stats {
@@ -1505,7 +1509,6 @@ summary:focus-visible,
 .ds-ramp-step {
   font-size: 0.625rem;
   font-weight: var(--font-weight-medium);
-  /* Colour is set inline per step (white on dark, charcoal on light). */
 }
 
 /* Events pattern */
@@ -1708,9 +1711,10 @@ a.ds-btn {
   text-decoration: none;
 }
 
-.ds-btn:focus {
-  outline: none;
-  box-shadow: none;
+.ds-btn:focus-visible,
+.ds-table-wrap:focus-visible {
+  outline: var(--spacing-1) solid var(--color-focus-visible-accent);
+  outline-offset: var(--spacing-1);
 }
 
 .ds-btn--primary {
@@ -1719,6 +1723,7 @@ a.ds-btn {
 }
 
 .ds-btn--primary:hover {
+  color: var(--color-black);
   background: var(--color-brand-primary);
 }
 
@@ -1755,6 +1760,7 @@ a.ds-btn {
    mirror the real :hover / focused fills so each state is visible at once;
    disabled is the real attribute. */
 .ds-btn--primary.is-hover {
+  color: var(--color-black);
   background: var(--color-brand-primary);
 }
 .ds-btn--secondary.is-hover {
@@ -1766,10 +1772,9 @@ a.ds-btn {
 .ds-btn--outline.is-hover {
   background: var(--color-legacy-light-purple);
 }
-/* Focused fill: keyboard focus reuses this fill (no gold outline); .is-focus is
-   the static demo of the same fill. */
 .ds-btn--primary.is-focus,
 .ds-btn--primary:focus-visible {
+  color: var(--color-black);
   background: var(--color-focus-button);
 }
 .ds-btn--secondary.is-focus,
@@ -1806,6 +1811,7 @@ a.ds-btn {
    row labels the states; the first cell of each row labels the type. */
 .ds-state-grid {
   display: grid;
+  padding: var(--spacing-2);
   grid-template-columns: auto repeat(4, max-content);
   gap: var(--spacing-4) var(--spacing-5);
   align-items: center;
@@ -1966,7 +1972,7 @@ a.ds-btn {
   margin-bottom: 0;
 }
 /* Hero photo in an organic blob mask (Brand Book v1.0 p.27). blob-4.svg
-   is near-square, so the cafe crop fills without heavy letterboxing. */
+   is near-square, so the group photo fills without heavy letterboxing. */
 .ds-hero-image-wrap {
   aspect-ratio: 320 / 333;
   overflow: hidden;
@@ -2055,7 +2061,7 @@ a.ds-btn {
 }
 .ds-stat-value {
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-3xl);
+  font-size: clamp(var(--font-size-xl), 8cqi, var(--font-size-3xl));
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   /* Charcoal, not brand blue: blue is reserved for links. */
@@ -2617,6 +2623,7 @@ a.ds-btn {
   height: 2.25rem;
 }
 .ds-asset-tile--marker {
+  position: relative;
   display: inline-block;
 }
 /* Accent rows: the marks vary from a square sparkle to an 18rem underline, so
@@ -2675,7 +2682,7 @@ a.ds-btn {
   display: inline-block;
   width: 160px;
   height: 160px;
-  background-color: var(--color-legacy-light-purple);
+  background-color: var(--color-brand-lavender);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -2785,10 +2792,15 @@ a.ds-btn {
 .ds-qr-demo {
   margin-top: var(--spacing-4);
 }
+.ds-qr-demo a {
+  display: inline-grid;
+  justify-items: center;
+  gap: var(--spacing-2);
+}
 .ds-qr-frame {
   display: inline-block;
   padding: var(--spacing-4);
-  background: var(--color-white);
+  background: var(--color-brand-warm-white);
   border: 4px solid var(--color-accent-border);
   border-radius: var(--radius-lg);
   line-height: 0;
@@ -2936,6 +2948,9 @@ svg.ds-icon-glyph--lg {
   height: 2rem;
   display: block;
   color: var(--color-theme-2);
+}
+.fe-icon-btn svg.ds-icon-glyph--md {
+  color: inherit;
 }
 .ds-icon-in-context-row {
   display: flex;
@@ -3144,6 +3159,7 @@ pre.ds-code-block[class*="language-"] code[class*="language-"] {
   color: var(--color-legacy-pink);
 }
 
+#testimonial-slider,
 .ds-getting-started .ds-section {
   scroll-margin-block-start: calc(var(--ds-mobile-header-height) + var(--spacing-16));
 }

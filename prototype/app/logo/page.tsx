@@ -1,4 +1,5 @@
 import LogoClearSpace from "../_components/LogoClearSpace";
+import AssetTile from "../_components/AssetTile";
 
 export const metadata = {
   title: "Logo",
@@ -9,18 +10,20 @@ export const metadata = {
 
 const atAGlance = [
   ["Primary format", "Horizontal (default)"],
-  ["Minimum digital", "32px wide"],
-  ["Minimum print", "8mm wide"],
+  ["Horizontal minimum width", "80 px / 20 mm"],
+  ["Stacked minimum width", "48 px / 12 mm"],
+  ["Symbol minimum width", "32 px / 8 mm"],
   ["Approved colours", "Charcoal, White"],
-  ["Safe zone", "1X (cap-height of F) on all sides"],
-  ["Asset location", "Google Drive, Canva Brand Kit (access-restricted)"],
+  ["Safe zone", "Capital F height for wordmarks, half the symbol height for the symbol"],
+  ["Asset location", "Logo downloads below, Google Drive or the Canva Brand Kit"],
 ];
 
 const backgrounds = [
   { name: "Lime Green", varName: "--color-light-green", logo: "charcoal" },
   { name: "Soft Lavender", varName: "--color-soft-lavender", logo: "charcoal" },
   { name: "Warm White", varName: "--color-accent", logo: "charcoal" },
-  { name: "Blue", varName: "--color-brand-secondary", logo: "white" },
+  { name: "Pink", varName: "--color-brand-pink", logo: "charcoal" },
+  { name: "Navy", varName: "--color-brand-navy", logo: "white" },
 ];
 
 const donts = [
@@ -31,7 +34,7 @@ const donts = [
   "Re-create using another typeface",
   "Outline the logo",
   "Use different colours",
-  "Use below 32px (digital) / 8mm (print)",
+  "Use a logo below its minimum width",
   "Put the full wordmark on Orange",
   "Crop the logo",
   "Use the older sharp-edged version",
@@ -46,7 +49,7 @@ export default function LogoPage() {
         The ForEveryone logo combines a stylised human-like symbol with a clean
         wordmark. It stands for people, inclusivity, and community. Always use the
         official files from the asset library; never recreate or alter the logo.
-        Rules from the Brand Book v1.0 (p.10&ndash;15); see{" "}
+        Rules from the Brand Book v2.0 (pp. 10&ndash;14); see{" "}
         <a href="https://github.com/Foreveryone-berlin/design-system/blob/main/docs/logo-usage.md">
           logo-usage.md
         </a>
@@ -116,11 +119,28 @@ export default function LogoPage() {
       </section>
 
       <section className="ds-section">
+        <h2 id="logo-downloads" className="ds-section-title">Logo downloads</h2>
+        <p className="fe-body">Choose the original Canva file for your background. The Navy preview behind White logos is not part of the download.</p>
+        <div className="ds-icon-specimens">
+          {["Horizontal", "Stacked", "Symbol"].flatMap(variant =>
+            ["Charcoal", "White"].map(colour => {
+              const src = `/images/logo/canva/${variant.toLowerCase()}-${colour.toLowerCase()}.png`;
+              return (
+                <AssetTile key={src} src={src} label={`${variant}, ${colour}`} className="ds-icon-specimen">
+                  <img src={src} alt="ForEveryone logo" width={120} height={120} loading="lazy"
+                    style={{ objectFit: "contain", padding: "var(--spacing-3)", background: colour === "White" ? "var(--color-brand-navy)" : "var(--color-brand-warm-white)" }} />
+                </AssetTile>
+              );
+            })
+          )}
+        </div>
+      </section>
+
+      <section className="ds-section">
         <h2 className="ds-section-title">Background combinations</h2>
         <p className="fe-body">
-          Each approved background has exactly one correct logo colour, with no
-          exceptions. These rules apply equally to horizontal, stacked, and
-          standalone variants.
+          Use Charcoal on light backgrounds and White on Navy. The Orange
+          circle is reserved for the White symbol on profile images and print covers.
         </p>
         <div className="ds-logo-bg-grid">
           {backgrounds.map((bg) => (
@@ -142,10 +162,9 @@ export default function LogoPage() {
               </figcaption>
             </figure>
           ))}
-          <figure
-            className="ds-logo-bg"
-            style={{ background: "var(--color-brand-primary)" }}
-          >
+          <figure className="ds-logo-bg">
+            <span style={{ display: "grid", placeItems: "center", width: "var(--spacing-24)",
+              aspectRatio: "1", background: "var(--color-brand-orange)", borderRadius: "var(--radius-circle)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo/foreveryone-standalone.png"
@@ -154,6 +173,7 @@ export default function LogoPage() {
               height={53}
               className="ds-logo-bg__mark ds-logo-bg__mark--white"
             />
+            </span>
             <figcaption className="ds-logo-bg__caption">
               Orange &middot; standalone icon only, no text
             </figcaption>
@@ -161,7 +181,7 @@ export default function LogoPage() {
         </div>
         <p className="fe-callout">
           Never use Lavender (<code>#D5C5FF</code>) as a logo background;
-          use Soft Lavender (<code>#E5DCFF</code>) instead. The White logo on Blue
+          use Soft Lavender (<code>#E5DCFF</code>) instead. The White logo on Navy
           is pure white (<code>#FFFFFF</code>), not Warm White.
         </p>
       </section>
@@ -174,16 +194,13 @@ export default function LogoPage() {
             brand-coloured <strong>blob</strong> shape over the photograph.
           </li>
           <li>
-            Use only the three approved blob colours: Lime Green, Soft Lavender,
-            Warm White.
+            Use Charcoal on Lime Green, Lavender or Pink, and White on Navy.
           </li>
           <li>
-            The blob must extend at least <strong>1X beyond the logo</strong> on
-            all sides, so the full safe zone sits inside the blob.
+            Keep the full clear space inside the blob, including half the symbol height for a standalone mark.
           </li>
           <li>
-            No Orange blob with the full wordmark. No gradient or pattern fill on
-            the blob.
+            In videos, a Charcoal logo can sit on a White rounded rectangle.
           </li>
         </ul>
       </section>

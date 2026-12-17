@@ -6,14 +6,14 @@ const SLIDE = `${SECTION} .fe-testimonial-slider__slide`;
 const DOT = `${SECTION} .fe-testimonial-slider__dot`;
 
 test("every slide has a dot", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
   const slides = await page.locator(SLIDE).count();
   expect(slides).toBeGreaterThan(1);
   await expect(page.locator(DOT)).toHaveCount(slides);
 });
 
 test("the track keeps list semantics", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   // list-style: none strips list semantics in WebKit, which is why the markup
   // states role="list" explicitly. That role is what announces "3 of 5".
@@ -30,21 +30,20 @@ test("one slide fills the scroller at every width", async ({ page, isMobile }) =
 
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/components", { waitUntil: "networkidle" });
+    await page.goto("/patterns", { waitUntil: "networkidle" });
 
-    const box = await page.locator(VIEWPORT).boundingBox();
-    const slide = await page.locator(SLIDE).first().boundingBox();
-    expect(box).not.toBeNull();
-    expect(slide).not.toBeNull();
-
-    // flex-basis: 100% resolves against the scroller, so the slide matches the
-    // viewport to within the card's 1px border on each side.
-    expect(Math.abs(slide!.width - box!.width)).toBeLessThanOrEqual(2);
+    await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+    // Measure both boxes in one frame so the sidebar cannot resize between reads.
+    const difference = await page.locator(VIEWPORT).evaluate(viewport => {
+      const slide = viewport.querySelector(".fe-testimonial-slider__slide")!;
+      return Math.abs(slide.getBoundingClientRect().width - viewport.getBoundingClientRect().width);
+    });
+    expect(difference).toBeLessThanOrEqual(2);
   }
 });
 
 test("native scrolling updates the active dot", async ({ page }) => {
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   // Drives the IntersectionObserver by scrolling the container rather than by
   // clicking a dot, so this covers swipe and keyboard scrolling too.
@@ -69,7 +68,7 @@ test("smooth scrolling is off under reduced motion", async ({ page }) => {
   // the fixture form does not reach the context here (matchMedia reports no
   // preference), so this asserts against emulation that is actually applied.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.goto("/patterns", { waitUntil: "networkidle" });
 
   expect(
     await page.evaluate(

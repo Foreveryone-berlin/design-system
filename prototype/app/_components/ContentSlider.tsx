@@ -1,10 +1,10 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import FeIcon from "./FeIcon";
 
 export default function ContentSlider({ items, label, itemLabel, gallery = false }: {
-  items: { id: string; content: ReactNode }[];
+  items: { id: string; content: ReactNode; caption?: string }[];
   label: string;
   itemLabel: string;
   gallery?: boolean;
@@ -14,6 +14,8 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
   const slideRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [perPage, setPerPage] = useState(1);
   const [active, setActive] = useState(0);
+  const drag = useRef<{ id: number; x: number; left: number; page: number } | null>(null);
+  const dragged = useRef(false);
   const pageCount = Math.ceil(items.length / perPage);
 
   const pageStart = (page: number, count: number) =>
@@ -41,7 +43,9 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
       const first = slideRefs.current[0];
       if (!first) return;
       const gap = parseFloat(getComputedStyle(first.parentElement!).columnGap) || 0;
-      count = Math.max(1, Math.round((viewport.clientWidth + gap) / (first.getBoundingClientRect().width + gap)));
+      count = viewport.scrollWidth <= viewport.clientWidth
+        ? items.length
+        : Math.max(1, Math.round((viewport.clientWidth + gap) / (first.getBoundingClientRect().width + gap)));
       setPerPage(count);
       updateActive();
     });
@@ -61,18 +65,66 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
     viewport.scrollLeft += slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left;
   };
 
+  function finishDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    drag.current = null;
+    if (!dragged.current) return;
+    const viewport = event.currentTarget;
+    delete viewport.dataset.dragging;
+    const delta = start.x - event.clientX;
+    const step = event.type === "pointerup" && Math.abs(delta) > 24 ? Math.sign(delta) : 0;
+    goTo(Math.max(0, Math.min(pageCount - 1, start.page + step)));
+  }
+
   return (
     <div className={`fe-testimonial-slider fe-testimonial-slider--arrows${gallery ? " fe-facilitator-gallery" : ""}`}>
       <div ref={viewportRef} id={viewportId} className="fe-testimonial-slider__viewport"
-        role="group" aria-label={label} tabIndex={0}>
+        role="group" aria-label={label} tabIndex={pageCount > 1 ? 0 : undefined}
+        onDragStart={event => event.preventDefault()}
+        onPointerDown={event => {
+          dragged.current = false;
+          if (event.pointerType === "touch" || event.button !== 0 || pageCount < 2) return;
+          drag.current = { id: event.pointerId, x: event.clientX, left: event.currentTarget.scrollLeft, page: active };
+        }}
+        onPointerMove={event => {
+          const start = drag.current;
+          if (!start || start.id !== event.pointerId || !(event.buttons & 1)) return;
+          const viewport = event.currentTarget;
+          const delta = start.x - event.clientX;
+          if (!dragged.current && Math.abs(delta) < 6) return;
+          if (!dragged.current) {
+            viewport.setPointerCapture(event.pointerId);
+            viewport.dataset.dragging = "";
+            dragged.current = true;
+          }
+          viewport.scrollLeft = start.left + delta;
+        }}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag}
+        onClickCapture={event => {
+          if (dragged.current && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}>
         <ul className="fe-testimonial-slider__track" role="list">
           {items.map((item, i) => (
             <li key={item.id} ref={(node) => { slideRefs.current[i] = node; }}
-              className="fe-testimonial-slider__slide">{item.content}</li>
+              className="fe-testimonial-slider__slide">
+              {item.caption ? (
+                <figure className="fe-slideshow__figure">
+                  {item.content}
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ) : item.content}
+            </li>
           ))}
         </ul>
       </div>
       {pageCount > 1 && <>
+        <span className="fe-visually-hidden" role="status">{itemLabel} {active + 1} of {pageCount}</span>
         <button type="button" className="fe-icon-btn fe-testimonial-slider__arrow fe-testimonial-slider__arrow--previous"
           aria-label={`Previous ${itemLabel.toLowerCase()}`} aria-controls={viewportId}
           onClick={() => goTo((active - 1 + pageCount) % pageCount)}>

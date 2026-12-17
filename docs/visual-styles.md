@@ -1,10 +1,6 @@
 # Visual styles: the four visual-element families
 
-Brand guide summary for **ForEveryone Berlin**. The Brand Book v1.0 (p.24–27)
-defines four visual-element families with distinct roles that must not be used
-interchangeably: **workshop icons** and **graphic shapes** (functional /
-structural) versus **line illustrations** and **decorative accent marks**
-(atmospheric). **Figma** remains the visual source of truth; this page ties brand
+Brand guide summary for **ForEveryone Berlin**. Brand Book v2.0 (pp. 25 to 28) distinguishes workshop illustrations, visual accents, internal editorial illustrations and graphic shapes. Use the original workshop artwork without recolouring, stretching, shadows or effects. **Figma** remains the visual source of truth; this page ties brand
 rules to tokens and CSS utilities. See also [color-audit-2026.md](color-audit-2026.md)
 for hex roles and approved background ⇄ text combinations, and
 [logo-usage.md](logo-usage.md) for logo rules. Live specimens: `/visual-elements`
@@ -27,7 +23,7 @@ outline/stroke, never shadow/gradient. Add a category by dropping a **filled** S
 
 ### Workshop icons (canonical set)
 
-Per Brand Book v1.0 p.24, workshop categories use a fixed, **filled solid** orange icon set (never outline/stroke; no shadow/gradient). Each icon is always paired with a category label and has interaction states on the category tag/label control: **Default · Hover · Active · Focused · Disabled**.
+Web workshop categories use a fixed, **filled solid** orange icon set (never outline/stroke; no shadow/gradient). Each icon is always paired with a category label and has interaction states on the category tag/label control: **Default · Hover · Active · Focused · Disabled**.
 
 | Category | Asset / icon name | Tag label |
 |----------|-------------------|-----------|
@@ -102,7 +98,7 @@ Prototype IA split:
 - **Shipped atmospheric set** in `prototype/public/illustrations/`: `flower.svg`, `smiley.svg`, `cloud.svg`, `sprout.svg`, plus contextual scene marks (`group.svg`, `knitting-line.svg`, `pottery-line.svg`, `movement-line.svg`, `chess.svg`). Import via `scripts/import-figma-elements.mjs` or `scripts/import-desktop-elements.mjs`. `coffee-cup.svg`, `donation-box.svg` and `megaphone.svg` ship in the same folder but are functional/UI doodles, not atmospheric line illustrations. `vase.svg` and `qr-foreveryone.svg` remain in-repo redraws; `megaphone.svg` is an in-repo vector trace of `megaphone.png`, the raster the newsletter popup ships, since no vector export of it exists. Figma remains the source of truth for any new or updated artwork.
 - **Variant catalog:** additional Canva exports live in `prototype/public/illustrations/variants/line/` and are shown on the Visual Elements page as optional alternatives.
 - **Headline underline:** `headline-underline.svg` (from `Doodle_Double_Underlines_2_2`) sits under a heading via `.ds-headline-underline` on the home hero and pattern specimens, stretched to the headline text width. The import script repairs SVGO-stripped fills on this asset automatically.
-- **Usage:** Supporting hero sections, empty states, editorial blocks, and **benefit / get-involved card leads** (`.fe-card-benefit__illustration`): avoid competing with primary CTAs; pair with blob shapes rather than stacking on busy imagery. Do **not** substitute decorative accent marks here.
+- **Usage:** Editorial line drawings belong in internal documents and slides, not public posts or website layouts.
 
 ### Filled icons (functional)
 
@@ -117,12 +113,12 @@ Prototype IA split:
 
 ## Graphic shapes: blobs vs waves
 
-Brand Book v1.0 p.27 defines two graphic-shape types with distinct roles that **must not be used interchangeably**.
+Brand Book v2.0 p.28 includes wavy edges in the blob family.
 
 ### Blob shapes
 
 - **Role:** Organic, rounded **containers** for photos and **colour blocks** behind text; soften photography and frame imagery.
-- **Colors:** Decorative blobs use the brand accent family: **orange**, **lavender**, **lime**: map to `var(--color-brand-orange)`, `var(--color-legacy-light-purple)`, `var(--color-brand-lime)` (and large soft surfaces: `var(--color-brand-lavender)` where appropriate).
+- **Colours:** Put Warm White on a pastel background or Lime Green, Lavender or Pink on Warm White or Navy. Keep different pastels apart.
 - **Implementation:** Reuse `prototype/public/illustrations/blobs/blob-1.svg` through `blob-7.svg`. Preserve the SVG viewBox ratio with `mask-size: contain`, centred and non-repeating. Crop the photograph with `object-fit: cover`; never stretch the photograph to fit a silhouette. The prototype's Visual Elements page previews all seven on the same image. Existing page-specific rounded crops are not new canonical SVGs.
 
 ### Wave shapes
@@ -168,12 +164,12 @@ do not replace it with a guessed `border-radius` or an inline SVG path.
 
 ## Decorative accent marks
 
-Brand Book v1.0 p.26: used sparingly, orange prioritised, never the focal point. Two types, shipped in `prototype/public/illustrations/accents/`:
+Brand Book v2.0 p.26: use Orange for doodle strokes. Expressive marks may also use Yellow on Navy or Teal on Pink. Two types, shipped in `prototype/public/illustrations/accents/`:
 
 - **Doodle strokes:** `doodle-underline.svg`, `doodle-arrow.svg`, `doodle-circle.svg`: hand-drawn marks beneath headings/titles for a playful, handmade feel.
 - **Sparkle / asterisk / music note:** `sparkle.svg`, `asterisk.svg`, `music-note.svg`: small marks that add energy to titles and announcements.
 - **Variant catalog:** alternate decorative exports are stored in `prototype/public/illustrations/variants/accents/` and cataloged in the Visual Elements specimens.
-- **Do not** use accent marks (or their variants) as benefit-card leads; those slots use **line illustrations**. Accents stay on headings, titles, and announcements.
+- **Do not** use accent marks (or their variants) as benefit-card leads; choose an activity photo instead. Accents stay on headings, titles, and announcements.
 
 ## Photography (editorial)
 
@@ -207,7 +203,7 @@ Never commit a photograph whose rights cannot be stated in one line in `ASSETS.m
 |--------|-------------------|
 | Category / filled orange icon control | `FeIcon` with `set="category"`, plus `.fe-icon-btn--filled-brand` or `.fe-workshop-icon--sm|--md|--lg` |
 | Social / neutral icon control | `FeIcon` with `set="social"` inside `.fe-icon-btn` |
-| Benefit / get-involved card lead | Line illustration via `.fe-card-benefit__illustration` (not accent marks) |
+| Benefit / get-involved card lead | Activity photo or functional icon |
 | Decorative accent on a heading | `.ds-accent-mark` / assets under `illustrations/accents/` |
 | Person: photo + name + optional role and bio | `.fe-person` (`--card` for the bio variant) inside `.fe-people-grid` (`--cards`); portraits from `illustrations/avatars/` until real photos land |
 | Composite layout patterns | Prototype `/patterns`; catalog in [`spec/patterns/README.md`](../spec/patterns/README.md) |

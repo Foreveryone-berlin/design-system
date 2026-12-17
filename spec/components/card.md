@@ -23,7 +23,7 @@
 ## Accessibility
 
 - Wrap each card in `<article>` when it represents a distinct content item.
-- **Photo alt:** One sentence describing what is happening in the frame (activity
+- **Photo alt:** One or two sentences describing what is happening in the frame (activity
   and setting). Do not repeat the card `<h3>` title verbatim; the title names
   the event, the alt describes the scene.
 - **Decorative illustration** (benefit/get-involved doodles): `alt=""` and

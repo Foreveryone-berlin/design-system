@@ -19,6 +19,77 @@ import { WAVE_PROFILES } from "../_components/shape-assets";
 import { FILE_GLYPHS, SOCIAL_ICONS, UI_GLYPHS } from "../_components/ui-glyphs";
 import { UI_GLYPH_DIR } from "../_components/ui-glyph-markup";
 
+const brandArtwork = [
+  {
+    title: "Contact icons",
+    folder: "contact-icons",
+    guidance: "Use these Charcoal icons beside a contact detail or a link with a clear label.",
+    files: ["Email_1.svg", "Email_2.svg", "Facebook.svg", "Instagram.svg", "LinkedIn_1.svg", "LinkedIn_2.svg", "Location.svg"],
+  },
+  {
+    title: "Canva shapes",
+    folder: "canva-shapes",
+    guidance: "Use these Lime Green shapes on Warm White or Navy to frame a photo or support text. Keep pastels apart. On a pastel background, use a Warm White shape.",
+    files: Array.from({ length: 18 }, (_, i) => `Shape_${i + 1}.svg`),
+  },
+  {
+    title: "Workshop illustrations",
+    folder: "workshop-illustrations",
+    guidance: "Choose an illustration that matches the activity. Keep its colours and proportions, without shadows or effects.",
+    files: [
+      "Flat_Bowl_1.svg",
+      "Flat_Brushes_Vase.svg",
+      "Flat_Brush_Pot.svg",
+      "Flat_Cup_Leaves.svg",
+      "Flat_Cup_Tulips.svg",
+      "Flat_Easel.svg",
+      "Flat_Knitting_Sock.svg",
+      "Flat_Mittens.svg",
+      "Flat_Mug.svg",
+      "Flat_Notes_Pencil_1.svg",
+      "Flat_Paintbrush.svg",
+      "Flat_Speech_Bubble.svg",
+      "Flat_Theatre_Masks.svg",
+      "Flat_Vase_Scallop.svg",
+      "Flat_Vase_Zigzag.svg",
+      "Flat_Yoga_Pose_Balance.svg",
+      "Flat_Yoga_Pose_Stretch.svg",
+    ],
+  },
+  {
+    title: "Visual accents",
+    folder: "visual-accents",
+    guidance: "Use Orange strokes to draw attention to a word. Expressive marks can also use Yellow on Navy or Teal on Pink.",
+    files: [
+      "Doodle_3_Sparkles.svg",
+      "Doodle_Arrow_1.svg",
+      "Doodle_Arrow_2.svg",
+      "Doodle_Circle_1.svg",
+      "Doodle_Circle_2.svg",
+      "Doodle_Cloud.svg",
+      "Doodle_Donation.svg",
+      "Doodle_Double_Underlines_1.svg",
+      "Doodle_Double_Underlines_2_2.svg",
+      "Doodle_Emphasis_Lines_1.svg",
+      "Doodle_Emphasis_Lines_2.svg",
+      "Doodle_Emphasis_Lines_3.svg",
+      "Doodle_Flower.svg",
+      "Doodle_Leaves.svg",
+      "Doodle_Music_Note_1.svg",
+      "Doodle_Music_Note_2.svg",
+      "Doodle_Music_Note_3.svg",
+      "Doodle_Smile.svg",
+      "Doodle_Sparkle.svg",
+      "Doodle_Sparkle_1.svg",
+      "Doodle_Sparkle_2.svg",
+      "Doodle_Sparkle_3.svg",
+      "Doodle_Swirl.svg",
+      "Doodle_Underline.svg",
+      "Movement.svg",
+    ],
+  },
+];
+
 export const metadata = {
   title: "Visual Elements",
   description:
@@ -26,7 +97,7 @@ export const metadata = {
   alternates: { canonical: "/visual-elements" },
 };
 
-// Doodle strokes + sparkle/asterisk/music-note decorations (Brand Book v1.0
+// Doodle strokes + sparkle/asterisk/music-note decorations (Brand Book v2.0
 // p.26). Each is an orange line-art SVG tinted via CSS mask, so it picks up the
 // brand colour from a token rather than baking the hex into the asset.
 const accents = [
@@ -49,7 +120,7 @@ const accents = [
   { src: "/illustrations/accents/music-note.svg", label: "Music note" },
 ];
 
-// Organic, hand-drawn spot illustrations (Brand Book v1.0 p.25). Orange line-art
+// Organic, hand-drawn spot illustrations (Brand Book v2.0 p.27). Orange line-art
 // SVGs, tinted via CSS mask from the brand token.
 const illustrations = [
   { src: "/illustrations/smiley.svg", label: "Smiley" },
@@ -145,12 +216,9 @@ export default function VisualElementsPage() {
     <>
       <h1 className="ds-page-title">Visual Elements</h1>
       <p className="ds-intro">
-        Four visual-element families plus the icon catalog, never
-        interchangeable: <strong>workshop icons</strong> and{" "}
-        <strong>graphic shapes</strong> are functional,{" "}
-        <strong>illustrations</strong> and <strong>accent marks</strong>{" "}
-        atmospheric. Orange (<code>#FF7A3A</code>) throughout; no shadows,
-        gradients, or outlines. Brand Book v1.0, p.24&ndash;27.
+        Use workshop illustrations for activities, accents for emphasis and
+        shapes to frame photos or text. Keep editorial drawings for internal
+        materials (Brand Book v2.0, pp. 25&ndash;28).
       </p>
       <p className="fe-callout">
         <strong>Need a file?</strong> Click any icon, illustration, or shape on
@@ -311,14 +379,29 @@ export default function VisualElementsPage() {
         </div>
       </section>
 
+      {brandArtwork.map(({ title, folder, guidance, files }) => (
+        <section key={folder} id={folder} className="ds-section">
+          <h2 className="ds-section-title">{title}</h2>
+          <p className="fe-body">{guidance}</p>
+          <div className="ds-icon-specimens">
+            {files.map(file => {
+              const src = `/illustrations/${folder}/${file}`;
+              const label = file.replace(/^(Flat|Doodle)_/, "").replace(/\.svg$/, "").replaceAll("_", " ");
+              return (
+                <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
+                  <img src={src} alt="" loading="lazy" width={96} height={96} style={{ objectFit: "contain" }} />
+                </AssetTile>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
       <section className="ds-section">
         <h2 className="ds-section-title">Line illustrations</h2>
         <p className="fe-body">
-          <strong>Atmospheric.</strong> Organic, hand-drawn elements that add
-          personality and warmth. Use them as a supporting touch, not the
-          dominant element. Unlike workshop icons they need no category label, so
-          you can pick one that suits the mood of a post or document. Orange is
-          prioritised; no shadows, gradients, or outlines.
+          Editorial line drawings are for internal documents only. Use workshop
+          illustrations or photographs for public pages and posts.
         </p>
         <div className="ds-illo-specimens">
           {illustrations.map((illo) => (
@@ -380,18 +463,14 @@ export default function VisualElementsPage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Graphic shapes</h2>
         <p className="fe-body">
-          Two types with distinct roles that <strong>must not</strong> be used
-          interchangeably. <strong>Blob shapes</strong> are organic, rounded
-          containers for photos or colour blocks behind text (they soften
-          photography and frame imagery). <strong>Wave shapes</strong> are soft
-          horizontal dividers at the top or bottom edge of a section.
+          Use rounded shapes to frame photos and support text. A wavy edge
+          can separate one section from the next.
         </p>
 
         <h3 className="ds-subsection-title">Blob shapes</h3>
         <p className="fe-body">
-          Organic, rounded shapes used as containers for photos or as colour
-          blocks behind text. Approved fills: Soft Lavender, Lime Green, or Warm
-          White; never Orange behind the full wordmark.
+          Place Warm White shapes on Lime Green, Lavender or Pink. On Warm White
+          or Navy, use a pastel shape. Keep different pastels apart.
         </p>
         <div className="ds-blob-specimens">
           {[1, 2, 3, 4, 5, 6, 7].map((n) => (

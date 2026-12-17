@@ -80,9 +80,8 @@ export default function GovernancePage() {
       <section className="ds-section">
         <h2 className="ds-section-title">Ethical representation</h2>
         <p className="fe-body">
-          Photography rules that protect the people in our images (Brand Book v1.0
-          p.32). These are content and consent rules for editors, not enforced in
-          code.
+          Check the full photo, not just its crop, before sharing it or opening it
+          in a lightbox (Brand Book v2.0, p. 36).
         </p>
         <ul className="ds-rule-list">
           <li>
@@ -91,9 +90,14 @@ export default function GovernancePage() {
             avoid close-ups of children entirely.
           </li>
           <li>
-            <strong>General participants:</strong> post a visible photography
-            notice at event entry; if someone asks not to be photographed, respect
-            it immediately.
+            <strong>Participants:</strong> check the signed photo consent recorded in
+            Eventbrite. Respect refusals and restrictions such as no close-ups.
+            If consent is unclear, do not use the photograph.
+          </li>
+          <li>
+            <strong>Privacy:</strong> check badges, screens and documents for personal details.
+            Avoid open notebooks at writing workshops. Never share someone&rsquo;s
+            writing without permission.
           </li>
           <li>
             <strong>Vulnerable individuals:</strong> be sensitive about publishing

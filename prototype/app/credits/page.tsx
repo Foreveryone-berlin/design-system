@@ -80,6 +80,19 @@ const tools = [
   },
 ];
 
+const photographs = [
+  ["Friends around a table", "Toa Heftiba", "0baDgWmslZ8"],
+  ["Pottery", "Pew Nguyen", "QTuikYkByFs"],
+  ["Yoga", "Jaspinder Singh", "vpVE1Xk1eR4"],
+  ["Outdoor painting", "Júlia Assis", "D9xb8dJYp5E"],
+  ["Card game", "Yael Hofnung", "TiuO1945oQ8"],
+  ["Knitting", "Danial Dezfouli", "F3ZuM7Aasvg"],
+  ["Guitar", "Peter Vimalis", "NyETq6I5czw"],
+  ["Flower arranging", "Diana Shchurova", "YCfrwmyVMeU"],
+  ["Pasta making", "Elle Hughes", "0asIIFLddOs"],
+  ["Writing", "nedimshoots", "6CQy1skIbRs"],
+] as const;
+
 export default function CreditsPage() {
   return (
     <>
@@ -155,7 +168,7 @@ export default function CreditsPage() {
           >
             Unsplash License
           </a>
-          . Photographer names and photo links are recorded in{" "}
+          . File and crop details are in{" "}
           <a
             href={`${REPO_URL}/blob/main/prototype/public/images/ASSETS.md`}
             target="_blank"
@@ -165,6 +178,13 @@ export default function CreditsPage() {
           </a>
           .
         </p>
+        <ul className="ds-rule-list">
+          {photographs.map(([subject, photographer, id]) => (
+            <li key={id}>
+              {subject}: <a href={`https://unsplash.com/photos/${id}`}>{photographer}</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="license" className="ds-section">

@@ -1,4 +1,5 @@
 import CodeBlock from "../_components/CodeBlock";
+import AssetTile from "../_components/AssetTile";
 
 export const metadata = {
   title: "Foundations",
@@ -7,7 +8,7 @@ export const metadata = {
   alternates: { canonical: "/foundations" },
 };
 
-// Primary palette (October 2026 update, ahead of Brand Book v2.0) with the role
+// Core palette (Brand Book v2.0) with the role
 // + usage line for each colour, so the "what is this colour for" decision is
 // visible up front rather than only as a small badge on a swatch.
 const primaryRoles = [
@@ -18,7 +19,7 @@ const primaryRoles = [
     role: "Accent only",
     text: "charcoal",
     usage:
-      "Must appear in every layout, printed piece, and social post. Never for text, buttons, or links, and never a full background behind text.",
+      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with dark labels.",
   },
   {
     name: "Lime Green",
@@ -53,22 +54,6 @@ const primaryRoles = [
     usage: "Occasional backgrounds for covers and standout moments. White text only.",
   },
   {
-    name: "Teal",
-    var: "var(--color-teal-deep)",
-    hex: "#0F6E6E",
-    role: "Standout background",
-    text: "white",
-    usage: "Occasional backgrounds for covers and standout moments. White text only.",
-  },
-  {
-    name: "Blue",
-    var: "var(--color-brand-secondary)",
-    hex: "#3F00EB",
-    role: "Digital only",
-    text: "white",
-    usage: "Flexible use, including backgrounds and primary buttons. White text only. Never print.",
-  },
-  {
     name: "Charcoal",
     var: "var(--color-brand-dark)",
     hex: "#1E1E1E",
@@ -86,8 +71,34 @@ const primaryRoles = [
   },
 ];
 
-// Secondary colours (October 2026 update).
+// Supporting colours and functional neutrals.
 const neutralSecondaryRoles = [
+  {
+    name: "Teal",
+    var: "var(--color-teal-deep)",
+    hex: "#0F6E6E",
+    role: "Shape",
+    text: "white",
+    usage: "White text on Teal shapes. Never a full background.",
+  },
+  {
+    name: "Blue",
+    var: "var(--color-brand-secondary)",
+    hex: "#3F00EB",
+    role: "Digital only",
+    text: "white",
+    usage: "Shapes and selected digital headline words on Warm White or Lavender. Keep existing web controls.",
+  },
+  ...["Sand", "Stone"].map((name) => ({
+    name,
+    var: `var(--color-brand-${name.toLowerCase()})`,
+    hex: name === "Sand" ? "#C8C0B5" : "#F0EDE7",
+    role: "Neutral",
+    text: "charcoal",
+    usage: name === "Sand"
+      ? "Table headers and dividers on the website and in documents."
+      : "Cards and callouts on the website and in documents.",
+  })),
   {
     name: "Pink",
     var: "var(--color-blush)",
@@ -102,7 +113,7 @@ const neutralSecondaryRoles = [
     hex: "#FFD84D",
     role: "Decorative",
     text: "charcoal",
-    usage: "Decorative shapes, marks, and accents on Navy or Teal only. Never text and never a background.",
+    usage: "Decorative shapes, marks, and accents on Navy only. Never text and never a background.",
   },
 ];
 
@@ -150,7 +161,7 @@ const rampHex: Record<string, Record<string, string>> = {
   lavender: { "50": "#FBF9FF", "100": "#F7F3FF", "150": "#F2EEFF", "200": "#EEE8FF", "300": "#E6DCFF", "400": "#DDD1FF", "500": "#D5C5FF", "600": "#AA9ECC", "700": "#807699", "800": "#554F66", "900": "#2B2733" },
 };
 
-// Pick a legible step label: white on dark swatches, charcoal on light ones.
+// Use white where it reaches 4.5:1, otherwise use the darkest text.
 function labelColor(hex: string): string {
   const toLin = (c: number) =>
     c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -158,7 +169,7 @@ function labelColor(hex: string): string {
   const g = toLin(parseInt(hex.slice(3, 5), 16) / 255);
   const b = toLin(parseInt(hex.slice(5, 7), 16) / 255);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.35 ? "#FFFFFF" : "#1E1E1E";
+  return 1.05 / (luminance + 0.05) >= 4.5 ? "var(--color-white)" : "var(--color-black)";
 }
 
 const colorRamps = Object.entries(rampHex).map(([family, steps]) => ({
@@ -351,9 +362,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Every brand colour has one job. The role on each card below is the
           first decision: a <strong>background</strong> colour can sit behind
-          text, an <strong>accent</strong> colour cannot (October 2026 palette
-          update, ahead of Brand Book v2.0). Print values are still being set:
-          confirm with the brand team before using these colours in print.
+          text, an <strong>accent</strong> colour cannot. Sand and Stone are the two neutrals in Brand Book v2.0.
         </p>
 
         <h3 className="ds-subsection-title">Primary colours</h3>
@@ -379,10 +388,9 @@ export default function TokensPage() {
           ))}
         </div>
 
-        <h3 className="ds-subsection-title">Secondary colours</h3>
+        <h3 className="ds-subsection-title">Secondary colours and neutrals</h3>
         <p className="ds-section-intro">
-          Secondary colours support the primary palette without competing with
-          it.
+          Use supporting colours for shapes and emphasis. Keep Sand and Stone off social posts.
         </p>
         <div className="ds-role-grid">
           {neutralSecondaryRoles.map((c) => (
@@ -426,7 +434,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Numeric tints (50–900) from the 2026 style guide. 500 is the brand
           &ldquo;main&rdquo; for orange, green, blue, and lavender; neutral 900
-          is Charcoal. Orange stays accent only, never behind text.
+          is Charcoal. Use Orange for accents rather than section backgrounds.
         </p>
         <div className="ds-ramps">
           {colorRamps.map(({ family, steps }) => (
@@ -461,8 +469,8 @@ export default function TokensPage() {
             color: "var(--color-theme-8)",
           }}
         >
-          Background and text pairs allowed by the October 2026 palette. Orange
-          is accent only: never behind text, and never on buttons or links.
+          Use Navy for dark sections. Teal and Blue fills are for shapes, not layout backgrounds.
+          Web controls follow the interaction states shown in <a href="/components#button-states">Components</a>.
         </p>
         <div className="ds-combos">
           <div
@@ -516,25 +524,13 @@ export default function TokensPage() {
             <strong>Navy</strong>
             <span>White text: covers, standout moments</span>
           </div>
-          <div
-            className="ds-combo"
-            style={{
-              background: "var(--color-teal-deep)",
-              color: "var(--color-white)",
-            }}
-          >
-            <strong>Teal</strong>
-            <span>White text: covers, standout moments</span>
+          <div className="ds-combo" style={{ background: "var(--color-brand-sand)", color: "var(--color-brand-charcoal)" }}>
+            <strong>Sand</strong>
+            <span>Charcoal text on table headers</span>
           </div>
-          <div
-            className="ds-combo"
-            style={{
-              background: "var(--color-background-alert)",
-              color: "var(--color-white)",
-            }}
-          >
-            <strong>Blue</strong>
-            <span>White text: digital only, never print</span>
+          <div className="ds-combo" style={{ background: "var(--color-brand-stone)", color: "var(--color-brand-charcoal)" }}>
+            <strong>Stone</strong>
+            <span>Charcoal text on cards and callouts</span>
           </div>
           <div
             className="ds-combo"
@@ -545,7 +541,7 @@ export default function TokensPage() {
             }}
           >
             <strong>Yellow</strong>
-            <span>Decorative marks on Navy or Teal only; never text or a background</span>
+            <span>Decorative marks on Navy only; never text or a background</span>
           </div>
           <div
             className="ds-combo ds-combo--disallowed"
@@ -557,8 +553,8 @@ export default function TokensPage() {
           >
             <strong>Orange #FF7A3A</strong>
             <span>
-              Disallowed behind text and on buttons or links. Accent only:
-              icons, blobs, borders, marks.
+              Do not use for body text, links or section backgrounds. Use for
+              decorative icons, borders and marks.
             </span>
           </div>
         </div>
@@ -579,7 +575,7 @@ export default function TokensPage() {
           </div>
           <div>
             <div className="fe-label">Heading 2 &middot; Bold</div>
-            <h3 className="fe-h2">Upcoming Workshop at No. 52</h3>
+            <h3 className="fe-h2">Upcoming workshop</h3>
           </div>
           <div>
             <div className="fe-label">Heading 3 &middot; Bold</div>
@@ -588,7 +584,7 @@ export default function TokensPage() {
           <div>
             <div className="fe-label">Subheading &middot; Medium</div>
             <p className="fe-body fe-body--medium">
-              Every Thursday &middot; Free Entry &middot; No. 52 Cafe
+              Every Thursday &middot; Free entry
             </p>
           </div>
           <div>
@@ -627,8 +623,7 @@ export default function TokensPage() {
         </div>
         <p className="fe-callout">
           <strong>Spacing:</strong> keep letter-spacing at 0% for all weights, and
-          do not compress body line-height below <strong>1.5</strong> (Brand Book
-          v1.0 p.22). Filson Pro ships six styles: Regular, Regular Italic, Medium,
+          do not compress body line-height below <strong>1.5</strong>. Filson Pro ships six styles: Regular, Regular Italic, Medium,
           Medium Italic, Bold, Bold Italic. Young Serif is print only.
         </p>
         <CodeBlock code={typographyCode} />
@@ -638,7 +633,7 @@ export default function TokensPage() {
           <div className="ds-dodont__do">
             <p className="ds-dodont__label">Do</p>
             <ul>
-              <li>Left-align all headlines and body text.</li>
+              <li>Left-align body text. Centre a short headline only on a title slide or a short sign.</li>
               <li>Use bullet points only for lists of two or more items.</li>
               <li>Keep paragraphs whole; avoid isolated single words or lines.</li>
             </ul>
@@ -648,7 +643,7 @@ export default function TokensPage() {
             <ul>
               <li>Justify text to both the left and right edges.</li>
               <li>Hyphenate words at the end of a line.</li>
-              <li>Centre-align body copy of three or more lines.</li>
+              <li>Tilt dates, times, places or other key details.</li>
             </ul>
           </div>
         </div>
@@ -747,7 +742,7 @@ export default function TokensPage() {
         <p className="ds-section-intro">
           Layouts are open, warm, and well structured, with generous white space,
           photography and community content in the lead, and no visual clutter
-          (Brand Book v1.0 p.33). White space is a deliberate design decision:
+          (Brand Book v2.0, p. 37). White space is a deliberate design decision:
           when in doubt, reduce content rather than spacing.
         </p>
         <ul className="ds-rule-list">
@@ -757,38 +752,46 @@ export default function TokensPage() {
           </li>
           <li>
             <strong>Alignment:</strong> left-align body text and headings by
-            default. Centre display headlines on full-bleed title slides only.
+            default. Only centre short headlines on title slides or signs.
           </li>
           <li>
-            Never align text to both edges; never centre-align body copy of three
-            or more lines.
+            Keep words whole and avoid a single word on the last line.
           </li>
         </ul>
 
         <h3 className="ds-subsection-title">QR codes</h3>
         <p className="fe-body">
-          Frame each QR code in a solid <strong>Orange</strong> border with four
-          rounded corners, on a White or Warm White background, with Orange in
-          its approved role as a border accent. No tilt, no effects; leave even
-          breathing space between the code and the border.
+          Use Charcoal on Warm White. Leave clear space inside the rounded
+          Orange border. Add a readable address, link it on screen and test
+          the code at its final size. Do not rotate it or add effects.
         </p>
         <div className="ds-qr-demo">
-          <a
-            className="ds-qr-frame"
-            href="https://foreveryone.berlin"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* Real, scannable QR encoding https://foreveryone.berlin.
-                eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/illustrations/qr-foreveryone.svg"
-              alt="QR code linking to foreveryone.berlin"
-              width={132}
-              height={132}
-              className="ds-qr-code"
-            />
+          <a href="https://foreveryone.berlin">
+            <span className="ds-qr-frame">
+              <img src="/illustrations/qr-foreveryone.svg" alt="" width={132} height={132} className="ds-qr-code" />
+            </span>
+            foreveryone.berlin
           </a>
+        </div>
+      </section>
+
+      <section className="ds-section">
+        <h2 id="qr-downloads" className="ds-section-title">QR downloads</h2>
+        <p className="fe-body">Download a code from the Canva Brand Kit. Scan the finished layout to check the destination before printing.</p>
+        <div className="ds-icon-specimens">
+          {[
+            ["homepage", "Homepage"], ["workshops-events", "Workshops and events"],
+            ["newsletter", "Newsletter"], ["paypal", "PayPal"],
+            ["instagram", "Instagram"], ["facebook", "Facebook"],
+            ["linkedin", "LinkedIn"], ["google-maps", "Google Maps"],
+          ].map(([file, label]) => {
+            const src = `/images/qr-codes/${file}.png`;
+            return (
+              <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
+                <img src={src} alt="" loading="lazy" width={120} height={120} style={{ objectFit: "contain" }} />
+              </AssetTile>
+            );
+          })}
         </div>
       </section>
     </>

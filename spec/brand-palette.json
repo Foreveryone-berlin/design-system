@@ -2,7 +2,7 @@
   "$schema": "https://foreveryone.berlin/spec/brand-palette.schema.json",
   "generated": "node scripts/build-palette.js",
   "source": "tokens/brand-palette.json",
-  "version": "2026-10",
+  "version": "2026-12",
   "note": "The approved brand palette. Only the colours in `colors` are brand colours. Everything in `notBrand` is a technical, legacy, status, ramp, or print token and must not be presented as a brand colour. Use `css` of a brand colour (--color-brand-*) for brand work.",
   "colors": [
     {
@@ -22,7 +22,7 @@
       ],
       "usage": "Mandatory accent in every layout, printed piece and social post.",
       "restrictions": [
-        "Never for text, buttons, links or full backgrounds behind text."
+        "Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills."
       ],
       "exceptions": [
         "QR-code border",
@@ -190,19 +190,21 @@
       "oklch": "oklch(0.4891 0.0798 194.9)",
       "token": "color.brand.teal",
       "css": "--color-brand-teal",
-      "classification": "primary",
-      "role": "occasional-background",
-      "background": true,
+      "classification": "secondary",
+      "role": "shape",
+      "background": false,
       "textOnIt": "white",
       "surfaces": [
         "digital",
         "print"
       ],
-      "usage": "Occasional background for covers and standout moments.",
+      "usage": "Shapes, including expressive marks on Pink. Never a full background.",
       "restrictions": [
-        "White text only."
+        "White text on shapes."
       ],
-      "exceptions": [],
+      "exceptions": [
+        "Existing web controls and focus states retain their colours."
+      ],
       "aliases": [
         {
           "token": "color.teal-deep",
@@ -218,19 +220,21 @@
       "oklch": "oklch(0.4486 0.2813 275.3)",
       "token": "color.brand.blue",
       "css": "--color-brand-blue",
-      "classification": "primary",
-      "role": "flexible",
-      "background": true,
+      "classification": "secondary",
+      "role": "shape",
+      "background": false,
       "textOnIt": "white",
       "surfaces": [
         "digital"
       ],
-      "usage": "Flexible usage, including backgrounds and primary buttons.",
+      "usage": "Shapes and selected digital headline words on Warm White or Lavender. Never a full background.",
       "restrictions": [
-        "White text only.",
+        "White text on shapes.",
         "Digital only, never print."
       ],
-      "exceptions": [],
+      "exceptions": [
+        "Existing web controls and focus states retain their colours."
+      ],
       "aliases": [
         {
           "token": "color.background-alert",
@@ -358,7 +362,7 @@
         "digital",
         "print"
       ],
-      "usage": "Decorative shapes, marks and accents on Navy or Teal backgrounds only.",
+      "usage": "Decorative shapes and marks on Navy.",
       "restrictions": [
         "Never for text or backgrounds."
       ],
@@ -368,6 +372,56 @@
           "token": "color.yellow",
           "css": "--color-yellow",
           "class": "alias"
+        }
+      ]
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "hex": "#C8C0B5",
+      "oklch": "oklch(0.81123 0.01767 76.086)",
+      "token": "color.brand.sand",
+      "css": "--color-brand-sand",
+      "classification": "neutral",
+      "role": "background",
+      "background": true,
+      "textOnIt": "charcoal",
+      "surfaces": [
+        "digital",
+        "print"
+      ],
+      "usage": "Neutral background for documents and the website.",
+      "restrictions": [
+        "Not for social posts."
+      ],
+      "exceptions": [],
+      "aliases": []
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "hex": "#F0EDE7",
+      "oklch": "oklch(0.94676 0.00864 84.573)",
+      "token": "color.brand.stone",
+      "css": "--color-brand-stone",
+      "classification": "neutral",
+      "role": "background",
+      "background": true,
+      "textOnIt": "charcoal",
+      "surfaces": [
+        "digital",
+        "print"
+      ],
+      "usage": "Light neutral background for documents and the website.",
+      "restrictions": [
+        "Not for social posts."
+      ],
+      "exceptions": [],
+      "aliases": [
+        {
+          "token": "color.doc.grey-light",
+          "css": "--color-doc-grey-light",
+          "class": "print"
         }
       ]
     }
@@ -394,19 +448,19 @@
       "contrast": 11.12
     },
     {
-      "background": "teal",
-      "text": "white",
-      "contrast": 6.04
-    },
-    {
-      "background": "blue",
-      "text": "white",
-      "contrast": 8.71
-    },
-    {
       "background": "pink",
       "text": "charcoal",
       "contrast": 12.89
+    },
+    {
+      "background": "sand",
+      "text": "charcoal",
+      "contrast": 9.26
+    },
+    {
+      "background": "stone",
+      "text": "charcoal",
+      "contrast": 14.27
     }
   ],
   "deprecated": [
