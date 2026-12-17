@@ -52,7 +52,8 @@ async function payloadAssets() {
     .filter((file) => file.endsWith('.md'))
     .sort()
     .map((file) => `spec/components/${file}`);
-  return ['css/custom-properties.css', 'css/utilities.css', ...components];
+  return ['css/custom-properties.css', 'css/utilities.css',
+    'prototype/public/illustrations/headline-underline.svg', ...components];
 }
 
 function buildIndex(skills, shared, version, assets) {

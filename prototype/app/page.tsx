@@ -86,13 +86,13 @@ export default function Home() {
     <>
       <section className="ds-hero-with-image ds-home-hero">
         <div>
-          <div className="ds-headline-with-underline">
+          <div className="fe-headline-with-underline ds-headline-with-underline">
             <h1 className="ds-hero-title">
               {headlineFirst}
               <br />
               {headlineRest.join(" ")}
             </h1>
-            <span className="ds-headline-underline" aria-hidden="true">
+            <span className="fe-headline-underline ds-headline-underline" aria-hidden="true">
               <span className="ds-headline-underline__mark" />
             </span>
           </div>

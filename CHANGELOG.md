@@ -6,6 +6,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ### Changed
 
+- Size the sketched underline to the word or heading it marks, with the same proportions on every screen.
 - Credit Ruby as Graphic Designer.
 
 ## [1.29.1] - 2026-12-17

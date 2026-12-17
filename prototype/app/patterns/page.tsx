@@ -283,7 +283,7 @@ export default function PatternsPage() {
         <h3 className="ds-subsection-title">Hero with blob photo</h3>
         <div className="ds-pattern-hero-specimen">
           <div>
-            <div className="ds-headline-with-underline">
+            <div className="fe-headline-with-underline ds-headline-with-underline">
               <h2 className="ds-hero-title">
                 {headlineFirst}
                 <br />
