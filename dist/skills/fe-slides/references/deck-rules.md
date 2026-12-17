@@ -37,7 +37,8 @@ request in the brief, then only on the title slide.
 
 ## Five layouts
 
-Every slide uses exactly one. A deck opens with Title and ends with Closing. Positions
+For one standalone slide, use Content alone. Lead with the finding, not a cover.
+For a deck, open with Title and end with Closing. Positions
 are inside the 64 px margin. Content slides: text in the left half, an optional
 photo, chart or shape in the right half, with a 64 px gutter.
 
@@ -97,7 +98,13 @@ high logo needs 24 px clear. Minimum width is 80 px. Alt text: `ForEveryone`.
 
 Charts use Pink, Lime, Lavender and Navy fills with Charcoal labels on light
 slides; label every series in text, not by colour alone. Tables use Sand header
-rows and Stone cells with Charcoal text. Repeat the key number in the notes.
+rows and Stone cells with Charcoal text.
+
+For comparisons, label units, both date ranges and the source on the slide.
+Compare the same audience across complete periods of equal length. Keep
+website and app data separate unless the brief combines them. For a spike,
+compare totals with the daily median before describing a trend. Label the
+peak directly and repeat the key number in the notes.
 
 ## Speaker notes
 
@@ -109,12 +116,15 @@ chart or photo, and any timing cue. First names only. UK English.
 
 | Format | How | Check |
 | --- | --- | --- |
-| HTML | One `<section>` per slide in reading order; one `<h1>` on the title slide, an `<h2>` title on every other slide (section and closing titles may be set at 33pt); page area outside the slides Warm White; colours as `--color-brand-*` custom properties defined once in `:root` from `brand-palette.json`, or `css/custom-properties.css` when available, with no hex elsewhere; links underlined in the slide's text colour; `aria-label` "Slide n of N"; arrow-key navigation; honour `prefers-reduced-motion`; notes in `<aside class="notes">` hidden on screen | Screenshot every slide at 1920 x 1080 and inspect it |
+| HTML | One `<section>` per slide in reading order; one `<h1>` on the title slide or standalone slide (keep the Content size), an `<h2>` title on every other slide (section and closing titles may be set at 33pt); page area outside the slides Warm White; colours as `--color-brand-*` custom properties defined once in `:root` from `brand-palette.json`, or `css/custom-properties.css` when available, with no hex elsewhere; links underlined in the slide's text colour; `aria-label` "Slide n of N"; arrow-key navigation for multiple slides; honour `prefers-reduced-motion`; notes in `<aside class="notes">` hidden on screen | Screenshot every slide at 1920 x 1080 and inspect it |
 | PPTX | Real title placeholders so the title is first in reading order; fonts selected by name; notes in the notes pane; alt text on every picture | Open the file, check font substitution and sizes |
-| PDF | Export from HTML with `@page { size: 13.333in 7.5in; margin: 0 }`, or from the presentation app; tagged PDF where offered | Check fonts are embedded, headings at 33/24/15pt or under; remove Blue if it will be printed |
+| PDF | Export from HTML with `@page { size: 13.333in 7.5in; margin: 0 }`, or from the presentation app; tagged PDF where offered | Verify one 960 x 540 pt page per slide and embedded fonts. For unnamed Type 3 fonts, check the rendered face before export and embedded glyphs (CharProcs) afterwards. Inspect the PDF for clipping and check the type limits above. Omit Blue for print. |
 | Claude Design | Paste the colour table, the five layouts, the type table and the pre-flight list into the brief; attach both logo PNGs and say they must not be redrawn | Run the pre-flight list on the result |
 
-If the result cannot be opened or measured, report the export as unverified.
+For HTML to PDF, wait for `document.fonts.ready`, verify the face used for
+the text and honour the CSS page size. A blank PDF font name alone does not
+prove substitution. Compare the rendered page with the original. Report
+any export you cannot open or measure as unverified.
 
 ## Open points for graphic design
 
