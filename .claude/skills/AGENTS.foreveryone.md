@@ -3,7 +3,7 @@
 This project consumes the [ForEveryone Berlin design system](https://github.com/Foreveryone-berlin/design-system).
 Follow these rules when writing or editing UI.
 
-0. **The brand palette is closed.** Only the eleven `--color-brand-*` colours below are brand
+0. **The brand palette is closed.** Only the thirteen `--color-brand-*` colours below are brand
    colours. Every other colour token (legacy, technical, status, ramp, print) is not brand,
    whatever its name suggests. Never pick a brand colour by name from another token.
 1. **Tokens only.** Never invent hex values or font names. Use CSS custom properties from
@@ -17,8 +17,8 @@ Follow these rules when writing or editing UI.
 3. **Orange is accent only.** `--color-brand-orange` is never text, a button, a link, or
    a background behind text. Orange icons always carry a text label. Structural exceptions:
    QR-code border, white standalone logo icon on orange (no text).
-4. **Blue is flexible, digital only.** `--color-brand-blue` works for backgrounds and
-   primary buttons, always with pure white text. White and Charcoal are never full
+4. **Blue is digital only and never a full background.** `--color-brand-blue` is for shapes,
+   selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
    backgrounds; use Warm White.
 5. **Body text is Charcoal on light backgrounds.** Body line-height never below 1.5;
    letter-spacing is 0%. Ordinary H1/H2/H3 sizes are at most 44/32/20px at a

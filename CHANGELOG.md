@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Tell agents the palette has 13 colours and that Blue is never a full background. List the lightbox in the docs index. ([#395](https://github.com/Foreveryone-berlin/design-system/issues/395))
+
 ## [1.28.0] - 2026-12-17
 
 ### Added

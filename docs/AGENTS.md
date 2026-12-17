@@ -31,7 +31,7 @@ Paths are repo-relative from project root unless noted.
 |docs/agents:{README.md,agent-contract.md,runtime-policy.md,redesign-from-this-system.md}
 |spec:{brand-palette.json,brand-palette.md,tokens.json,principles.md}
 |tokens:{brand-palette.json (canonical brand palette source),brand.json (generated),colors.json,typography.json,spacing.json,radius.json,shadows.json,motion.json}
-|spec/components:{README.md,button.md,tag-pill.md,card.md,input.md,faq.md,header.md,footer.md,dropdown.md,popup.md,testimonial.md}
+|spec/components:{README.md,button.md,tag-pill.md,card.md,input.md,faq.md,header.md,footer.md,dropdown.md,popup.md,testimonial.md,lightbox.md}
 |spec/patterns:{README.md}
 |docs/decisions:{001-token-format.md}
 |docs/skills:{README.md,token-update.md,release.md}
