@@ -4,6 +4,14 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the "Link copied" label inside the column on narrow screens.
+- Keep a dark chevron on slider arrow hover and show the grab cursor only when mouse dragging works.
+- Name the current photo, not only its position, when the lightbox changes photo.
+- Add a monospace font token for code samples and outline badges on light colour swatches reliably.
+- Use mobile-first breakpoints and logical spacing so layouts can follow right-to-left text. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
+
 ## [1.28.0] - 2026-12-17
 
 ### Added

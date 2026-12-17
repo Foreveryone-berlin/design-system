@@ -14,6 +14,8 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
   const slideRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [perPage, setPerPage] = useState(1);
   const [active, setActive] = useState(0);
+  // Mouse drag needs this script, so the grab cursor waits for hydration.
+  const [hydrated, setHydrated] = useState(false);
   const drag = useRef<{ id: number; x: number; left: number; page: number } | null>(null);
   const dragged = useRef(false);
   const pageCount = Math.ceil(items.length / perPage);
@@ -24,6 +26,7 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
+    setHydrated(true);
     let count = 1;
     const updateActive = () => {
       const pages = Math.ceil(items.length / count);
@@ -81,6 +84,7 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
     <div className={`fe-testimonial-slider fe-testimonial-slider--arrows${gallery ? " fe-facilitator-gallery" : ""}`}>
       <div ref={viewportRef} id={viewportId} className="fe-testimonial-slider__viewport"
         role="group" aria-label={label} tabIndex={pageCount > 1 ? 0 : undefined}
+        data-draggable={hydrated && pageCount > 1 ? "" : undefined}
         onDragStart={event => event.preventDefault()}
         onPointerDown={event => {
           dragged.current = false;
