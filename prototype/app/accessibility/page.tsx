@@ -92,7 +92,7 @@ export default function AccessibilityPage() {
             high-contrast pairing.
           </li>
           <li>
-            Use <strong>Orange</strong> for accents, not body text or page backgrounds.
+            Use <strong>Orange</strong> for accents, not body text or page backgrounds.{" "}
             <strong>Orange buttons</strong> use white labels and icons. On bright
             Orange, both fall below the WCAG AA contrast minimums of 4.5:1 for
             normal text and 3:1 for icons. The darker orange used for focus and
