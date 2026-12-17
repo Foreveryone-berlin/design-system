@@ -4,6 +4,12 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.30.1] - 2026-12-17
+
+### Fixed
+
+- Restore the space before the orange button contrast note on the accessibility page.
+
 ## [1.30.0] - 2026-12-17
 
 ### Changed
