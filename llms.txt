@@ -72,8 +72,9 @@ Source: `tokens/brand-palette.json`. Resolved form: [spec/brand-palette.json](sp
   links, and never a full background behind text. The only structural
   exceptions are the QR-code border and the white standalone logo icon on
   orange (no text). Orange icons always carry a label.
-- **Blue (`--color-brand-blue`) is flexible on digital surfaces**, always
-  with pure white text; never print.
+- **Blue (`--color-brand-blue`) is digital only and never a full
+  background**; use it for shapes, selected headline words and primary buttons,
+  with pure white text on shapes and buttons. Never print.
 - **White and Charcoal are text and logo only**; use Warm White for full
   backgrounds.
 - **Body text is Charcoal on light backgrounds**; body line-height is never

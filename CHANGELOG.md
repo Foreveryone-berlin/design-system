@@ -7,6 +7,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Fixed
 
 - Stop colour role labels turning into ovals. Make search and form focus clearer and honour reduced motion. ([#394](https://github.com/Foreveryone-berlin/design-system/issues/394))
+- Tell agents the palette has 13 colours and that Blue is never a full background. List the lightbox in the docs index. ([#395](https://github.com/Foreveryone-berlin/design-system/issues/395))
 
 ## [1.28.0] - 2026-12-17
 

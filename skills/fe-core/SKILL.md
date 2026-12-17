@@ -45,8 +45,8 @@ The full rule set:
 3. `--color-brand-orange` (Orange) is accent only: never text, a button, a link,
    or a background behind text. Orange icons always carry a text label. Structural
    exceptions: a QR-code border, and a white standalone logo icon on orange with no text.
-4. `--color-brand-blue` (Blue) is digital only. It works for backgrounds and
-   primary buttons, always with pure white text. White and Charcoal are never full
+4. `--color-brand-blue` (Blue) is digital only and never a full background. Use it for
+   shapes, selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
    backgrounds; use Warm White.
 5. Body text is Charcoal on light backgrounds. Body line-height is at least 1.5.
    Letter-spacing is 0%. Ordinary titles use `font.size.h1` (44px maximum),
