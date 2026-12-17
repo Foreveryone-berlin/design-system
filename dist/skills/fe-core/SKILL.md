@@ -171,6 +171,8 @@ grep -rn --include='*.css' --include='*.scss' 'font-family:' .
 grep -rnE --include='*.css' --include='*.scss' --include='*.tsx' --include='*.jsx' -- '--color-(print|doc)-|--font-family-accent' .
 ```
 
+The `font-family:` hits inside an `@font-face` rule (a self-contained deck or page declares its own faces) are expected; every other hit must be a `var(--font-family-*)`.
+
 A hit in authored CSS is a failure. Then load the page and confirm the variables
 resolved:
 
