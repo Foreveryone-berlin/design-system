@@ -4,6 +4,16 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.29.1] - 2026-12-17
+
+### Changed
+
+- Clarify how to present data on one slide and check fonts in exported PDFs. ([#403](https://github.com/Foreveryone-berlin/design-system/issues/403))
+
+### Fixed
+
+- Fix the slide guide so GitHub can display it without a YAML error. ([#402](https://github.com/Foreveryone-berlin/design-system/issues/402))
+
 ## [1.29.0] - 2026-12-17
 
 ### Added
