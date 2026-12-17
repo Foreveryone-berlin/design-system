@@ -231,6 +231,7 @@ const MUST_REFERENCE = [
   "skills/fe-design-system/SKILL.md",
   "skills/fe-og-image/SKILL.md",
   "skills/fe-cover-banner/SKILL.md",
+  "skills/fe-slides/SKILL.md",
 ];
 for (const rel of MUST_REFERENCE) {
   const text = fs.readFileSync(path.join(ROOT, rel), "utf8");

@@ -23,6 +23,7 @@ const SKILL_ORDER = [
   "fe-redesign",
   "fe-og-image",
   "fe-cover-banner",
+  "fe-slides",
   "photo-curator",
 ];
 

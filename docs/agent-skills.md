@@ -4,7 +4,7 @@ Guides for AI agents that build or restyle UI with this design system. They
 package the rules in `llms.txt`, the token list, and the component docs for use
 in another project.
 
-## 11 installable skills
+## 12 installable skills
 
 | Skill | Requires | Use when |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ in another project.
 | **`fe-redesign`** | `fe-core` | Restyle an existing app onto ForEveryone ([redesign-from-this-system.md](agents/redesign-from-this-system.md)) |
 | **`fe-og-image`** | `fe-core` | OG and featured images matched to the destination page, with export and metadata checks |
 | **`fe-cover-banner`** | `fe-core` | 1600 x 560 channel and document covers from brand colours, the packaged logo and a new illustration |
+| **`fe-slides`** | `fe-core` | 16:9 decks and presentations: layouts, colour per slide, type sizes, logo, notes, accessible export |
 | **`photo-curator`** | none | Photo selection, crops, and consent checks in the `design-system` and `foreveryone` repositories only |
 
 ## Sources and generated copies

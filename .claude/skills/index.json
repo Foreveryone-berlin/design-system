@@ -11,7 +11,7 @@
   "skills": [
     {
       "name": "fe-core",
-      "description": "Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed.",
+      "description": "Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed. For slides, decks and presentations also load fe-slides.",
       "path": "fe-core/SKILL.md",
       "foreveryone": ">=1.9.0 <2.0.0",
       "requires": [],
@@ -32,7 +32,7 @@
     },
     {
       "name": "fe-design-system",
-      "description": "Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.",
+      "description": "Route ForEveryone UI and visual asset work (slides and decks, covers, banners, OG images) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations. Posters, print and social posts are not covered.",
       "path": "fe-design-system/SKILL.md",
       "foreveryone": ">=1.14.0 <2.0.0",
       "requires": [],
@@ -195,6 +195,29 @@
       "guide": "Map an existing interface onto the design system.",
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "name": "fe-slides",
+      "description": "Build on-brand ForEveryone slide decks: 16:9 frame, title, section, content, quote and closing layouts, colour per slide, type sizes, logo, photos, speaker notes, accessibility and PPTX, PDF or HTML export. Use for any deck, slides, presentation, pitch deck or keynote, in Google Slides, PowerPoint, Keynote, HTML or Claude Design.",
+      "path": "fe-slides/SKILL.md",
+      "foreveryone": ">=1.28.0 <2.0.0",
+      "requires": [
+        "fe-core"
+      ],
+      "docs": [
+        "spec/brand-palette.json",
+        "spec/principles.md",
+        "docs/logo-usage.md",
+        "docs/visual-styles.md"
+      ],
+      "guide": "Build a 16:9 deck with brand layouts, colours, type, logo, notes and an accessible export.",
+      "files": [
+        "SKILL.md",
+        "assets/SOURCES.md",
+        "assets/logo-horizontal-charcoal.png",
+        "assets/logo-horizontal-white.png",
+        "references/deck-rules.md"
       ]
     },
     {

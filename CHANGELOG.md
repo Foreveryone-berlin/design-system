@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Added
+
+- Add a slides guide for on-brand 16:9 decks with layouts, colours, logo, speaker notes and export checks. ([#396](https://github.com/Foreveryone-berlin/design-system/issues/396))
+
 ## [1.28.0] - 2026-12-17
 
 ### Added
