@@ -4,6 +4,8 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-17
+
 ### Changed
 
 - Use white labels and icons on orange buttons and explain their contrast limits on the accessibility page.
