@@ -32,6 +32,9 @@ in this repository.
 
 ## Step 2: Copy the markup and class names
 
+For a sketched headline underline, use the markup in `spec/components/README.md`
+and the supplied `headline-underline.svg`. Size it to the marked text, not the font height.
+
 Match the documented structure. Icon buttons use `.fe-icon-btn` (neutral) or
 `.fe-icon-btn--filled-brand` (dark glyph on Orange via `currentColor`). Play
 controls use `.fe-play-btn` with a white glyph on Blue and a dark glyph on

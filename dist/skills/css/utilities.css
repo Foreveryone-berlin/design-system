@@ -1,3 +1,19 @@
+/* Keep the sketch as wide as the text, including when only one word is marked. */
+.fe-headline-with-underline {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.fe-headline-underline {
+  display: block;
+  /* The SVG's intrinsic width must not widen a short word. */
+  contain: inline-size;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 500 / 54;
+  margin-block-start: var(--spacing-2);
+}
+
 /* Primary Button */
 .fe-btn-primary {
   display: inline-flex;
