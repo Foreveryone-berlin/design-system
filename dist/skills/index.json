@@ -1,6 +1,6 @@
 {
   "name": "foreveryone-design-system",
-  "version": "1.29.1",
+  "version": "1.30.0",
   "docs": "https://github.com/Foreveryone-berlin/design-system",
   "tokens": "tokens.json",
   "brandPalette": "brand-palette.json",
@@ -11,6 +11,7 @@
   "assets": [
     "css/custom-properties.css",
     "css/utilities.css",
+    "prototype/public/illustrations/headline-underline.svg",
     "spec/components/README.md",
     "spec/components/button.md",
     "spec/components/card.md",

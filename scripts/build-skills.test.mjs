@@ -123,6 +123,7 @@ if (build.status !== 0) {
   } else fail('AGENTS block lists consumer skills only', block);
   // Files fe-core and fe-components tell agents to read, shipped at the same paths.
   const assets = ['css/custom-properties.css', 'css/utilities.css',
+    'prototype/public/illustrations/headline-underline.svg',
     ...readdirSync(path.join(repoRoot, 'spec/components')).filter((f) => f.endsWith('.md')).sort()
       .map((f) => `spec/components/${f}`)];
   const stale = assets.filter((rel) => !existsSync(path.join(tmpOut, rel)) ||

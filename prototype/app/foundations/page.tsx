@@ -20,7 +20,7 @@ const primaryRoles = [
     text: "charcoal",
     tone: "light",
     usage:
-      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with dark labels.",
+      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with white labels.",
   },
   {
     name: "Lime Green",
@@ -29,7 +29,7 @@ const primaryRoles = [
     role: "Background",
     text: "charcoal",
     tone: "light",
-    usage: "Default background for most layouts, documents, and posts. Charcoal text only.",
+    usage: "Default background for most layouts, documents, and posts. Charcoal by default.",
   },
   {
     name: "Lavender",
@@ -38,7 +38,7 @@ const primaryRoles = [
     role: "Background",
     text: "charcoal",
     tone: "light",
-    usage: "Default background for most layouts, documents, and posts. Charcoal text only.",
+    usage: "Default background for most layouts, documents, and posts. Charcoal by default.",
   },
   {
     name: "Warm White",
@@ -47,16 +47,16 @@ const primaryRoles = [
     role: "Background",
     text: "charcoal",
     tone: "light",
-    usage: "Default background, and the replacement for white as a full background. Charcoal text only.",
+    usage: "Default background, and the replacement for white as a full background. Charcoal by default.",
   },
   {
     name: "Navy",
     var: "var(--color-navy)",
     hex: "#1F3A6E",
-    role: "Standout background",
+    role: "Emphasis and dark backgrounds",
     text: "white",
     tone: "dark",
-    usage: "Occasional backgrounds for covers and standout moments. White text only.",
+    usage: "Use sparingly for a short heading or phrase on a light background. On Navy backgrounds, use White text.",
   },
   {
     name: "Charcoal",
@@ -116,7 +116,7 @@ const neutralSecondaryRoles = [
     role: "Supportive",
     text: "charcoal",
     tone: "light",
-    usage: "Occasional backgrounds and supportive elements: graphs, charts, and UI elements. Charcoal text only.",
+    usage: "Occasional backgrounds and supportive elements: graphs, charts, and UI elements. Charcoal by default.",
   },
   {
     name: "Yellow",
@@ -372,9 +372,8 @@ export default function TokensPage() {
       <section id="colors" className="ds-section">
         <h2 className="ds-section-title">Colours</h2>
         <p className="ds-section-intro">
-          Every brand colour has one job. The role on each card below is the
-          first decision: a <strong>background</strong> colour can sit behind
-          text, an <strong>accent</strong> colour cannot. Sand and Stone are the two neutrals in Brand Book v2.0.
+          Each card shows where to use the colour. Use Charcoal for text on light
+          backgrounds by default. Sand and Stone are the two neutrals in Brand Book v2.0.
         </p>
 
         <h3 className="ds-subsection-title">Primary colours</h3>
@@ -574,6 +573,13 @@ export default function TokensPage() {
 
       <section id="typography" className="ds-section">
         <h2 className="ds-section-title">Typography</h2>
+        <p className="ds-section-intro">
+          Start with Charcoal for headings and body text. The examples below show
+          alternatives, not a colour for each heading level. Use Navy only when a
+          short heading or phrase needs emphasis. On screen, Blue can highlight
+          a word in a headline on Warm White or Lavender. Never colour the whole
+          headline Blue or use Blue in print.
+        </p>
         <div
           style={{
             display: "flex",
@@ -582,16 +588,16 @@ export default function TokensPage() {
           }}
         >
           <div>
-            <div className="fe-label">Heading 1 &middot; Bold</div>
-            <h2 className="fe-h1">Real Connections Made Easy</h2>
+            <div className="fe-label">Heading 1 &middot; Bold &middot; Optional Blue word on Warm White, digital only</div>
+            <h2 className="fe-h1">Real <span style={{ color: "var(--color-brand-blue)" }}>Connections</span> Made Easy</h2>
           </div>
           <div>
-            <div className="fe-label">Heading 2 &middot; Bold</div>
+            <div className="fe-label">Heading 2 &middot; Bold &middot; Charcoal by default</div>
             <h3 className="fe-h2">Upcoming workshop</h3>
           </div>
           <div>
-            <div className="fe-label">Heading 3 &middot; Bold</div>
-            <h4 className="fe-h3">No Experience Needed.</h4>
+            <div className="fe-label">Heading 3 &middot; Bold &middot; Optional Navy emphasis</div>
+            <h4 className="fe-h3" style={{ color: "var(--color-brand-navy)" }}>No experience needed</h4>
           </div>
           <div>
             <div className="fe-label">Subheading &middot; Medium</div>

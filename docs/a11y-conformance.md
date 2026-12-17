@@ -4,7 +4,7 @@ Tracks known gaps between the public accessibility commitment
 ([`/accessibility` on the prototype](https://design.foreveryone.berlin/accessibility))
 and current implementation. Update this file when a gap is found or closed.
 
-Last reviewed: 2026-12-15
+Last reviewed: 2026-12-17
 
 ## Open items
 
@@ -12,6 +12,7 @@ Last reviewed: 2026-12-15
 |----|------|-----|-------------------|
 | A11Y-001 | Host skip link | Skip-link markup and CSS ship in shared utilities; the host page must add the anchor and `#main-content` on `<main>`. | Follow [integration-checklist.md](integration-checklist.md); per-target notes in [integrations/README.md](../integrations/README.md). |
 | A11Y-003 | Manual assistive-tech checks | Keyboard and screen-reader spot checks are not fully scripted. | Run the checklist in [validation.md](validation.md) before release. |
+| A11Y-008 | Orange web buttons | White labels fail normal text contrast on Orange (2.59:1) and dark orange (3.92:1). White icons also fall below 3:1 on Orange. | Accepted exception: retain the keyboard ring. Axe records the exact primary and secondary hover and focus examples. Any difference requires review. |
 
 ## Closed items
 

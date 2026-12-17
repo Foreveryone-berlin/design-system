@@ -120,7 +120,7 @@ function cssVarForColor(tokenPath) {
 function buildBrandTokens(palette) {
   const brand = {};
   for (const c of palette.colors) {
-    const bg = c.textOnIt ? ` Text on it: ${c.textOnIt === "white" ? "White" : "Charcoal"} only.` : "";
+    const bg = c.textOnIt ? ` Default text: ${c.textOnIt === "white" ? "White" : "Charcoal"}.` : "";
     brand[c.id] = {
       $value: c.oklch,
       $type: "color",

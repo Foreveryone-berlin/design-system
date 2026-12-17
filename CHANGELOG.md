@@ -4,6 +4,15 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-17
+
+### Changed
+
+- Use white labels and icons on orange buttons and explain their contrast limits on the accessibility page.
+- Show when to use Navy for emphasis or Blue for a digital headline word. Keep Charcoal as the default.
+- Size the sketched underline to the word or heading it marks, with the same proportions on every screen.
+- Credit Ruby as Graphic Designer.
+
 ## [1.29.1] - 2026-12-17
 
 ### Changed

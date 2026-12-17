@@ -13,6 +13,7 @@ const REPO_URL = "https://github.com/Foreveryone-berlin/design-system";
 const contributors = [
   { name: "Rie Takeuchi", role: "Brand and Visual Design Lead" },
   { name: "Roxana Sillmen", role: "Co-founder" },
+  { name: "Ruby Syme", role: "Graphic Designer" },
   { name: "Marco Pontili", role: "Web Lead and Implementation" },
   { name: "Pedram Madani", role: "Technology Lead" },
   { name: "Angelina Andriianova", role: "UX/UI Designer" },
@@ -104,7 +105,7 @@ export default function CreditsPage() {
       <section id="contributors" className="ds-section">
         <h2 className="ds-section-title">Contributors</h2>
         <p className="ds-section-intro">
-          Six people shaped this system through brand, design, technology, and
+          These contributors shaped this system through brand, design, technology, and
           implementation work. Meet the wider team on{" "}
           <a
             href="https://foreveryone.berlin/about-us"

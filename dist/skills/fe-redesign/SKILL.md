@@ -80,8 +80,8 @@ hit on a screen stylesheet is a failure.
 
 Run the app. Tab through the changed screens. Focus is visible. With
 `prefers-reduced-motion: reduce`, non-essential motion stops. Contrast uses a
-documented pairing. Orange is not a text colour or a background behind text.
-Blue text is pure white.
+documented pairing. Orange is not a text colour or a section background.
+Use White text on Blue shapes. Keep headings Charcoal by default.
 
 Repeat the three searches from Steps 2 to 4. Report a token-by-token mapping of
 what changed, plus any search hit left in place and why.
@@ -110,7 +110,7 @@ getComputedStyle(document.documentElement).getPropertyValue("--color-brand-orang
 - Skip `fe-core`.
 - Invent hex values or font names.
 - Use print tokens on the web.
-- Put text on Orange, or white text on a light tint.
+- Put text on Orange outside existing web button states, or white text on a light tint.
 - Put any text but pure white on Blue, or use Blue in print.
 
 ## Ready-to-paste prompt
@@ -131,8 +131,8 @@ Work in order. After each step, search for leftovers before continuing.
 - Apply the colour, typography, and layout rules in spec/principles.md.
   Search font-family declarations and --color-print-, --color-doc-, --font-family-accent.
 
-Leave print tokens off the web. Orange is never text or a background behind text.
-Blue text is pure white. Extend palettes in OKLCH.
+Leave print tokens off the web. Orange is never text or a section background.
+Use White text on Blue shapes. Extend palettes in OKLCH.
 
 Then verify: run the app, check contrast, keyboard focus, prefers-reduced-motion,
 confirm --color-brand-orange resolves, and report a token-by-token mapping.

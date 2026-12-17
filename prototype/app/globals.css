@@ -1096,12 +1096,7 @@ summary:focus-visible,
   font-size: clamp(1.25rem, 0.85rem + 3vw, 2.75rem);
 }
 
-/* Headline + sketched underline as one unit.
-   Wrapper shrink-wraps to the headline text; underline stretches to that width. */
 .ds-headline-with-underline {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
   margin-bottom: var(--spacing-4);
 }
 
@@ -1113,14 +1108,9 @@ summary:focus-visible,
   margin-bottom: 0;
 }
 
-/* Sketched brand underline tucked under a headline (see SheLeads).
-   Stretches to the headline text width; height follows the SVG aspect (500×54). */
+/* The brush animation masks the wrapper separately from the artwork. */
 .ds-headline-underline {
   position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 500 / 54;
-  margin: var(--spacing-2) 0 0;
 }
 
 .ds-headline-underline__mark {
@@ -1731,7 +1721,7 @@ a.ds-btn {
 }
 
 .ds-btn--primary:hover {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-brand-primary);
 }
 
@@ -1768,7 +1758,7 @@ a.ds-btn {
    mirror the real :hover / focused fills so each state is visible at once;
    disabled is the real attribute. */
 .ds-btn--primary.is-hover {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-brand-primary);
 }
 .ds-btn--secondary.is-hover {
@@ -1782,7 +1772,7 @@ a.ds-btn {
 }
 .ds-btn--primary.is-focus,
 .ds-btn--primary:focus-visible {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-focus-button);
 }
 .ds-btn--secondary.is-focus,

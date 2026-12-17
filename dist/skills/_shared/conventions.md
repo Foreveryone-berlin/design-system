@@ -22,13 +22,13 @@ Follow these rules when writing or editing UI.
    when unavailable load Outfit from `fe-core/assets/Outfit.ttf` with its OFL license.
    For slides/documents select the available font explicitly; check exports and wrapping.
    Outfit has no native italic. Never redistribute Filson Pro. Young Serif is print only.
-3. **Orange is accent only.** `--color-brand-orange` is never text, a button, a link, or
-   a background behind text. Orange icons always carry a text label. Structural exceptions:
+3. **Orange is accent only.** `--color-brand-orange` is never text, a resting text button, a link, or
+   a section background. Orange icons always carry a text label. Structural exceptions:
    QR-code border, white standalone logo icon on orange (no text).
 4. **Blue is digital only and never a full background.** `--color-brand-blue` is for shapes,
    selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
    backgrounds; use Warm White.
-5. **Body text is Charcoal on light backgrounds.** Body line-height never below 1.5;
+5. **Body text is Charcoal on light backgrounds.** Start headings in Charcoal. Use Navy sparingly for a short heading or phrase on a light background. Blue may highlight selected words in a digital headline on Warm White or Lavender, never the whole heading. Do not assign colours by heading level. Body line-height never below 1.5;
    letter-spacing is 0%. Ordinary H1/H2/H3 sizes are at most 44/32/20px at a
    16px root; below 768px use 32/24/20px. Resolve `font.size.h1`, `h2`, `xl` and
    the `-mobile` roles. In point-based documents, PDFs and slides convert units:
@@ -53,16 +53,16 @@ Approved brand palette (2026-12), machine-readable in `spec/brand-palette.json`.
 
 | Colour | HEX | CSS variable | Class | Approved usage |
 |---|---|---|---|---|
-| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills. |
-| Lime Green | `#D4E6A8` | `--color-brand-lime` | primary | Default background. Charcoal text only. |
-| Lavender | `#E5DCFF` | `--color-brand-lavender` | primary | Default background. Charcoal text only. |
-| Warm White | `#FDFCF7` | `--color-brand-warm-white` | primary | Default background, replacing pure White. Charcoal text only. |
-| Navy | `#1F3A6E` | `--color-brand-navy` | primary | Occasional background for covers and standout moments. White text only. |
+| Orange | `#FF7A3A` | `--color-brand-orange` | primary | Mandatory accent in every layout, printed piece and social post. Never for text, links, section backgrounds or resting text buttons. Existing web buttons use white labels on Orange hover and pressed fills. |
+| Lime Green | `#D4E6A8` | `--color-brand-lime` | primary | Default background. Charcoal by default. |
+| Lavender | `#E5DCFF` | `--color-brand-lavender` | primary | Default background. Charcoal by default. |
+| Warm White | `#FDFCF7` | `--color-brand-warm-white` | primary | Default background, replacing pure White. Charcoal by default. |
+| Navy | `#1F3A6E` | `--color-brand-navy` | primary | Occasional dark backgrounds. Use sparingly for a short heading or phrase on a light background, never as the heading default. White text only on Navy backgrounds. |
 | Teal | `#0F6E6E` | `--color-brand-teal` | secondary | Shapes, including expressive marks on Pink. Never a full background. White text on shapes. |
 | Blue | `#3F00EB` | `--color-brand-blue` | secondary | Shapes and selected digital headline words on Warm White or Lavender. Never a full background. White text on shapes. Digital only, never print. |
 | Charcoal | `#1E1E1E` | `--color-brand-charcoal` | primary | Text and logo only. Never a full background. |
 | White | `#FFFFFF` | `--color-brand-white` | primary | Text and logo only. Never a full background; use Warm White. |
-| Pink | `#FADCD2` | `--color-brand-pink` | secondary | Occasional backgrounds, graphs, charts and supportive UI elements. Charcoal text only. |
+| Pink | `#FADCD2` | `--color-brand-pink` | secondary | Occasional backgrounds, graphs, charts and supportive UI elements. Charcoal by default. |
 | Yellow | `#FFD84D` | `--color-brand-yellow` | secondary | Decorative shapes and marks on Navy. Never for text or backgrounds. |
 | Sand | `#C8C0B5` | `--color-brand-sand` | neutral | Neutral background for documents and the website. Not for social posts. |
 | Stone | `#F0EDE7` | `--color-brand-stone` | neutral | Light neutral background for documents and the website. Not for social posts. |

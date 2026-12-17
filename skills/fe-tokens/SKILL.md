@@ -78,7 +78,7 @@ getComputedStyle(document.documentElement).getPropertyValue("--color-theme-2").t
 
 - Treat the deprecated `--color-pink`, `--color-teal`, or `--color-light-purple` as brand colours. Brand Pink, Teal, and Lavender are `--color-brand-pink`, `--color-brand-teal`, `--color-brand-lavender`.
 - Hand-edit `css/custom-properties.css` (regenerate from `tokens/` via `build-css.js`).
-- Use Orange as text, a button fill, a link colour, or a background behind text.
+- Use Orange as text, a resting text button fill, a link colour, or a section background.
 - Put white text on a light tint, or any text but pure white on Blue.
 - Ship print typefaces (Young Serif) on digital UI.
 
