@@ -4,7 +4,7 @@ for (const hash of ["testimonial-slider", "testimonial-slider-2"]) {
   test(`old testimonial bookmarks open the example in Patterns: ${hash}`, async ({ page }) => {
     await page.goto(`/components?example=1#${hash}`);
     await expect(page).toHaveURL(/\/patterns\?example=1#testimonial-slider$/);
-    await expect(page.locator("#testimonial-slider")).toBeInViewport();
+    await expect(page.locator("#testimonial-slider h3")).toBeInViewport({ ratio: 1 });
   });
 }
 

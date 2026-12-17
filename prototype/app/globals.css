@@ -91,6 +91,10 @@ summary:focus-visible,
   overflow-x: clip;
 }
 
+.ds-light-only:has(#testimonial-slider:target) {
+  scroll-behavior: auto;
+}
+
 #tokens,
 #components {
   scroll-margin-top: var(--spacing-8);
@@ -3155,6 +3159,7 @@ pre.ds-code-block[class*="language-"] code[class*="language-"] {
   color: var(--color-legacy-pink);
 }
 
+#testimonial-slider,
 .ds-getting-started .ds-section {
   scroll-margin-block-start: calc(var(--ds-mobile-header-height) + var(--spacing-16));
 }
