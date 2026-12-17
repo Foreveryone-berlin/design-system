@@ -151,6 +151,7 @@ ${rampCss}
   --font-family-accent:  ${getTokenValue(tokens, "font.family.accent")};
   --font-family-body:    ${getTokenValue(tokens, "font.family.body")};
   --font-family-fallback: ${getTokenValue(tokens, "font.family.fallback")};
+  --font-family-mono:    ${getTokenValue(tokens, "font.family.mono")};
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: ${getTokenValue(tokens, "font.weight.regular")};

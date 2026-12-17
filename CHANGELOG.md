@@ -10,6 +10,11 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 - Tell agents the palette has 13 colours and that Blue is never a full background. List the lightbox in the docs index. ([#395](https://github.com/Foreveryone-berlin/design-system/issues/395))
 - Install skills with the files they name, including the shared CSS and component docs. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
 - Keep repo-only skills out of other projects and remove retired skills on reinstall. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
+- Keep the "Link copied" label inside the column on narrow screens.
+- Keep a dark chevron on slider arrow hover and show the grab cursor only when mouse dragging works.
+- Name the current photo, not only its position, when the lightbox changes photo.
+- Add a monospace font token for code samples and outline badges on light colour swatches reliably.
+- Use mobile-first breakpoints and logical spacing so layouts can follow right-to-left text. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
 
 ## [1.28.0] - 2026-12-17
 

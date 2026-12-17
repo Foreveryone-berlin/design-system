@@ -29,6 +29,7 @@ export default function Lightbox({ photos, label, children }: {
   const [previous, setPrevious] = useState<number | null>(null);
   const loading = useRef<HTMLImageElement>(null);
   const ratios = photos.map(photo => photo.width / photo.height);
+  const current = index ?? pending ?? failed ?? 0;
   useEffect(() => {
     const image = loading.current;
     if (pending === null || !image) return;
@@ -119,7 +120,9 @@ export default function Lightbox({ photos, label, children }: {
           <button type="button" className="fe-icon-btn" aria-label="Previous photo" onClick={() => move(-1)}>
             <FeIcon set="ui" name="chevron-down" size="md" />
           </button>
-          <span role="status" aria-atomic="true">{(index ?? pending ?? failed ?? 0) + 1} of {photos.length}</span>
+          <span role="status" aria-atomic="true">{current + 1} of {photos.length}
+            <span className="fe-visually-hidden">: {photos[current]?.caption || photos[current]?.alt}</span>
+          </span>
           <button type="button" className="fe-icon-btn" aria-label="Next photo" onClick={() => move(1)}>
             <FeIcon set="ui" name="chevron-down" size="md" />
           </button>

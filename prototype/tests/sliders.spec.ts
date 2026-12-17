@@ -18,14 +18,14 @@ test("lightbox opens the selected slide, wraps and returns focus", async ({ page
   const next = dialog.getByRole("button", { name: "Next photo" });
   const position = await next.boundingBox();
   await page.keyboard.press("ArrowLeft");
-  await expect(dialog.getByRole("status")).toHaveText("1 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
   expect(await next.boundingBox()).toEqual(position);
   await dialog.getByRole("button", { name: "Previous photo" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("9 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^9 of 9: \S/);
   await page.keyboard.press("ArrowRight");
-  await expect(dialog.getByRole("status")).toHaveText("1 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
   await dialog.getByRole("button", { name: "Next photo" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("2 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^2 of 9: \S/);
   await expect((await new AxeBuilder({ page }).include(".fe-lightbox").analyze()).violations).toEqual([]);
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(() => dialog.evaluate(element =>
@@ -63,10 +63,10 @@ test("lightbox retries failed first and subsequent photos without losing the sel
   await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(dialog.getByRole("alert")).toContainText("Photo 2");
-  await expect(dialog.getByRole("status")).toHaveText("1 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
   await expect(dialog.getByRole("img")).toBeVisible();
   await retry.click();
-  await expect(dialog.getByRole("status")).toHaveText("2 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^2 of 9: \S/);
   await expect(retry).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
@@ -92,11 +92,11 @@ test("lightbox reserves the decoded photo's space on slow connections", async ({
   await dialog.getByRole("button", { name: "Next photo" }).click();
   const pending = dialog.locator(".fe-lightbox__pending");
   await expect(pending).toBeAttached();
-  await expect(dialog.getByRole("status")).toHaveText("1 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
   const size = await pending.evaluate(e => [e.clientWidth, e.clientHeight]);
   expect(Math.min(...size)).toBeGreaterThan(0);
   release();
-  await expect(dialog.getByRole("status")).toHaveText("2 of 9");
+  await expect(dialog.getByRole("status")).toHaveText(/^2 of 9: \S/);
   expect(await dialog.getByRole("img").evaluate(e => [e.clientWidth, e.clientHeight])).toEqual(size);
 });
 
@@ -154,9 +154,10 @@ for (const width of [1440, 1024, 768, 390]) {
       await expect(dots).toHaveCount(specimen.count);
       await expect(dots.first()).toHaveAttribute("aria-current", "true");
       if (width === 1440 && specimen.item === "Slide" && await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
-        const white = await next.evaluate(el => getComputedStyle(el).backgroundColor);
+        // Hover keeps the Charcoal chevron on Orange, like .fe-icon-btn:hover.
+        const charcoal = await next.locator("svg").evaluate(el => getComputedStyle(el).stroke);
         await next.hover();
-        await expect(next.locator("svg")).toHaveCSS("stroke", white);
+        await expect(next.locator("svg")).toHaveCSS("stroke", charcoal);
       }
       await previous.click();
       await expect(dots.last()).toHaveAttribute("aria-current", "true");

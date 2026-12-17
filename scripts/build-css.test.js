@@ -129,6 +129,7 @@ if (!fs.existsSync(OUTPUT_PATH)) {
     "font-family-accent",
     "font-family-body",
     "font-family-fallback",
+    "font-family-mono",
     "font-weight-regular",
     "font-size-base",
     "spacing-1",
