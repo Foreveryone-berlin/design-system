@@ -42,7 +42,9 @@ export default function GuidelinesPage() {
         <ul className="ds-rule-list">
           <li>
             <strong>Filson Pro</strong> for everything on the web: headlines,
-            body, UI. Blue can highlight selected digital headline words on Warm White or Lavender.
+            body, UI. Start with Charcoal. Use Navy sparingly for a short heading
+            or phrase. On Warm White or Lavender, Blue can highlight selected
+            words in a digital headline, never the whole heading.
           </li>
           <li>
             <strong>Young Serif is print only.</strong> Do not load or use it on

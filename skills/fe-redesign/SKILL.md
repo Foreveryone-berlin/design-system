@@ -81,7 +81,7 @@ hit on a screen stylesheet is a failure.
 Run the app. Tab through the changed screens. Focus is visible. With
 `prefers-reduced-motion: reduce`, non-essential motion stops. Contrast uses a
 documented pairing. Orange is not a text colour or a background behind text.
-Blue text is pure white.
+Use White text on Blue shapes. Keep headings Charcoal by default.
 
 Repeat the three searches from Steps 2 to 4. Report a token-by-token mapping of
 what changed, plus any search hit left in place and why.
@@ -132,7 +132,7 @@ Work in order. After each step, search for leftovers before continuing.
   Search font-family declarations and --color-print-, --color-doc-, --font-family-accent.
 
 Leave print tokens off the web. Orange is never text or a background behind text.
-Blue text is pure white. Extend palettes in OKLCH.
+Use White text on Blue shapes. Extend palettes in OKLCH.
 
 Then verify: run the app, check contrast, keyboard focus, prefers-reduced-motion,
 confirm --color-brand-orange resolves, and report a token-by-token mapping.

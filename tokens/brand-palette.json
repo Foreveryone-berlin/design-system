@@ -27,7 +27,7 @@
       "textOnIt": "charcoal",
       "surfaces": ["digital", "print"],
       "usage": "Default background.",
-      "restrictions": ["Charcoal text only."],
+      "restrictions": ["Charcoal by default."],
       "exceptions": []
     },
     {
@@ -41,7 +41,7 @@
       "textOnIt": "charcoal",
       "surfaces": ["digital", "print"],
       "usage": "Default background.",
-      "restrictions": ["Charcoal text only."],
+      "restrictions": ["Charcoal by default."],
       "exceptions": []
     },
     {
@@ -55,7 +55,7 @@
       "textOnIt": "charcoal",
       "surfaces": ["digital", "print"],
       "usage": "Default background, replacing pure White.",
-      "restrictions": ["Charcoal text only."],
+      "restrictions": ["Charcoal by default."],
       "exceptions": []
     },
     {
@@ -68,8 +68,8 @@
       "background": true,
       "textOnIt": "white",
       "surfaces": ["digital", "print"],
-      "usage": "Occasional background for covers and standout moments.",
-      "restrictions": ["White text only."],
+      "usage": "Occasional dark backgrounds. Use sparingly for a short heading or phrase on a light background, never as the heading default.",
+      "restrictions": ["White text only on Navy backgrounds."],
       "exceptions": []
     },
     {
@@ -139,7 +139,7 @@
       "textOnIt": "charcoal",
       "surfaces": ["digital", "print"],
       "usage": "Occasional backgrounds, graphs, charts and supportive UI elements.",
-      "restrictions": ["Charcoal text only."],
+      "restrictions": ["Charcoal by default."],
       "exceptions": []
     },
     {

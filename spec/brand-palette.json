@@ -68,7 +68,7 @@
       ],
       "usage": "Default background.",
       "restrictions": [
-        "Charcoal text only."
+        "Charcoal by default."
       ],
       "exceptions": [],
       "aliases": [
@@ -106,7 +106,7 @@
       ],
       "usage": "Default background.",
       "restrictions": [
-        "Charcoal text only."
+        "Charcoal by default."
       ],
       "exceptions": [],
       "aliases": [
@@ -139,7 +139,7 @@
       ],
       "usage": "Default background, replacing pure White.",
       "restrictions": [
-        "Charcoal text only."
+        "Charcoal by default."
       ],
       "exceptions": [],
       "aliases": [
@@ -170,9 +170,9 @@
         "digital",
         "print"
       ],
-      "usage": "Occasional background for covers and standout moments.",
+      "usage": "Occasional dark backgrounds. Use sparingly for a short heading or phrase on a light background, never as the heading default.",
       "restrictions": [
-        "White text only."
+        "White text only on Navy backgrounds."
       ],
       "exceptions": [],
       "aliases": [
@@ -336,7 +336,7 @@
       ],
       "usage": "Occasional backgrounds, graphs, charts and supportive UI elements.",
       "restrictions": [
-        "Charcoal text only."
+        "Charcoal by default."
       ],
       "exceptions": [],
       "aliases": [
