@@ -12,7 +12,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Added
 
 - Add Sand and Stone and 81 Canva files: 17 illustrations, 25 accents, 18 shapes, 7 icons, 6 logos and 8 QR codes.
-- Add swipeable slideshows and a lightbox with optional captions, a testimonial example and nine credited photos.
+- Add swipeable slideshows with white arrows on hover, a lightbox, optional captions and nine credited photos.
 
 ### Fixed
 

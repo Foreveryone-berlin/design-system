@@ -9,9 +9,9 @@ const extraPhotos = [
 ];
 
 export const photos = [
-  ...listings.map(({ image, alt, caption }, i) => ({
+  ...listings.map(({ image, alt, caption, photoHeight }) => ({
     preview: { src: image, width: 720, height: 450 }, alt, image: image.replace("card-", "us-"),
-    width: 2400, height: [3600, 1602, 1600, 3200][i], caption,
+    width: 2400, height: photoHeight, caption,
   })),
   ...extraPhotos.map(({ name, height, alt, caption }) => ({
     image: `/images/us-${name}.jpg`, width: 1600, height, alt, caption,

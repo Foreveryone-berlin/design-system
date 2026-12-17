@@ -3,6 +3,7 @@ import type { CategoryIconName } from "@/app/_components/FeIcon";
 /** Sample workshop and event listings shared by the patterns and home demos. */
 export type Listing = {
   image: string;
+  photoHeight: number;
   alt: string;
   caption?: string;
   category: CategoryIconName;
@@ -18,6 +19,7 @@ export type Listing = {
 export const listings: Listing[] = [
   {
     image: "/images/card-pottery.jpg",
+    photoHeight: 3600,
     alt: "Two clay-covered hands shaping a pot with a wooden tool in a pottery studio.",
     caption: "Shaping a clay pot on the wheel.",
     category: "arts-crafts",
@@ -31,6 +33,7 @@ export const listings: Listing[] = [
   },
   {
     image: "/images/card-wellbeing.jpg",
+    photoHeight: 1602,
     alt: "Three people stretching forward on mats together in a bright, airy studio.",
     caption: "A seated stretch during a group yoga class.",
     category: "balance-wellness",
@@ -44,6 +47,7 @@ export const listings: Listing[] = [
   },
   {
     image: "/images/card-drawing.jpg",
+    photoHeight: 1600,
     alt: "People painting small canvases on easels at an outdoor art session in a park.",
     caption: "Painting outdoors on miniature easels.",
     category: "expression",
@@ -57,6 +61,7 @@ export const listings: Listing[] = [
   },
   {
     image: "/images/card-community-evening.jpg",
+    photoHeight: 3200,
     alt: "Four people laughing around a wooden table over a card and board game.",
     category: "balance-wellness",
     categoryLabel: "Balance and Wellness",

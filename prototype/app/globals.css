@@ -2945,6 +2945,9 @@ svg.ds-icon-glyph--lg {
   display: block;
   color: var(--color-theme-2);
 }
+.fe-icon-btn svg.ds-icon-glyph--md {
+  color: inherit;
+}
 .ds-icon-in-context-row {
   display: flex;
   flex-wrap: wrap;

@@ -124,6 +124,7 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
         </ul>
       </div>
       {pageCount > 1 && <>
+        <span className="fe-visually-hidden" role="status">{itemLabel} {active + 1} of {pageCount}</span>
         <button type="button" className="fe-icon-btn fe-testimonial-slider__arrow fe-testimonial-slider__arrow--previous"
           aria-label={`Previous ${itemLabel.toLowerCase()}`} aria-controls={viewportId}
           onClick={() => goTo((active - 1 + pageCount) % pageCount)}>

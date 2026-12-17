@@ -138,6 +138,11 @@ for (const width of [1440, 1024, 768, 390]) {
 
       await expect(dots).toHaveCount(specimen.count);
       await expect(dots.first()).toHaveAttribute("aria-current", "true");
+      if (width === 1440 && specimen.item === "Slide" && await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+        const white = await next.evaluate(el => getComputedStyle(el).backgroundColor);
+        await next.hover();
+        await expect(next.locator("svg")).toHaveCSS("stroke", white);
+      }
       await previous.click();
       await expect(dots.last()).toHaveAttribute("aria-current", "true");
       await next.click();
@@ -145,6 +150,7 @@ for (const width of [1440, 1024, 768, 390]) {
       await next.focus();
       await page.keyboard.press("Enter");
       await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+      await expect(section.getByRole("status")).toHaveText(`${specimen.item} 2 of ${specimen.count}`);
       await dots.first().click();
       await expect(dots.first()).toHaveAttribute("aria-current", "true");
       await viewport.focus();
