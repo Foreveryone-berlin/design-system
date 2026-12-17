@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep a word marked with the sketched underline on the same line as the rest of its heading.
+
 ## [1.30.1] - 2026-12-17
 
 ### Fixed
