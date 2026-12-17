@@ -389,7 +389,7 @@ export default function VisualElementsPage() {
               const label = file.replace(/^(Flat|Doodle)_/, "").replace(/\.svg$/, "").replaceAll("_", " ");
               return (
                 <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
-                  <img src={src} alt="" width={96} height={96} style={{ objectFit: "contain" }} />
+                  <img src={src} alt="" loading="lazy" width={96} height={96} style={{ objectFit: "contain" }} />
                 </AssetTile>
               );
             })}

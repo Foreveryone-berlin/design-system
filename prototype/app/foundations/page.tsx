@@ -788,7 +788,7 @@ export default function TokensPage() {
             const src = `/images/qr-codes/${file}.png`;
             return (
               <AssetTile key={file} src={src} label={label} className="ds-icon-specimen">
-                <img src={src} alt="" width={120} height={120} style={{ objectFit: "contain" }} />
+                <img src={src} alt="" loading="lazy" width={120} height={120} style={{ objectFit: "contain" }} />
               </AssetTile>
             );
           })}

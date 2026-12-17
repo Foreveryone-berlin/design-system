@@ -3,6 +3,8 @@ import { test, expect } from "@playwright/test";
 for (const [path, folder, count, format] of [
   ["/visual-elements", "contact-icons", 7, "SVG"],
   ["/visual-elements", "canva-shapes", 18, "SVG"],
+  ["/visual-elements", "workshop-illustrations", 17, "SVG"],
+  ["/visual-elements", "visual-accents", 25, "SVG"],
   ["/logo", "logo/canva", 6, "PNG"],
   ["/foundations", "qr-codes", 8, "PNG"],
 ] as const) {
@@ -13,7 +15,8 @@ for (const [path, folder, count, format] of [
     await expect(page.getByRole("link", { name: new RegExp(`download as ${format}$`) }).and(links)).toHaveCount(count);
     const mismatches = await links.evaluateAll(items => items.filter(item => {
       const src = item.getAttribute("href");
-      return !src || item.querySelector("img")?.getAttribute("src") !== src ||
+      const preview = item.querySelector("img");
+      return !src || preview?.loading !== "lazy" || preview.getAttribute("src") !== src ||
         item.getAttribute("download") !== src.split("/").pop();
     }).map(item => item.getAttribute("href")));
     expect(mismatches).toEqual([]);
