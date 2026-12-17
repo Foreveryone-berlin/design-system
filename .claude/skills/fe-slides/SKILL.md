@@ -1,6 +1,6 @@
 ---
 name: fe-slides
-description: Build on-brand ForEveryone slide decks: 16:9 frame, title, section, content, quote and closing layouts, colour per slide, type sizes, logo, photos, speaker notes, accessibility and PPTX, PDF or HTML export. Use for any deck, slides, presentation, pitch deck or keynote, in Google Slides, PowerPoint, Keynote, HTML or Claude Design.
+description: "Build on-brand ForEveryone slide decks: 16:9 frame, title, section, content, quote and closing layouts, colour per slide, type sizes, logo, photos, speaker notes, accessibility and PPTX, PDF or HTML export. Use for any deck, slides, presentation, pitch deck or keynote, in Google Slides, PowerPoint, Keynote, HTML or Claude Design."
 metadata:
   foreveryone: ">=1.28.0 <2.0.0"
   requires: "fe-core"

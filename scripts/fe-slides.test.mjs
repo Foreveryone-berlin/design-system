@@ -21,6 +21,7 @@ const all = skill + rules + readFileSync(path.join(dir, 'assets/SOURCES.md'), 'u
 
 /* Triggers: the description names every way members ask for a deck. */
 const description = slides.data.description.toLowerCase();
+check(!/^description: [^"'|>\s].*:\s/m.test(skill), 'quote a description containing a YAML mapping separator');
 const triggers = ['deck', 'slide', 'presentation', 'pitch', 'keynote', 'google slides', 'powerpoint', 'claude design'];
 for (const t of triggers) check(description.includes(t), `description triggers on "${t}"`);
 check(slides.data.requires.join() === 'fe-core', 'requires fe-core only', slides.data.requires.join());

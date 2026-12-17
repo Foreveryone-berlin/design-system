@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix the slide guide so GitHub can display it without a YAML error. ([#402](https://github.com/Foreveryone-berlin/design-system/issues/402))
+
 ## [1.29.0] - 2026-12-17
 
 ### Added
