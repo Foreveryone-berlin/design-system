@@ -602,7 +602,8 @@ summary:focus-visible,
   border-color: var(--color-brand-primary);
   box-shadow: 0 0 0 0.1875rem
     color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
-  outline: none;
+  outline: 0.125rem solid var(--color-brand-primary);
+  outline-offset: 0.0625rem;
 }
 
 .ds-search__results {
@@ -1417,8 +1418,10 @@ summary:focus-visible,
   position: absolute;
   inset-block-start: var(--spacing-3);
   inset-inline-end: var(--spacing-3);
-  padding: 0.25rem var(--spacing-2);
-  border-radius: var(--radius-pill);
+  padding: 0.25rem var(--spacing-3);
+  max-inline-size: calc(100% - var(--spacing-6));
+  line-height: var(--line-height-snug);
+  border-radius: var(--radius-md);
   background: var(--color-white);
   color: var(--color-brand-dark);
   font-size: var(--font-size-xs);
@@ -1891,8 +1894,12 @@ a.ds-btn {
     box-shadow var(--transition-fast);
 }
 
+.ds-input:focus-visible {
+  outline: 0.125rem solid var(--color-brand-secondary);
+  outline-offset: 0.125rem;
+}
+
 .ds-input:focus {
-  outline: none;
   border-color: var(--color-brand-secondary);
   box-shadow: 0 0 0 0.1875rem var(--color-legacy-light-purple);
 }
@@ -2343,7 +2350,7 @@ a.ds-btn {
   color: var(--color-brand-dark);
   background: var(--color-white);
   padding: var(--spacing-1) var(--spacing-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 /* Clear-space interactive demo */
@@ -3296,6 +3303,12 @@ pre.ds-code-block[class*="language-"] code[class*="language-"] {
     scroll-behavior: auto;
   }
 
+  .ds-light-only .fe-hamburger__line,
+  .ds-light-only .fe-header__mobile-nav,
+  .fe-skip-link {
+    transition: none;
+  }
+
   .vt-fade-in,
   .ds-mobile-nav {
     animation: none;
@@ -3313,7 +3326,7 @@ pre.ds-code-block[class*="language-"] code[class*="language-"] {
   gap: var(--spacing-2);
   margin-bottom: var(--spacing-4);
   padding: var(--spacing-1);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-lg);
   background: var(--color-theme-5);
   border: 1px solid var(--color-theme-7);
 }

@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Stop colour role labels turning into ovals. Make search and form focus clearer and honour reduced motion. ([#394](https://github.com/Foreveryone-berlin/design-system/issues/394))
+
 ## [1.28.0] - 2026-12-17
 
 ### Added
