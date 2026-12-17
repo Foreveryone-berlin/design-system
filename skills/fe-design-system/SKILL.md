@@ -37,7 +37,9 @@ node path/to/design-system/bin/fe-ds.mjs skills install
 
 `--target` accepts `claude`, `codex`, `grok`, `cursor`, `agents`, and `dir`. The
 installer copies the payload from the clone and needs no network access. Options
-are in `docs/agent-skills.md`.
+are in `docs/agent-skills.md`. Skills for work inside this repository
+(`fe-token-authoring`, `fe-component-authoring`, `photo-curator`) install only with
+`--include-repo-skills`.
 
 ## Step 2: Read the skill index and load fe-core
 
@@ -116,3 +118,5 @@ means the import path is wrong.
 
 - [Agent skills and installer](https://github.com/Foreveryone-berlin/design-system/blob/main/docs/agent-skills.md)
 - [Brand authority](https://github.com/Foreveryone-berlin/design-system/blob/main/docs/brand-book-references.md)
+- [`llms.txt`](https://github.com/Foreveryone-berlin/design-system/blob/main/llms.txt), [`spec/principles.md`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/principles.md), [`spec/tokens.json`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/tokens.json), [`spec/brand-palette.json`](https://github.com/Foreveryone-berlin/design-system/blob/main/spec/brand-palette.json)
+- [Host integrations](https://github.com/Foreveryone-berlin/design-system/blob/main/integrations/README.md)

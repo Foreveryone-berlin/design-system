@@ -96,9 +96,11 @@ Run from the repository root unless a command changes directories.
 Edit consumer skills only in `skills/`. `npm run skills:build` generates
 `dist/skills/` and `.claude/skills/` for Claude Code. `.agents/skills/` holds
 committed links into `.claude/skills/` for Codex, Grok Build, and Cursor; add one
-for a new skill. Keep `foreveryone`, `requires`, and `docs` under `metadata` as
-strings. Do not hand-edit generated copies or create another Cursor skill
-mirror. [Loading map](docs/agents/README.md).
+for each new top-level entry (Windows: see the loading map). Keep `foreveryone`,
+`requires`, `docs`, and `scope` under `metadata` as strings; `scope: "repo"` keeps
+a skill out of consumer installs. Never run `skills install` in this repo. Do not
+hand-edit generated copies or create another Cursor skill mirror.
+[Loading map](docs/agents/README.md).
 
 Keep shared instructions here and the domain index in `docs/AGENTS.md`.
 `CLAUDE.md` imports this file; native rule files reference its sections.

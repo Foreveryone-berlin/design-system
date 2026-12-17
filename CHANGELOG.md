@@ -4,6 +4,11 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Install skills with the files they name, including the shared CSS and component docs. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
+- Keep repo-only skills out of other projects and remove retired skills on reinstall. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
+
 ## [1.28.0] - 2026-12-17
 
 ### Added
