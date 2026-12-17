@@ -4,20 +4,17 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
-### Fixed
-
-- Stop colour role labels turning into ovals. Make search and form focus clearer and honour reduced motion. ([#394](https://github.com/Foreveryone-berlin/design-system/issues/394))
-- Tell agents the palette has 13 colours and that Blue is never a full background. List the lightbox in the docs index. ([#395](https://github.com/Foreveryone-berlin/design-system/issues/395))
-- Install skills with the files they name, including the shared CSS and component docs. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
-- Keep repo-only skills out of other projects and remove retired skills on reinstall. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
-- Keep the "Link copied" label inside the column on narrow screens.
-- Keep a dark chevron on slider arrow hover and show the grab cursor only when mouse dragging works.
-- Name the current photo, not only its position, when the lightbox changes photo.
-- Add a monospace font token for code samples and outline badges on light colour swatches reliably.
-- Use mobile-first breakpoints and logical spacing so layouts can follow right-to-left text. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
 ### Added
 
-- Add a slides guide for on-brand 16:9 decks with layouts, colours, logo, speaker notes and export checks. ([#396](https://github.com/Foreveryone-berlin/design-system/issues/396))
+- Add a guide for 16:9 slide decks with layouts, logo placement, speaker notes and export checks. ([#396](https://github.com/Foreveryone-berlin/design-system/issues/396))
+
+### Fixed
+
+- Keep colour labels pill-shaped, make keyboard focus clearer and respect reduced motion. ([#394](https://github.com/Foreveryone-berlin/design-system/issues/394))
+- Correct the palette guide to list 13 colours and rule out Blue as a full background. ([#395](https://github.com/Foreveryone-berlin/design-system/issues/395))
+- Install skills with their styles and docs, skip repo-only skills and remove retired ones. ([#397](https://github.com/Foreveryone-berlin/design-system/issues/397))
+- Keep copy confirmations on screen and adapt spacing to right-to-left text. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
+- Keep slider arrows visible on hover and announce each photo by name in the lightbox. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
 
 ## [1.28.0] - 2026-12-17
 
