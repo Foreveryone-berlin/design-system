@@ -8,10 +8,26 @@
   "shared": [
     "_shared/conventions.md"
   ],
+  "assets": [
+    "css/custom-properties.css",
+    "css/utilities.css",
+    "spec/components/README.md",
+    "spec/components/button.md",
+    "spec/components/card.md",
+    "spec/components/dropdown.md",
+    "spec/components/faq.md",
+    "spec/components/footer.md",
+    "spec/components/header.md",
+    "spec/components/input.md",
+    "spec/components/lightbox.md",
+    "spec/components/popup.md",
+    "spec/components/tag-pill.md",
+    "spec/components/testimonial.md"
+  ],
   "skills": [
     {
       "name": "fe-core",
-      "description": "Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed.",
+      "description": "Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed. For slides, decks and presentations also load fe-slides.",
       "path": "fe-core/SKILL.md",
       "foreveryone": ">=1.9.0 <2.0.0",
       "requires": [],
@@ -22,6 +38,7 @@
         "spec/tokens.json"
       ],
       "guide": "Use the shared CSS, approved colours, typography, and brand rules.",
+      "scope": "consumer",
       "files": [
         "SKILL.md",
         "assets/OFL.txt",
@@ -32,7 +49,7 @@
     },
     {
       "name": "fe-design-system",
-      "description": "Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.",
+      "description": "Route ForEveryone UI and visual asset work (slides and decks, covers, banners, OG images) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations. Posters, print and social posts are not covered.",
       "path": "fe-design-system/SKILL.md",
       "foreveryone": ">=1.14.0 <2.0.0",
       "requires": [],
@@ -44,6 +61,7 @@
         "integrations/README.md"
       ],
       "guide": "Find the maintained sources and choose the skill for the task.",
+      "scope": "consumer",
       "files": [
         "SKILL.md"
       ]
@@ -59,6 +77,7 @@
         "docs/visual-styles.md"
       ],
       "guide": "Select photographs for a brief, with ranked shortlists, placements, crops, and consent checks.",
+      "scope": "repo",
       "files": [
         "SKILL.md"
       ]
@@ -78,6 +97,7 @@
         "docs/validation.md"
       ],
       "guide": "Check contrast, keyboard focus, motion, and alternative text.",
+      "scope": "consumer",
       "files": [
         "SKILL.md"
       ]
@@ -97,6 +117,7 @@
         "docs/visual-styles.md"
       ],
       "guide": "Add a public component contract, its CSS, and its states.",
+      "scope": "repo",
       "files": [
         "SKILL.md"
       ]
@@ -115,6 +136,7 @@
         "docs/visual-styles.md"
       ],
       "guide": "Build components from documented markup and state contracts.",
+      "scope": "consumer",
       "files": [
         "SKILL.md"
       ]
@@ -134,6 +156,7 @@
         "integrations/slack/canvas-covers.md"
       ],
       "guide": "Compose a 1600 x 560 cover banner from brand colours, the packaged logo and a new illustration.",
+      "scope": "consumer",
       "files": [
         "SKILL.md",
         "assets/SOURCES.md",
@@ -165,6 +188,7 @@
         "integrations/elementor/og-images.md"
       ],
       "guide": "Create OG and featured images for a specific page.",
+      "scope": "consumer",
       "files": [
         "SKILL.md",
         "assets/SOURCES.md",
@@ -193,8 +217,33 @@
         "docs/agents/redesign-from-this-system.md"
       ],
       "guide": "Map an existing interface onto the design system.",
+      "scope": "consumer",
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "name": "fe-slides",
+      "description": "Build on-brand ForEveryone slide decks: 16:9 frame, title, section, content, quote and closing layouts, colour per slide, type sizes, logo, photos, speaker notes, accessibility and PPTX, PDF or HTML export. Use for any deck, slides, presentation, pitch deck or keynote, in Google Slides, PowerPoint, Keynote, HTML or Claude Design.",
+      "path": "fe-slides/SKILL.md",
+      "foreveryone": ">=1.28.0 <2.0.0",
+      "requires": [
+        "fe-core"
+      ],
+      "docs": [
+        "spec/brand-palette.json",
+        "spec/principles.md",
+        "docs/logo-usage.md",
+        "docs/visual-styles.md"
+      ],
+      "guide": "Build a 16:9 deck with brand layouts, colours, type, logo, notes and an accessible export.",
+      "scope": "consumer",
+      "files": [
+        "SKILL.md",
+        "assets/SOURCES.md",
+        "assets/logo-horizontal-charcoal.png",
+        "assets/logo-horizontal-white.png",
+        "references/deck-rules.md"
       ]
     },
     {
@@ -213,6 +262,7 @@
         "spec/tokens.json"
       ],
       "guide": "Add or change a design token and regenerate the CSS variables.",
+      "scope": "repo",
       "files": [
         "SKILL.md"
       ]
@@ -233,6 +283,7 @@
         "docs/token-naming.md"
       ],
       "guide": "Resolve token names and extend the palette by role.",
+      "scope": "consumer",
       "files": [
         "SKILL.md"
       ]

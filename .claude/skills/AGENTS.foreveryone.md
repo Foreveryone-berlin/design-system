@@ -3,7 +3,7 @@
 This project consumes the [ForEveryone Berlin design system](https://github.com/Foreveryone-berlin/design-system).
 Follow these rules when writing or editing UI.
 
-0. **The brand palette is closed.** Only the eleven `--color-brand-*` colours below are brand
+0. **The brand palette is closed.** Only the thirteen `--color-brand-*` colours below are brand
    colours. Every other colour token (legacy, technical, status, ramp, print) is not brand,
    whatever its name suggests. Never pick a brand colour by name from another token.
 1. **Tokens only.** Never invent hex values or font names. Use CSS custom properties from
@@ -17,8 +17,8 @@ Follow these rules when writing or editing UI.
 3. **Orange is accent only.** `--color-brand-orange` is never text, a button, a link, or
    a background behind text. Orange icons always carry a text label. Structural exceptions:
    QR-code border, white standalone logo icon on orange (no text).
-4. **Blue is flexible, digital only.** `--color-brand-blue` works for backgrounds and
-   primary buttons, always with pure white text. White and Charcoal are never full
+4. **Blue is digital only and never a full background.** `--color-brand-blue` is for shapes,
+   selected headline words and primary buttons, always with pure white text on shapes and buttons. White and Charcoal are never full
    backgrounds; use Warm White.
 5. **Body text is Charcoal on light backgrounds.** Body line-height never below 1.5;
    letter-spacing is 0%. Ordinary H1/H2/H3 sizes are at most 44/32/20px at a
@@ -77,17 +77,15 @@ Machine-readable tokens: `spec/tokens.json` or
 Entry point: <https://raw.githubusercontent.com/Foreveryone-berlin/design-system/main/llms.txt>.
 
 ### Skills
-- `fe-core`: Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed.
-- `fe-design-system`: Route ForEveryone UI and visual asset work (covers, banners, OG images, social, print) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations.
-- `photo-curator`: Review photo collections and select ranked shortlists only in the ForEveryone design-system and foreveryone repositories. Use there for photo selection, placeholder replacement, atmosphere matching, or comparing similar photographs.
+- `fe-core`: Core conventions for consuming the ForEveryone Berlin design system. Use when importing CSS variables, resolving tokens, choosing fe-* classes, or deciding whether a colour or font is allowed. For slides, decks and presentations also load fe-slides.
+- `fe-design-system`: Route ForEveryone UI and visual asset work (slides and decks, covers, banners, OG images) to the design-system sources and the matching skill. Use first for any ForEveryone design task, or to locate brand rules, tokens, components and integrations. Posters, print and social posts are not covered.
 - `fe-a11y`: Accessibility rules for ForEveryone Berlin UI. Use when checking contrast, keyboard focus, skip links, motion preferences, alt text, or WCAG 2.1 AA conformance.
-- `fe-component-authoring`: Author a public fe-* component in this repository. Use when adding a component contract, its CSS, and its states.
 - `fe-components`: Prefer documented fe-* component contracts for ForEveryone Berlin UI. Use when building or restyling buttons, cards, inputs, tags, FAQ, header, footer, or related patterns.
 - `fe-cover-banner`: Create on-brand 1600 x 560 cover banners for channel and document covers, such as Slack canvas covers for roles, hubs, guides and reports. Use when a banner with a title, subtitle, logo, blob and small illustration is requested. Not for OG images or posters.
 - `fe-og-image`: Create on-brand ForEveryone OG images and featured-image artwork. Use for social link previews, WordPress featured images, or reusable image templates with verified copy, brand assets and export quality.
 - `fe-redesign`: Restyle an existing web app to the ForEveryone Berlin design system. Use when replacing ad-hoc colours, fonts, and components with tokens and fe-* contracts from this repo.
-- `fe-token-authoring`: Author ForEveryone design tokens in this repository. Use when adding, changing, or removing a token and regenerating CSS variables.
+- `fe-slides`: Build on-brand ForEveryone slide decks: 16:9 frame, title, section, content, quote and closing layouts, colour per slide, type sizes, logo, photos, speaker notes, accessibility and PPTX, PDF or HTML export. Use for any deck, slides, presentation, pitch deck or keynote, in Google Slides, PowerPoint, Keynote, HTML or Claude Design.
 - `fe-tokens`: Resolve and apply ForEveryone Berlin design tokens. Use when mapping colours, type, spacing, radius, shadow, or motion to CSS variables, or when extending a palette in OKLCH.
 
 Local copies of these skills are in `fe-skills/`.
-Published copies: <https://raw.githubusercontent.com/Foreveryone-berlin/design-system/main/dist/skills/index.json>. Refresh with `node bin/fe-ds.mjs skills install`.
+Published copies: <https://raw.githubusercontent.com/Foreveryone-berlin/design-system/main/dist/skills/index.json>. Refresh with `node path/to/design-system/bin/fe-ds.mjs skills install --target agents`.

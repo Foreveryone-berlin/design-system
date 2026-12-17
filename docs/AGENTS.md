@@ -31,7 +31,7 @@ Paths are repo-relative from project root unless noted.
 |docs/agents:{README.md,agent-contract.md,runtime-policy.md,redesign-from-this-system.md}
 |spec:{brand-palette.json,brand-palette.md,tokens.json,principles.md}
 |tokens:{brand-palette.json (canonical brand palette source),brand.json (generated),colors.json,typography.json,spacing.json,radius.json,shadows.json,motion.json}
-|spec/components:{README.md,button.md,tag-pill.md,card.md,input.md,faq.md,header.md,footer.md,dropdown.md,popup.md,testimonial.md}
+|spec/components:{README.md,button.md,tag-pill.md,card.md,input.md,faq.md,header.md,footer.md,dropdown.md,popup.md,testimonial.md,lightbox.md}
 |spec/patterns:{README.md}
 |docs/decisions:{001-token-format.md}
 |docs/skills:{README.md,token-update.md,release.md}
@@ -45,7 +45,7 @@ Paths are repo-relative from project root unless noted.
 |css:{custom-properties.css,base.css,typography.css,utilities.css}
 |css/integrations:{elementor.css}
 |scripts:{build-css.js,build-css.test.js,build-spec.js,build-skills.mjs,build-skills.test.mjs,pr-and-merge.sh,optimize-run.sh,import-figma-elements.mjs,import-desktop-elements.mjs,svg-normalize.mjs}
-|skills:{_shared/conventions.md,fe-core/SKILL.md,fe-tokens/SKILL.md,fe-token-authoring/SKILL.md,fe-components/SKILL.md,fe-component-authoring/SKILL.md,fe-a11y/SKILL.md,fe-design-system/SKILL.md,fe-redesign/SKILL.md,fe-og-image/SKILL.md,fe-cover-banner/SKILL.md,photo-curator/SKILL.md}
+|skills:{_shared/conventions.md,fe-core/SKILL.md,fe-tokens/SKILL.md,fe-token-authoring/SKILL.md,fe-components/SKILL.md,fe-component-authoring/SKILL.md,fe-a11y/SKILL.md,fe-design-system/SKILL.md,fe-redesign/SKILL.md,fe-og-image/SKILL.md,fe-cover-banner/SKILL.md,fe-slides/SKILL.md,photo-curator/SKILL.md}
 |bin:{fe-ds.mjs}
 |prototype:{README.md,next.config.ts,package.json,tsconfig.json,playwright.config.ts}
 |prototype/app:{layout.tsx,page.tsx,globals.css,manifest.ts,FaqDemo.tsx}
@@ -66,6 +66,8 @@ Use the [shared command table](../AGENTS.md#commands) and
 ---
 
 ## Condensed domain knowledge (read full files when editing)
+
+**Slides:** decks and presentations use `skills/fe-slides/SKILL.md`.
 
 **Covers:** channel and document covers use `skills/fe-cover-banner/SKILL.md`; a format no skill lists is not covered, so ask the graphic-design channel.
 
