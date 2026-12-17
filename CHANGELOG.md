@@ -15,6 +15,9 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 - Name the current photo, not only its position, when the lightbox changes photo.
 - Add a monospace font token for code samples and outline badges on light colour swatches reliably.
 - Use mobile-first breakpoints and logical spacing so layouts can follow right-to-left text. ([#398](https://github.com/Foreveryone-berlin/design-system/issues/398))
+### Added
+
+- Add a slides guide for on-brand 16:9 decks with layouts, colours, logo, speaker notes and export checks. ([#396](https://github.com/Foreveryone-berlin/design-system/issues/396))
 
 ## [1.28.0] - 2026-12-17
 

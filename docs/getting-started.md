@@ -52,4 +52,4 @@ How to load the system from plain CSS, React/Next.js, or a CMS: [integrations/RE
 ## Consumer agent skills
 
 Use `fe-design-system` to find source files or `fe-core` for implementation rules.
-The [skills guide](agent-skills.md) lists all 11 skills and shows how to install them.
+The [skills guide](agent-skills.md) lists all 12 skills and shows how to install them.

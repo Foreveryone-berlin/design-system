@@ -103,7 +103,7 @@ Source: `tokens/brand-palette.json`. Resolved form: [spec/brand-palette.json](sp
 
 Guides for AI agents (`fe-design-system`, `fe-core`, `fe-tokens`, `fe-token-authoring`,
 `fe-components`, `fe-component-authoring`, `fe-a11y`, `fe-redesign`, `fe-og-image`,
-`fe-cover-banner`, `photo-curator`)
+`fe-cover-banner`, `fe-slides`, `photo-curator`)
 under `skills/`, built to
 `dist/skills/`, `.claude/skills/` for Claude Code, and `.agents/skills/` for
 Codex, Grok Build, and Cursor. They package the rules

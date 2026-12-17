@@ -196,7 +196,7 @@ const pages: PageDef[] = [
     route: "/agent-skills",
     title: "Agent skills",
     description:
-      "Installable guides for AI agents: fe-design-system, fe-core, fe-tokens, fe-token-authoring, fe-components, fe-component-authoring, fe-a11y, fe-redesign, fe-og-image, fe-cover-banner, and photo-curator.",
+      "Installable guides for AI agents: fe-design-system, fe-core, fe-tokens, fe-token-authoring, fe-components, fe-component-authoring, fe-a11y, fe-redesign, fe-og-image, fe-cover-banner, fe-slides, and photo-curator.",
     sections: [
       "Choose a skill",
       "Install",

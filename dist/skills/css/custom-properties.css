@@ -170,6 +170,7 @@
   --font-family-accent:  'Young Serif', serif;
   --font-family-body:    'Filson Pro', 'FilsonPro', var(--font-outfit, 'Outfit'), sans-serif;
   --font-family-fallback: var(--font-outfit, 'Outfit'), sans-serif;
+  --font-family-mono:    'Fira Code', 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, 'Cascadia Code', 'Source Code Pro', monospace;
 
   /* ── Typography: Font Weights ────────────────────────────────────────── */
   --font-weight-regular: 400;
