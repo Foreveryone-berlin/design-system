@@ -1691,11 +1691,6 @@
   outline: var(--spacing-1) solid var(--color-focus-visible-accent);
 }
 
-.fe-testimonial-slider--arrows .fe-testimonial-slider__dots {
-  grid-column: 3;
-  grid-row: 2;
-}
-
 .fe-facilitator-gallery {
   container: fe-facilitators / inline-size;
 }
@@ -1753,11 +1748,6 @@
   border-radius: var(--radius-card);
 }
 
-/* If a peek / multi-up variant is ever wanted, add
-   `container: fe-testimonial-slider / inline-size` to .fe-testimonial-slider and
-   `@container fe-testimonial-slider (inline-size >= 48rem) {
-      .fe-testimonial-slider__slide { flex-basis: 50% } }`: mirrors
-   .fe-facts-card. Do not reach for a viewport breakpoint here. */
 .fe-testimonial-slider__track {
   display: flex;
   gap: var(--spacing-6);
@@ -1774,6 +1764,8 @@
      scroller's own inline size, so a narrow host column and a full-width page
      both show exactly one quote: no container query, no breakpoint. */
   flex: 0 0 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   display: flex;
@@ -1783,6 +1775,7 @@
 
 .fe-testimonial-slider__dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--spacing-1);
@@ -1810,7 +1803,6 @@
 
 .fe-testimonial-slider__dots:has(:nth-child(6)) {
   gap: 0;
-  flex-wrap: wrap;
 }
 
 .fe-testimonial-slider__dots:has(:nth-child(6)) .fe-testimonial-slider__dot {
@@ -1818,14 +1810,23 @@
   min-inline-size: var(--spacing-6);
 }
 
-.fe-testimonial-slider--arrows .fe-testimonial-slider__dots:has(:nth-child(9)) {
+/* Keep the controls from widening the slide in narrow columns. */
+.fe-testimonial-slider--arrows .fe-testimonial-slider__dots {
   grid-column: 1 / -1;
   grid-row: 3;
   margin-block-start: 0;
 }
 
-@container (min-width: 20rem) {
-  .fe-testimonial-slider--arrows .fe-testimonial-slider__dots:has(:nth-child(9)) {
+@container (min-width: 17rem) {
+  .fe-testimonial-slider--arrows .fe-testimonial-slider__dots:not(:has(:nth-child(6))) {
+    grid-column: 3;
+    grid-row: 2;
+    margin-block-start: var(--spacing-4);
+  }
+}
+
+@container (min-width: 21rem) {
+  .fe-testimonial-slider--arrows .fe-testimonial-slider__dots {
     grid-column: 3;
     grid-row: 2;
     margin-block-start: var(--spacing-4);

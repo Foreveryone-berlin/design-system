@@ -4,20 +4,22 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
-### Changed
-
-- Apply Brand Book v2 to logos, colour, photo consent and writing examples. Remove the retired venue’s branding.
-- Update the homepage totals to 28 components and 17 patterns, delay the setup link and simplify 95 release notes.
+## [1.28.0] - 2026-12-17
 
 ### Added
 
-- Add Sand and Stone and 81 Canva files: 17 illustrations, 25 accents, 18 shapes, 7 icons, 6 logos and 8 QR codes.
-- Add swipeable slideshows with white arrows on hover, a lightbox, optional captions and nine credited photos.
+- Add Sand and Stone to the palette and offer 81 Canva downloads, including logos, illustrations and QR codes.
+- Add swipeable slideshows and a lightbox with optional captions, keyboard controls and a retry for failed photos.
+
+### Changed
+
+- Apply Brand Book v2 to logo sizes, colour choices, print, photo consent and writing examples. ([#390](https://github.com/Foreveryone-berlin/design-system/pull/390), [#379](https://github.com/Foreveryone-berlin/design-system/issues/379))
+- Update the homepage to show 28 components and 17 patterns. Rewrite 95 release notes in plain English.
 
 ### Fixed
 
-- Keep photos steady as they load, offer a retry if they fail and redirect old testimonial links to Patterns.
-- Improve button contrast, keyboard focus, table navigation and phone layouts. Clarify when buttons use Orange.
+- Keep slides and controls visible on narrow screens with larger text. Restore old testimonial links to Patterns.
+- Improve button contrast, make keyboard focus easier to see and let readers scroll wide tables with the keyboard.
 
 ## [1.27.0] - 2026-12-14
 

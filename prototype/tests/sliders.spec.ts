@@ -118,6 +118,21 @@ test("dragging a preview moves the slideshow without opening it", async ({ page 
   await expect(section.locator("dialog")).not.toBeVisible();
 });
 
+test("slides and controls fit a narrow screen with larger text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/patterns");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
+  const sliders = page.locator(".fe-testimonial-slider");
+  await expect(sliders).toHaveCount(3);
+  for (const slider of await sliders.all()) {
+    await expect.poll(() => slider.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    await slider.locator(".fe-testimonial-slider__arrow--next").click();
+    await expect(slider.locator(".fe-testimonial-slider__dot").nth(1)).toHaveAttribute("aria-current", "true");
+  }
+});
+
 for (const width of [1440, 1024, 768, 390]) {
   for (const specimen of [
     { route: "/components", section: "#slideshow", item: "Slide", count: 9 },
