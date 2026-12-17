@@ -154,10 +154,16 @@ for (const width of [1440, 1024, 768, 390]) {
       await expect(dots).toHaveCount(specimen.count);
       await expect(dots.first()).toHaveAttribute("aria-current", "true");
       if (width === 1440 && specimen.item === "Slide" && await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
-        // Hover keeps the Charcoal chevron on Orange, like .fe-icon-btn:hover.
-        const charcoal = await next.locator("svg").evaluate(el => getComputedStyle(el).stroke);
         await next.hover();
-        await expect(next.locator("svg")).toHaveCSS("stroke", charcoal);
+        const white = await next.evaluate(el => {
+          const sample = document.createElement("span");
+          sample.style.color = "var(--color-white)";
+          el.append(sample);
+          const color = getComputedStyle(sample).color;
+          sample.remove();
+          return color;
+        });
+        await expect(next.locator("svg")).toHaveCSS("stroke", white);
       }
       await previous.click();
       await expect(dots.last()).toHaveAttribute("aria-current", "true");

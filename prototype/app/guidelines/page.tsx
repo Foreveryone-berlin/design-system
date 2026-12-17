@@ -25,7 +25,7 @@ export default function GuidelinesPage() {
           </li>
           <li>
             Use <strong>Orange</strong> for icons, strokes and borders, not for
-            headline text or section backgrounds. Web buttons keep their interaction colours.
+            headline text or section backgrounds. Orange web buttons use white labels and icons.
           </li>
           <li>
             <strong>Navy</strong> is the dark background, with White text. Teal and Blue fills belong on shapes, not full sections.
@@ -90,7 +90,7 @@ export default function GuidelinesPage() {
             <p className="ds-dodont__label">Don&rsquo;t</p>
             <ul>
               <li>Orange headline text or Blue words on Navy.</li>
-              <li>White text on an orange background.</li>
+              <li>White text on orange outside web button states.</li>
               <li>Young Serif or many colours in a title.</li>
             </ul>
           </div>

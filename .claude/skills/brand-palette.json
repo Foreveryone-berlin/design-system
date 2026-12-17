@@ -22,7 +22,7 @@
       ],
       "usage": "Mandatory accent in every layout, printed piece and social post.",
       "restrictions": [
-        "Never for text, links, section backgrounds or resting text buttons. Existing web buttons use dark labels on Orange hover and pressed fills."
+        "Never for text, links, section backgrounds or resting text buttons. Existing web buttons use white labels on Orange hover and pressed fills."
       ],
       "exceptions": [
         "QR-code border",

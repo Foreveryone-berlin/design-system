@@ -1721,7 +1721,7 @@ a.ds-btn {
 }
 
 .ds-btn--primary:hover {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-brand-primary);
 }
 
@@ -1758,7 +1758,7 @@ a.ds-btn {
    mirror the real :hover / focused fills so each state is visible at once;
    disabled is the real attribute. */
 .ds-btn--primary.is-hover {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-brand-primary);
 }
 .ds-btn--secondary.is-hover {
@@ -1772,7 +1772,7 @@ a.ds-btn {
 }
 .ds-btn--primary.is-focus,
 .ds-btn--primary:focus-visible {
-  color: var(--color-black);
+  color: var(--color-white);
   background: var(--color-focus-button);
 }
 .ds-btn--secondary.is-focus,

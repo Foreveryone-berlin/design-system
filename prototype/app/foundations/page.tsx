@@ -20,7 +20,7 @@ const primaryRoles = [
     text: "charcoal",
     tone: "light",
     usage:
-      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with dark labels.",
+      "Use Orange for accents and filled icon buttons. Text buttons can turn Orange on hover or press, with white labels.",
   },
   {
     name: "Lime Green",

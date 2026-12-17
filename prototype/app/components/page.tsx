@@ -137,9 +137,9 @@ export default function ComponentsPage() {
           <code className="ds-code">.fe-icon-btn</code>. Category-style filled
           markers use{" "}
           <code className="ds-code">.fe-icon-btn--filled-brand</code> with a
-          dark symbol on Orange. Social buttons, WhatsApp included, use the plain neutral{" "}
+          white symbol on Orange. Social buttons, WhatsApp included, use the plain neutral{" "}
           <code className="ds-code">.fe-icon-btn</code> with no network colour
-          and darken on hover and press. The play button ships in two sizes
+          and turn orange on hover and press. The play button ships in two sizes
           (<code className="ds-code">.fe-play-btn</code> and{" "}
           <code className="ds-code">--lg</code>) and has hover and pressed
           states. See{" "}
@@ -393,7 +393,7 @@ export default function ComponentsPage() {
         <h3 className="ds-subsection-title">Badges &amp; labels</h3>
         <p className="ds-section-intro">
           The &ldquo;Joy&rdquo; brand badge sits on a Pink ground with a
-          high-contrast Charcoal label (Orange is never behind text).
+          high-contrast Charcoal label.
           Label cards group a key with its value.
         </p>
         <div

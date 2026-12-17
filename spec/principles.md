@@ -19,7 +19,7 @@ Source: ForEveryone Brand Book v2.0 (December 2026). Pages 7 and 20 leave web co
 | Stone `#F0EDE7` | `--color-brand-stone` | Charcoal `#1E1E1E` | 14.27:1 |
 <!-- palette:pairings:end -->
 
-### Never use (fails contrast)
+### Pairings that fail normal text contrast
 
 - Orange background + White text (2.59:1)
 - Lime Green background + White text (1.33:1)
@@ -30,7 +30,7 @@ Source: ForEveryone Brand Book v2.0 (December 2026). Pages 7 and 20 leave web co
 
 - **Orange** (`--color-brand-orange`) is **accent only** and must appear in
   every layout. Use it for icons, shapes, marks and borders, not for body text or section backgrounds.
-  Keep existing web control states with contrasting labels.
+  Existing orange web buttons use white labels and icons. See the [contrast gaps](../docs/a11y-conformance.md).
 - **Warm White, Lavender, Lime Green** are the default backgrounds.
 - Start headings in Charcoal. Use Navy sparingly for a short heading or phrase on a light background. Blue may highlight selected words in a digital headline on Warm White or Lavender, never the whole heading. Do not assign colours by heading level. Use White text on Navy. Teal and Blue fills are for shapes.
 - Keep existing web controls and focus states unchanged.
