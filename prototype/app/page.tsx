@@ -52,10 +52,10 @@ const chapters: { title: string; cards: OverviewCard[] }[] = [
         link: "View components",
       },
       {
-        href: "/patterns",
-        title: "Patterns",
-        desc: "Header, footer, workshop cards, events, and composite layouts that combine tokens and components.",
-        link: "View patterns",
+        href: "/agent-skills",
+        title: "Agent skills",
+        desc: `${stats.find((stat) => stat.href === "/agent-skills")!.value} guides for AI agents, from building accessible components to selecting photos and creating covers.`,
+        link: "View agent skills",
       },
     ],
   },
@@ -67,12 +67,6 @@ const chapters: { title: string; cards: OverviewCard[] }[] = [
         title: "Accessibility",
         desc: "Our commitment, conformance target, what is built in, and how we test for an inclusive experience.",
         link: "View accessibility",
-      },
-      {
-        href: "/agent-skills",
-        title: "Agent skills",
-        desc: `${stats.find((stat) => stat.href === "/agent-skills")!.value} guides for AI agents, from building accessible components to selecting photos and creating covers.`,
-        link: "View agent skills",
       },
       {
         href: "/governance",
