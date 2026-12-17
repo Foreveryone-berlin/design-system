@@ -38,7 +38,7 @@ export default function ShapeExamples({ mode }: { mode: "mask" | "wave" }) {
       {mode === "mask" ? (
         <div className={styles.photoStage}>
           <div className={styles.photo} style={{ maskImage: `url(${source})`, WebkitMaskImage: `url(${source})` }}>
-            <Image src="/images/hero-cafe.jpg" alt="Friends talking over coffee, cropped inside the selected organic mask." width={1090} height={1094} sizes="(max-width: 640px) 100vw, 400px" />
+            <Image src="/images/hero-community.jpg" alt="Friends talking over coffee, cropped inside the selected organic mask." width={1090} height={1094} sizes="(max-width: 640px) 100vw, 400px" />
           </div>
         </div>
       ) : (

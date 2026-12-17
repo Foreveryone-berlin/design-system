@@ -39,9 +39,9 @@ the one to use inside the slider; the card variant is the one to use in the grid
 | `<button>` | `.fe-testimonial-slider__arrow` | `type="button"`, `aria-label`, `aria-controls` targeting the viewport ID |
 
 Use `__arrow--previous` and `__arrow--next` for the two directions. Each has a
-48px target and a Charcoal chevron on a neutral circular button. Hover uses the
-icon-button accent; keyboard focus adds a Gold outline. Arrows wrap between the first and last slides. Dots and native scrolling
-update the same current-slide state. Navigation is hidden for a single slide.
+48px target and a Charcoal chevron on a neutral circular button. Hover shows a
+white chevron on Orange; keyboard focus adds a Gold outline. Arrows wrap between the first and last slides. Dots and native scrolling
+update the same live status with the current position. Navigation is hidden for a single slide.
 
 The prototype's `ContentSlider` also hosts `.fe-person` portraits and names for
 the `.fe-facilitator-gallery` pattern. It shows two, three, or four portraits per
@@ -53,9 +53,9 @@ content in both variants.
 
 | Surface | State | Treatment |
 |---|---|---|
-| Dot | rest | `--color-neutral-400` circle, `--spacing-3` square |
-| Dot | hover | `--color-neutral-500` |
-| Dot | `aria-current="true"` | `--color-accent-icon` fill **and** widened to a `--spacing-6` pill |
+| Dot | rest | `--color-neutral-500` circle, `--spacing-3` square |
+| Dot | hover | `--color-neutral-600` |
+| Dot | `aria-current="true"` | `--color-accent-icon` fill with a `--color-focus-button` outline on a `--spacing-6` pill |
 | Dot | `:focus-visible` | Gold `--color-focus-visible-accent` ring |
 | Viewport | `:focus-visible` | Gold ring at the card radius |
 | Either | `prefers-reduced-motion` | Dot transitions off; viewport `scroll-behavior: auto` |
@@ -94,7 +94,7 @@ alone (WCAG 1.4.1).
   `scrollIntoView` with that option bypass CSS `scroll-behavior` *and* the
   reduced-motion media query, silently breaking the opt-out. Assign `scrollLeft`
   and let CSS decide.
-- **Don't** centre-align a quote of three or more lines (Brand Book v1.0 p.23) —
+- **Don't** centre-align a quote of three or more lines (Brand Book v2.0 p.24):
   use the default card variant.
 - **Don't** add autoplay without a visible pause control, plus pause on hover and
   focus-within (WCAG 2.2.2). The shipped slider is manual for this reason.

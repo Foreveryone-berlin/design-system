@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0" id="Layer_1" x="0px" y="0px" viewBox="0 0 500 166" style="enable-background:new 0 0 500 166;" xml:space="preserve" width="500" height="166">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_00000173875501728216396220000006402802780096050835_);}
+	.st1{fill:#D4E6A8;}
+</style>
+<g>
+	<defs>
+		<rect id="SVGID_1_" y="1.3" width="500" height="165"/>
+	</defs>
+	<clipPath id="SVGID_00000072255610619640061690000001382336131519296141_">
+		<use xlink:href="#SVGID_1_" style="overflow:visible;"/>
+	</clipPath>
+	<g style="clip-path:url(#SVGID_00000072255610619640061690000001382336131519296141_);">
+		<path class="st1" d="M500,166.6V1.4c-11.9,4-22.2,12.6-29.2,23.2c-5.1,7.7-8.6,16.5-15.1,23.1c-13.1,13.6-34.6,14.5-53.2,11.2    c-18.6-3.3-37-9.9-55.8-8.2c-30.9,2.8-55,27-83.3,39.8c-6.7,3-14,5.5-21.3,5c-14-0.9-25-11.8-37.9-17.4    c-41.1-17.9-91,20.3-131.9,2.2c-13.5-6-24.3-17.6-38.6-21c-10.1-2.4-20.7-0.4-31-1.5c-0.9-0.1-1.8-0.2-2.8-0.4v109.2L500,166.6    L500,166.6z"/>
+	</g>
+</g>
+</svg>

@@ -1,34 +1,34 @@
 {
   "color": {
-    "brand-primary": { "$value": "{color.brand.orange}", "$type": "color", "$description": "Brand Orange (palette, #FF7A3A). Accent only (October 2026 palette): must appear in every layout, printed piece, and social post. Never use for text, buttons, or links, and never as a full background behind text. Allowed: filled-icon fills, blob shapes, decorative marks, borders. Sanctioned exceptions: the QR-code border and the white standalone logo icon on Orange with no text." },
-    "brand-secondary": { "$value": "{color.brand.blue}", "$type": "color", "$description": "Brand Blue (palette, #3F00EB). Flexible use for digital surfaces, including backgrounds and primary buttons; text on it is white only. Digital only, never print." },
+    "brand-primary": { "$value": "{color.brand.orange}", "$type": "color", "$description": "Brand Orange (palette, #FF7A3A). Accent only (December 2026 palette): must appear in every layout, printed piece, and social post. Never use for text, resting text buttons or links, and never as a full background behind text. Allowed: filled-icon fills, blob shapes, decorative marks, borders. Sanctioned exceptions: the QR-code border and the white standalone logo icon on Orange with no text." },
+    "brand-secondary": { "$value": "{color.brand.blue}", "$type": "color", "$description": "Brand Blue (palette, #3F00EB). Shapes, selected digital headline words and existing web controls. White text on Blue fills. Digital only, never print." },
     "brand-dark": { "$value": "{color.brand.charcoal}", "$type": "color", "$description": "Charcoal (palette, #1E1E1E). Text and logo only; never a full background." },
     "accent": { "$value": "{color.brand.warm-white}", "$type": "color", "$description": "Warm White (palette, #FDFCF7). Default background for most layouts and documents, and the replacement for white as a full background; text on it is Charcoal only." },
-    "focus-button": { "$value": "{color.orange.600}", "$type": "color", "$description": "Dark orange (#CC622E). Button pressed / focus fill, pending brand-team confirmation that Orange is allowed on button states. Not for links or text backgrounds." },
+    "focus-button": { "$value": "{color.orange.600}", "$type": "color", "$description": "Dark orange (#CC622E). Pressed and focused web button fill. Use dark labels, not white text." },
     "light-purple": { "$value": "{color.legacy.light-purple}", "$type": "color", "$description": "DEPRECATED, NOT A BRAND COLOUR. Old deeper lavender (#D5C5FF) kept for backward compatibility; removal planned for 2.0. Brand Lavender is color.brand.lavender (#E5DCFF). Use color.legacy.light-purple when this exact old value is intended." },
     "soft-lavender": { "$value": "{color.brand.lavender}", "$type": "color", "$description": "Alias of color.brand.lavender (Lavender, #E5DCFF). Prefer the canonical name." },
-    "lavender-official": { "$value": "oklch(0.89 0.067 305.3)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Light lavender (2026 Color Guidelines, #E5D0FF). Decorative accent only, use sparingly. Distinct from Lavender #E5DCFF (color.brand.lavender). Not in the October 2026 palette; pending Brand Book v2.0." },
+    "lavender-official": { "$value": "oklch(0.89 0.067 305.3)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Light lavender (2026 Color Guidelines, #E5D0FF). Decorative accent only, use sparingly. Distinct from Lavender #E5DCFF (color.brand.lavender). Outside the Brand Book v2.0 palette." },
     "light-green": { "$value": "{color.brand.lime}", "$type": "color", "$description": "Alias of color.brand.lime (Lime Green, #D4E6A8). Prefer the canonical name." },
-    "light-orange": { "$value": "{color.orange.150}", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Light orange (#FFD7C4). Decorative tint only; not for buttons, links, or text backgrounds under the October 2026 palette. UI tints behind text use color.brand.pink." },
+    "light-orange": { "$value": "{color.orange.150}", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Light orange (#FFD7C4). Decorative tint only; not for buttons, links, or text backgrounds under the December 2026 palette. UI tints behind text use color.brand.pink." },
     "pink": { "$value": "{color.legacy.pink}", "$type": "color", "$description": "DEPRECATED, NOT A BRAND COLOUR. Old decorative pink (#F39EBC) kept for backward compatibility; removal planned for 2.0. Brand Pink is color.brand.pink (#FADCD2). Use color.legacy.pink when this exact old value is intended." },
     "teal": { "$value": "{color.legacy.teal}", "$type": "color", "$description": "DEPRECATED, NOT A BRAND COLOUR. Old bright cyan (#03C9D3) kept for backward compatibility; removal planned for 2.0. Brand Teal is color.brand.teal (#0F6E6E). Use color.legacy.teal when this exact old value is intended." },
-    "purple": { "$value": "oklch(0.732 0.153 327)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Purple (#DA83DA). Decorative accent. Not in the October 2026 palette; pending Brand Book v2.0." },
+    "purple": { "$value": "oklch(0.732 0.153 327)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Purple (#DA83DA). Decorative accent. Outside the Brand Book v2.0 palette." },
     "very-light-gray": { "$value": "oklch(0.976 0 89.9)", "$type": "color", "$description": "Very Light Gray (#F7F7F7): light section backgrounds." },
     "light-gray": { "$value": "oklch(0.885 0 89.9)", "$type": "color", "$description": "Light Gray (#D9D9D9): borders, dividers." },
 
     "teal-deep": { "$value": "{color.brand.teal}", "$type": "color", "$description": "Alias of color.brand.teal (Teal, #0F6E6E). Prefer the canonical name." },
-    "magenta": { "$value": "oklch(0.54 0.189 359.6)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Magenta (2026 brand board, #BE2A6B). Pair with white text. Not in the October 2026 palette; pending Brand Book v2.0." },
+    "magenta": { "$value": "oklch(0.54 0.189 359.6)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Magenta (2026 brand board, #BE2A6B). Pair with white text. Outside the Brand Book v2.0 palette." },
     "navy": { "$value": "{color.brand.navy}", "$type": "color", "$description": "Alias of color.brand.navy (Navy, #1F3A6E). Prefer the canonical name." },
     "blush": { "$value": "{color.brand.pink}", "$type": "color", "$description": "Alias of color.brand.pink (Pink, #FADCD2). Prefer the canonical name." },
     "yellow": { "$value": "{color.brand.yellow}", "$type": "color", "$description": "Alias of color.brand.yellow (Yellow, #FFD84D). Prefer the canonical name." },
-    "red": { "$value": "oklch(0.552 0.177 29)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Red (2026 brand board, #C43A2E). Pair with white text. Distinct from color.status.error #DC2626. Not in the October 2026 palette; pending Brand Book v2.0." },
-    "warm-grey-light": { "$value": "oklch(0.808 0.026 81.1)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Warm light greige (2026 brand board, #C9BFAE). Borders and muted surfaces. Not in the October 2026 palette; pending Brand Book v2.0." },
-    "warm-grey": { "$value": "oklch(0.665 0.016 84.6)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Mid warm grey (2026 brand board, #989389). Muted text and dividers. Not in the October 2026 palette; pending Brand Book v2.0." },
+    "red": { "$value": "oklch(0.552 0.177 29)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Red (2026 brand board, #C43A2E). Pair with white text. Distinct from color.status.error #DC2626. Outside the Brand Book v2.0 palette." },
+    "warm-grey-light": { "$value": "oklch(0.808 0.026 81.1)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Warm light greige (2026 brand board, #C9BFAE). Borders and muted surfaces. Outside the Brand Book v2.0 palette." },
+    "warm-grey": { "$value": "oklch(0.665 0.016 84.6)", "$type": "color", "$description": "LEGACY, NOT A BRAND COLOUR. Mid warm grey (2026 brand board, #989389). Muted text and dividers. Outside the Brand Book v2.0 palette." },
 
     "background-default": { "$value": "{color.brand.warm-white}", "$type": "color", "$description": "Semantic: default page and section background. Alias of Warm White (#FDFCF7); pair with Charcoal text. Use instead of white for full backgrounds." },
     "background-soft":    { "$value": "{color.brand.lavender}", "$type": "color", "$description": "Semantic: decorative content background (cards, sections). Alias of Lavender (#E5DCFF); pair with Charcoal text." },
     "background-title":   { "$value": "{color.brand.lime}", "$type": "color", "$description": "Semantic: title / key layout background. Alias of Lime Green (#D4E6A8); pair with Charcoal text." },
-    "background-alert":   { "$value": "{color.brand.blue}", "$type": "color", "$description": "Semantic: Blue background (#3F00EB) for announcements and other standout digital surfaces; pair with white text. Digital only." },
+    "background-alert":   { "$value": "{color.brand.blue}", "$type": "color", "$description": "Semantic: Blue background (#3F00EB) for compact alert controls, not page or section backgrounds; pair with white text. Digital only." },
     "accent-icon":        { "$value": "{color.brand.orange}", "$type": "color", "$description": "Semantic: filled-icon fill and decorative marks. Alias of Brand Orange (#FF7A3A); never on buttons, links, or behind text." },
     "accent-border":      { "$value": "{color.brand.orange}", "$type": "color", "$description": "Semantic: decorative border accent. Alias of Brand Orange (#FF7A3A); never on buttons or links, and never as a fill behind text." },
     "focus-ring":         { "$value": "{color.brand.charcoal}", "$type": "color", "$description": "Semantic: Charcoal focus outline (#1E1E1E). ~17:1 on light brand backgrounds. Retained for non-keyboard/opt-out outlines; keyboard :focus-visible uses focus-visible-accent." },
@@ -56,11 +56,11 @@
     },
 
     "print": {
-      "purple-home": { "$value": "oklch(0.519 0.119 291.2)", "$type": "color", "$description": "PRINT ONLY (Brand Book v1.0 p.17, #6A5AA7). Home/desktop-printer substitute for Brand Blue, which does not print well in CMYK. Home CMYK 68/74/0/0. NEVER load or use on web: digital surfaces use brand-secondary (Blue) instead." },
-      "purple-press": { "$value": "oklch(0.488 0.130 295.7)", "$type": "color", "$description": "PRINT ONLY (Brand Book v1.0 p.17, #674DA0). Professional-press substitute for Brand Blue in CMYK. Press CMYK 71/82/0/0. NEVER load or use on web." }
+      "purple-home": { "$value": "oklch(0.519 0.119 291.2)", "$type": "color", "$description": "LEGACY PRINT ONLY (Brand Book v1.0 p.17, #6A5AA7). Home/desktop-printer substitute for Brand Blue, which does not print well in CMYK. Home CMYK 68/74/0/0. NEVER load or use on web: digital surfaces use brand-secondary (Blue) instead." },
+      "purple-press": { "$value": "oklch(0.488 0.130 295.7)", "$type": "color", "$description": "LEGACY PRINT ONLY (Brand Book v1.0 p.17, #674DA0). Professional-press substitute for Brand Blue in CMYK. Press CMYK 71/82/0/0. NEVER load or use on web." }
     },
     "doc": {
-      "grey-light": { "$value": "oklch(0.947 0.009 84.6)", "$type": "color", "$description": "DOCUMENT CHROME ONLY (Brand Book v1.0 p.17, #F0EDE7). Warm grey for the Brand Book's own tables, callout boxes, and reference notes. NOT part of the ForEveryone brand palette; never use in product UI." },
+      "grey-light": { "$value": "{color.brand.stone}", "$type": "color", "$description": "Document table and callout backgrounds. For website backgrounds use color.brand.stone directly." },
       "grey-dark": { "$value": "oklch(0.866 0.011 76.6)", "$type": "color", "$description": "DOCUMENT CHROME ONLY (Brand Book v1.0 p.17, #D7D2CB). Darker warm grey companion to doc.grey-light for document tables/notes. NOT part of the brand palette; never use in product UI." }
     },
 
@@ -84,7 +84,7 @@
       "200": { "$value": "oklch(0.879 0.07 47.4)", "$type": "color", "$description": "Orange 200 (#FFCAB0). Decorative only; not for buttons, links, or text backgrounds." },
       "300": { "$value": "oklch(0.822 0.107 46.2)", "$type": "color", "$description": "Orange 300 (Peach, #FFAF89). Decorative only; not for buttons, links, or text backgrounds." },
       "400": { "$value": "oklch(0.772 0.144 46)", "$type": "color", "$description": "Orange 400 (#FF9561): mid decorative orange." },
-      "500": { "$value": "{color.brand.orange}", "$type": "color", "$description": "Orange 500 (Orange_main, #FF7A3A). Brand Orange. Accent only (October 2026 palette): must appear in every layout, printed piece, and social post. Never use for text, buttons, or links, and never as a full background behind text." },
+      "500": { "$value": "{color.brand.orange}", "$type": "color", "$description": "Orange 500 (Orange_main, #FF7A3A). Brand Orange. Accent only (December 2026 palette): must appear in every layout, printed piece, and social post. Never use for text, resting text buttons or links, and never as a full background behind text." },
       "600": { "$value": "oklch(0.616 0.149 44.3)", "$type": "color", "$description": "Orange 600 (#CC622E). Decorative only; not for buttons, links, or text backgrounds." },
       "700": { "$value": "oklch(0.5 0.119 44)", "$type": "color", "$description": "Orange 700 (#994923): deep accent." },
       "800": { "$value": "oklch(0.379 0.085 45)", "$type": "color", "$description": "Orange 800 (#663117): darkest usable orange." },

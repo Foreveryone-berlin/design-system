@@ -1,7 +1,11 @@
 import dynamic from "next/dynamic";
 import FeIcon from "../_components/FeIcon";
 import TestimonialCard from "../_components/TestimonialCard";
-import TestimonialSlider from "../_components/TestimonialSlider";
+import ContentSlider from "../_components/ContentSlider";
+import PhotoCredit from "../_components/PhotoCredit";
+import Image from "next/image";
+import { photos } from "@/content/slideshow-photos";
+import LightboxDemo from "../_components/LightboxDemo";
 
 export const metadata = {
   title: "Components",
@@ -9,23 +13,6 @@ export const metadata = {
     "Buttons, inputs, cards, tags, and more: interactive UI elements built on the design tokens.",
   alternates: { canonical: "/components" },
 };
-
-// Specimen copy is deliberately placeholder: this documents the slider's
-// layout, motion, and keyboard contract, not live workshop testimonials. Five
-// entries so the dot row matches the reference composition.
-const sliderTestimonials = [
-  { quote: "It was beautiful making connections." },
-  { quote: "I left with clay on my hands and a lighter head." },
-  {
-    quote: "Everyone was welcome, and it showed.",
-    attribution: "Placeholder Name, Participant",
-  },
-  { quote: "Two hours that did not feel like a workshop." },
-  {
-    quote: "I came on my own and did not stay on my own.",
-    attribution: "Placeholder Name, Participant",
-  },
-];
 
 const FaqDemo = dynamic(() => import("../FaqDemo"));
 const Popup = dynamic(() => import("../_components/Popup"));
@@ -79,10 +66,8 @@ export default function ComponentsPage() {
       <section id="button-states" className="ds-section">
         <h3 className="ds-subsection-title">Button states</h3>
         <p className="ds-section-intro">
-          The four pill button variants across Default, Hover, Focused, and
-          Disabled per the style guide. Hover and focused are shown statically
-          here; on real keyboard focus the button shows the same focused fill
-          (no outline). The Focused column is the pressed/selected fill.
+          Compare the four button styles. The Focused column shows the pressed
+          fill. Tab to a button to see its keyboard focus ring.
         </p>
         <div className="ds-state-grid">
           <span aria-hidden="true" />
@@ -151,9 +136,8 @@ export default function ComponentsPage() {
           Neutral circular controls use{" "}
           <code className="ds-code">.fe-icon-btn</code>. Category-style filled
           markers use{" "}
-          <code className="ds-code">.fe-icon-btn--filled-brand</code> (Blue
-          ground, white glyph via <code className="ds-code">currentColor</code>
-          ). Social buttons, WhatsApp included, use the plain neutral{" "}
+          <code className="ds-code">.fe-icon-btn--filled-brand</code> with a
+          dark symbol on Orange. Social buttons, WhatsApp included, use the plain neutral{" "}
           <code className="ds-code">.fe-icon-btn</code> with no network colour
           and darken on hover and press. The play button ships in two sizes
           (<code className="ds-code">.fe-play-btn</code> and{" "}
@@ -199,9 +183,8 @@ export default function ComponentsPage() {
         <h3 className="ds-subsection-title">Icon button states</h3>
         <p className="ds-section-intro">
           The neutral <code className="ds-code">.fe-icon-btn</code> across
-          Default, Hover, Focused, and Disabled per the style guide. Hover and
-          focused are shown statically here; on real keyboard focus the button
-          shows the same focused fill (no gold ring).
+          Default, Hover, Focused and Disabled states. Tab to a button to see
+          its keyboard focus ring.
         </p>
         <div className="ds-state-matrix">
           <span className="ds-state-matrix__label">Default</span>
@@ -511,7 +494,7 @@ export default function ComponentsPage() {
       </section>
 
       <section id="testimonials" className="ds-section">
-        <h3 className="ds-subsection-title">Testimonials</h3>
+        <h3 className="ds-subsection-title">Testimonial</h3>
         <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
           Centered testimonial cards with large orange quote marks and bold
           attribution. Matches the live-site style.
@@ -519,22 +502,27 @@ export default function ComponentsPage() {
         <TestimonialCard />
       </section>
 
-      <section id="testimonial-slider" className="ds-section">
-        <h3 className="ds-subsection-title">Testimonial slider</h3>
-        <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
-          One short quote at a time on a scroll-snap track: swipe, arrow-key, or
-          use the previous/next arrows and dots. Manual only, so it needs no pause control; smooth
-          scrolling turns off under <code>prefers-reduced-motion</code>.
+      <section id="slideshow" className="ds-section">
+        <h3 className="ds-subsection-title">Slideshow</h3>
+        <p className="fe-body">
+          Show one item at a time. Swipe, drag or use the arrows and dots to browse.
+          Slides can hold photos, cards or <a href="/patterns#testimonial-slider">testimonials</a>.
         </p>
-        <TestimonialSlider items={sliderTestimonials} />
-      </section>
-
-      <section id="faq" className="ds-section">
-        <h3 className="ds-subsection-title">FAQ / Accordion</h3>
-        <FaqDemo />
+        <ContentSlider label="Workshop photos" itemLabel="Slide" items={photos.map(({ preview, alt, caption }) => ({
+          id: preview.src, caption,
+          content: <Image src={preview.src} alt={alt} width={preview.width} height={preview.height}
+            style={{ maxWidth: "100%", height: "auto", aspectRatio: "8 / 5", objectFit: "cover", borderRadius: "var(--radius-lg)" }} />,
+        }))} />
       </section>
 
       <h2 className="ds-section-title ds-group-title">Overlays</h2>
+
+      <section id="lightbox" className="ds-section">
+        <h3 className="ds-subsection-title">Lightbox</h3>
+        <p className="fe-body">Select the photo to enlarge it. Escape closes it. See the <a href="/patterns#slideshow-lightbox">slideshow with lightbox</a> for multiple photos.</p>
+        <LightboxDemo />
+        <PhotoCredit />
+      </section>
 
       <section id="popup" className="ds-section">
         <h3 className="ds-subsection-title">Popup</h3>
@@ -544,6 +532,11 @@ export default function ComponentsPage() {
           click outside to close.
         </p>
         <Popup />
+      </section>
+
+      <section id="faq" className="ds-section">
+        <h2 className="ds-section-title">FAQs</h2>
+        <FaqDemo />
       </section>
     </>
   );

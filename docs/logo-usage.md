@@ -1,7 +1,7 @@
 # Logo usage
 
-Source: **ForEveryone Brand Book v1.0 (June 2026)**, p.10–15 (Logo system, variations,
-background combinations, incorrect usage, No. 52 Cafe logos). See
+Source: **ForEveryone Brand Book v2.0 (December 2026)**, pp. 10–14 (Logo system, variations,
+background combinations, incorrect usage). See
 [`docs/brand-book-references.md`](brand-book-references.md) for the authority matrix.
 The repo ships `prototype/public/images/foreveryone-logo.png` (600×110, RGBA) and uses it
 in the prototype sidebar + mobile header. This document records the rules the Brand Book
@@ -11,27 +11,27 @@ sets so any asset additions follow them.
 
 > **X = the height of the large "F" in "For Everyone".**
 
-All clear-space and sizing rules are derived from X, not pixel constants,
-so the logo scales correctly at any size.
+Use X around both wordmarks. For the standalone symbol, use half its height.
 
 ## Variants and when to use each
 
 | Variant | Use |
 |---|---|
 | **Primary (horizontal wordmark)** | Default everywhere headers, footers, navigation, marketing. Safe zone: **1X** clear on all sides. |
-| **Stacked** | Square or narrow horizontal slots where the primary logo would compress. Safe zone: **1X** clear around the entire unit, measured against the width of the main icon. |
-| **Standalone icon** | Only when the wordmark is illegible (favicons, very small UI marks). Safe zone: **1X** clear on all sides. |
+| **Stacked** | Square or narrow horizontal slots where the primary logo would compress. Safe zone: **1X** clear around the entire unit, measured against the capital F. |
+| **Standalone icon** | Only when the wordmark is illegible (favicons, very small UI marks). Safe zone: half the symbol height on all sides. |
 
 ## Minimum sizes
 
-- **Digital:** 32 px tall, measured at the largest character (the "F").
-- **Print:** 8 mm tall.
+- Horizontal: 80 px or 20 mm wide.
+- Stacked: 48 px or 12 mm wide.
+- Standalone symbol: 32 px or 8 mm wide.
 
 Never scale below these sizes; legibility breaks below them.
 
 ## Background combinations (1 background → 1 logo colour)
 
-Brand Book v1.0 p.12: each approved background has exactly one correct logo
+Brand Book v2.0 p.12: each approved background has exactly one correct logo
 colour. There are no exceptions.
 
 | Background | Logo colour | Notes |
@@ -39,7 +39,8 @@ colour. There are no exceptions.
 | Lime Green `#D4E6A8` | Charcoal `#1E1E1E` | Light background |
 | Lavender `#E5DCFF` | Charcoal `#1E1E1E` | Light background. Never use the legacy `#D5C5FF` as a logo background; use Lavender. |
 | Warm White `#FDFCF7` | Charcoal `#1E1E1E` | Light background |
-| Blue `#3F00EB` | White `#FFFFFF` | Pure white, **not** Warm White |
+| Pink `#FADCD2` | Charcoal `#1E1E1E` | Light background |
+| Navy `#1F3A6E` | White `#FFFFFF` | Pure white, **not** Warm White |
 | Orange `#FF7A3A` | White **standalone icon only** | Social profile images + print covers; **no text** on the orange background; never the full wordmark |
 
 These rules apply equally to all three variations: horizontal, stacked, and
@@ -49,11 +50,10 @@ standalone icon.
 
 Never place the logo directly on a photograph; busy backgrounds make it
 illegible. Always place it on a brand-coloured **blob** shape over the photo
-(Brand Book v1.0 p.13):
+(Brand Book v2.0 p.13):
 
-- Only three blob colours: **Lime Green**, **Soft Lavender**, **Warm White**.
-- The blob must extend at least **1X beyond the logo on all sides**, so the
-  full safe zone sits within the blob.
+- Charcoal on Lime Green, Lavender or Pink. White on Navy.
+- Keep the full clear space inside the blob.
 - No Orange blob with the full wordmark. No gradient or pattern fill on the blob.
 - Warm White works best as a secondary layer behind a coloured blob.
 
@@ -62,25 +62,11 @@ illegible. Always place it on a brand-coloured **blob** shape over the photo
 - Never recolour the wordmark to a single tint. Never apply effects (drops,
   outlines, blurs, gradients) to the logo.
 - Never use the older version of the mark with sharp edges; the current mark
-  has rounded forms (Brand Book v1.0 p.14).
-
-## No. 52 Cafe logos
-
-No. 52 Cafe has its own mark (Brand Book v1.0 p.15):
-
-- **Primary:** the `No. 52` wordmark for cafe signage, menus, and social media.
-- **Secondary (compact):** `52` set inside the circular `o`, for small or square
-  formats (favicons, profile pictures). Use the wordmark wherever it fits; use
-  the compact mark only when it does not.
-- **Clear space:** X = **half the height of the `N`** in `No. 52`, on all sides.
-- **Minimum sizes:** primary 32 px / 8 mm; secondary 40 px / 10 mm.
-- **Colour:** Charcoal on light backgrounds (Lime, Soft Lavender, Warm White);
-  White on Blue or photographic overlays. Background-combination and
-  incorrect-usage rules above apply equally.
+  has rounded forms (Brand Book v2.0 p.14).
 
 ## Incorrect usage (do not)
 
-Brand Book v1.0 p.14 — never: stretch/distort, rotate/tilt, change transparency,
+Brand Book v2.0 p.14: never stretch, distort, rotate, tilt, change transparency,
 add shadows/effects, recreate in another typeface, outline, recolour, use below
 minimum size, place the full wordmark on an Orange background, crop the logo,
 use the older sharp-edged version, or place the logo directly on a photograph.

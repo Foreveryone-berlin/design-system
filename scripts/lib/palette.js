@@ -288,6 +288,10 @@ ${detail(primary)}
 
 ${detail(secondary)}
 
+## Neutrals
+
+${detail(spec.colors.filter((c) => c.classification === "neutral"))}
+
 ## Approved background and text pairings
 
 ${pairingsTable(spec)}

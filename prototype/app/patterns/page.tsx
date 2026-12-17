@@ -3,6 +3,8 @@ import dynamic from "next/dynamic";
 import HeaderDemo from "../_components/HeaderDemo";
 import ActivityPatterns from "./ActivityPatterns";
 import styles from "./patterns.module.css";
+import TestimonialSlider from "../_components/TestimonialSlider";
+import LightboxDemo from "../_components/LightboxDemo";
 import FacilitatorSlider from "../_components/FacilitatorSlider";
 import CategoryFilter from "../_components/CategoryFilter";
 import PricingPattern from "./PricingPattern";
@@ -12,6 +14,23 @@ import FeIcon, {
 } from "../_components/FeIcon";
 import { hero as heroCopy } from "@/content/site-copy";
 import SessionChooserPattern from "./SessionChooserPattern";
+
+// Specimen copy is deliberately placeholder: this documents the slider's
+// layout, motion, and keyboard contract, not live workshop testimonials. Five
+// entries so the dot row matches the reference composition.
+const sliderTestimonials = [
+  { quote: "It was beautiful making connections." },
+  { quote: "I left with clay on my hands and a lighter head." },
+  {
+    quote: "Everyone was welcome, and it showed.",
+    attribution: "Placeholder Name, Participant",
+  },
+  { quote: "Two hours that did not feel like a workshop." },
+  {
+    quote: "I came on my own and did not stay on my own.",
+    attribution: "Placeholder Name, Participant",
+  },
+];
 
 export const metadata = {
   title: "Patterns",
@@ -37,36 +56,30 @@ const liveStats = [
 // Specimen copy is deliberately placeholder: these blocks document layout and
 // semantics, not live workshop content. Labels stay real because they define
 // the pattern; values do not.
-const workshopFacts: { label: string; value: string; illoSrc: string }[] = [
+const workshopFacts: { label: string; value: string }[] = [
   {
     label: "Location",
     value: "Placeholder venue, Berlin",
-    illoSrc: "/illustrations/cloud.svg",
   },
   {
     label: "Dates",
     value: "Placeholder date range",
-    illoSrc: "/illustrations/flower.svg",
   },
   {
     label: "Duration",
     value: "Placeholder duration",
-    illoSrc: "/illustrations/sprout.svg",
   },
   {
     label: "Group size",
     value: "Placeholder group size",
-    illoSrc: "/illustrations/smiley.svg",
   },
   {
     label: "Language",
     value: "Placeholder language",
-    illoSrc: "/illustrations/coffee-cup.svg",
   },
   {
     label: "Price",
     value: "From €00 per session",
-    illoSrc: "/illustrations/donation-box.svg",
   },
 ];
 
@@ -284,7 +297,7 @@ export default function PatternsPage() {
           </div>
           <div className="ds-hero-image-wrap">
             <Image
-              src="/images/hero-cafe.jpg"
+              src="/images/hero-community.jpg"
               alt="Five friends sitting around a wooden table talking over coffee."
               width={1090}
               height={1094}
@@ -311,7 +324,7 @@ export default function PatternsPage() {
         <h3 className="ds-subsection-title">Workshop facts card</h3>
         <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
           The &ldquo;Course Details&rdquo; block from a workshop landing page:
-          six label-and-value tiles led by a line illustration, closed by a
+          six facts marked with a tick, closed by a
           booking action. Marked up as a description list, so each value is
           programmatically tied to its label. Values shown are placeholders.
         </p>
@@ -323,7 +336,7 @@ export default function PatternsPage() {
                 key={fact.label}
                 style={
                   {
-                    "--fe-facts-illo": `url(${fact.illoSrc})`,
+                    "--fe-facts-illo": `url(/icons/ui/check-circle.svg)`,
                   } as React.CSSProperties
                 }
               >
@@ -407,6 +420,40 @@ export default function PatternsPage() {
 
       <h2 id="people-proof" className={`ds-section-title ${styles.group}`}>People and proof</h2>
       <p className="ds-intro">Show who is involved and distinguish people, personal profiles, and supporter acknowledgements.</p>
+      <section id="profile-cards" className="ds-section">
+        <h3 className="ds-subsection-title">Profile cards with bio</h3>
+        <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
+          The same person block on a card surface with a short bio, as course
+          pages introduce facilitators. Two columns from tablet up and no
+          further, because a bio needs the wider measure; the bio aligns to the
+          start while the portrait and name stay centred.
+        </p>
+        <ul className="fe-people-grid fe-people-grid--cards">
+          {facilitators.map((person, i) => (
+            <li className="fe-person fe-person--card" key={i}>
+              <span className="fe-person__photo">
+                <img src={person.avatar} alt="" width={112} height={112} />
+              </span>
+              <div>
+                <p className="fe-person__name">{person.name}</p>
+                <p className="fe-person__role">{person.role}</p>
+                <p className="fe-person__bio">{person.bio}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="facilitator-slider" className="ds-section">
+        <h3 className="ds-subsection-title">Facilitator gallery</h3>
+        <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
+          A photo-led gallery with names below circular portraits. Two people
+          per page on mobile, three in a medium column, four in a wide column.
+          Use the arrows, dots, or swipe to browse. Placeholder portraits.
+        </p>
+        <FacilitatorSlider items={teamRoster} />
+      </section>
+
       <section id="team-grid" className="ds-section">
         <h3 className="ds-subsection-title">Team roster grid</h3>
         <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
@@ -433,38 +480,22 @@ export default function PatternsPage() {
         </ul>
       </section>
 
-      <section id="facilitator-slider" className="ds-section">
-        <h3 className="ds-subsection-title">Facilitator gallery</h3>
-        <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
-          A photo-led gallery with names below circular portraits. Two people
-          per page on mobile, three in a medium column, four in a wide column.
-          Use the arrows, dots, or swipe to browse. Placeholder portraits.
+      <section id="testimonial-slider" className="ds-section">
+        <h3 className="ds-subsection-title">Testimonial slideshow</h3>
+        <p className="fe-body">
+          Place one <a href="/components#testimonials">testimonial</a> in each
+          {" "}<a href="/components#slideshow">slide</a>. Readers choose when to move to the next quote.
         </p>
-        <FacilitatorSlider items={teamRoster} />
+        <TestimonialSlider items={sliderTestimonials} />
       </section>
 
-      <section id="profile-cards" className="ds-section">
-        <h3 className="ds-subsection-title">Profile cards with bio</h3>
-        <p className="fe-body" style={{ marginBottom: "var(--spacing-4)" }}>
-          The same person block on a card surface with a short bio, as course
-          pages introduce facilitators. Two columns from tablet up and no
-          further, because a bio needs the wider measure; the bio aligns to the
-          start while the portrait and name stay centred.
+      <section id="slideshow-lightbox" className="ds-section">
+        <h3 className="ds-subsection-title">Slideshow with lightbox</h3>
+        <p className="fe-body">
+          This <a href="/components#slideshow">slideshow</a> adds one action: select a photo to
+          open it in the <a href="/components#lightbox">lightbox</a>. Escape returns to the slide.
         </p>
-        <ul className="fe-people-grid fe-people-grid--cards">
-          {facilitators.map((person, i) => (
-            <li className="fe-person fe-person--card" key={i}>
-              <span className="fe-person__photo">
-                <img src={person.avatar} alt="" width={112} height={112} />
-              </span>
-              <div>
-                <p className="fe-person__name">{person.name}</p>
-                <p className="fe-person__role">{person.role}</p>
-                <p className="fe-person__bio">{person.bio}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <LightboxDemo slideshow />
       </section>
     </>
   );

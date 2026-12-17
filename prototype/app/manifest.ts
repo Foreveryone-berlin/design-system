@@ -11,24 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#F5F5F5",
     theme_color: "#FF7A3A",
     icons: [
-      {
-        src: "https://foreveryone.berlin/wp-content/uploads/2026/09/cropped-foreveryone-favicon-circled-32x32.png",
-        type: "image/png",
-        sizes: "32x32",
-        purpose: "any",
-      },
-      {
-        src: "https://foreveryone.berlin/wp-content/uploads/2026/09/cropped-foreveryone-favicon-circled-192x192.png",
-        type: "image/png",
-        sizes: "192x192",
-        purpose: "any",
-      },
-      {
-        src: "https://foreveryone.berlin/wp-content/uploads/2026/09/cropped-foreveryone-favicon-circled-180x180.png",
-        type: "image/png",
-        sizes: "180x180",
-        purpose: "maskable",
-      },
+      { src: "/favicon.png", type: "image/png", sizes: "512x512", purpose: "any" },
+      { src: "/apple-touch-icon.png", type: "image/png", sizes: "180x180", purpose: "maskable" },
     ],
   };
 }

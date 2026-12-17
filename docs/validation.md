@@ -9,7 +9,7 @@ What is checked in this repository before release or merge.
 | Token build | `node scripts/build-css.js` | Exit 0; `css/custom-properties.css` updated |
 | Token JSON | Parse each `tokens/*.json` with Node | Valid JSON, no parse errors |
 | Linting | Editor/IDE linter on repo files | No errors |
-| Prototype accessibility e2e | With dev server on `:3100`: `cd prototype && PLAYWRIGHT_BASE_URL=http://localhost:3100 npx playwright test tests/a11y.spec.ts tests/interaction-a11y.spec.ts tests/alt.spec.ts --project=chromium` | Exit 0; no serious/critical axe violations; interaction and alt checks pass |
+| Prototype accessibility e2e | With dev server on `:3100`: `cd prototype && PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e -- tests/a11y.spec.ts tests/interaction-a11y.spec.ts tests/alt.spec.ts --project=chromium` | Exit 0; no violations of the selected axe rules, including colour samples and control states. Interaction and alt checks pass. |
 
 CI runs the same accessibility suite on pull requests to `develop` and `main`.
 

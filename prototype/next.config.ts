@@ -1,6 +1,8 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: { root: path.resolve(__dirname, "..") },
   poweredByHeader: false,
   reactStrictMode: true,
   // Repo already ships docs/AGENTS.md; do not let next dev write prototype/AGENTS.md.

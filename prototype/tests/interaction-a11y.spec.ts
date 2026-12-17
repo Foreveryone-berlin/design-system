@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 async function openPage(page: Page, path: string) {
   await page.goto(path);
@@ -17,6 +18,7 @@ test.describe("interactive accessibility", () => {
     await expect(dialog).toBeVisible();
     // aria-modal alone proves nothing; :modal is true only after showModal().
     expect(await dialog.evaluate((el) => el.matches(":modal"))).toBe(true);
+    await expect((await new AxeBuilder({ page }).include("dialog[open]").analyze()).violations).toEqual([]);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -30,6 +32,7 @@ test.describe("interactive accessibility", () => {
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect((await new AxeBuilder({ page }).include("#faq").analyze()).violations).toEqual([]);
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -58,6 +61,7 @@ test.describe("interactive accessibility", () => {
 
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#ds-mobile-nav")).toBeVisible();
+    await expect((await new AxeBuilder({ page }).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
   });
 
   test("on-this-page disclosure works below the rail breakpoint", async ({
@@ -201,7 +205,7 @@ test.describe("interactive accessibility", () => {
     await expect(hero.locator(".ds-headline-underline")).toHaveCSS("mask-image", "none");
     await expect(hero.locator(".ds-headline-underline__mark")).toBeVisible();
     await expect(hero.locator(".ds-stats")).toHaveCSS("animation-name", "none");
-    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(["100", "27", "15", "11"]);
+    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "11"]);
     await expect(hero.locator(".ds-stat-value [aria-hidden]").first()).toBeHidden();
     await expect(hero.locator(".ds-stat-value .ds-visually-hidden").first()).toBeVisible();
   });
@@ -232,18 +236,28 @@ test.describe("interactive accessibility", () => {
     for (const counter of await counters.all()) await expect(counter).toBeHidden();
     for (const label of await labels.all()) await expect(label).toBeHidden();
     await expect(stats).toHaveCSS("animation-delay", "0.65s");
-    await stats.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
-    for (let index = 0; index < 4; index++) {
-      await expect.poll(async () => Number(await counters.nth(index).textContent())).toBeGreaterThan(0);
-      await expect(counters.nth(index)).toBeVisible();
-      await expect(labels.nth(index)).toBeVisible();
-      for (let later = index + 1; later < 4; later++) {
-        await expect(counters.nth(later)).toHaveText("0");
-        await expect(counters.nth(later)).toBeHidden();
-        await expect(labels.nth(later)).toBeHidden();
-      }
-    }
-    await expect(counters).toHaveText(["100", "27", "15", "11"]);
+    // Sample each reveal in the page, before browser round trips can miss the next one.
+    const reveals = await stats.evaluate(element => new Promise<string[]>(resolve => {
+      const snapshots: string[] = [];
+      const observer = new MutationObserver(() => {
+        const state = Array.from(element.querySelectorAll(".ds-stat"), tile => {
+          const value = tile.querySelector<HTMLElement>("[data-counter-visible]")!;
+          const label = tile.querySelector<HTMLElement>(".ds-stat-label")!;
+          const visible = (el: HTMLElement) => getComputedStyle(el).visibility === "visible" && el.offsetWidth > 0;
+          if (visible(value) && visible(label)) return "1";
+          return !visible(value) && !visible(label) && value.textContent === "0" ? "0" : "?";
+        }).join("");
+        snapshots.push(state);
+        if (snapshots.length === 4) {
+          observer.disconnect();
+          resolve(snapshots);
+        }
+      });
+      observer.observe(element, { subtree: true, attributeFilter: ["data-counter-visible"] });
+      element.getAnimations().forEach(animation => animation.finish());
+    }));
+    expect(reveals).toEqual(["1000", "1100", "1110", "1111"]);
+    await expect(counters).toHaveText(["103", "28", "17", "11"]);
     for (const [name, href] of [["Color tokens", "/foundations#colors"], ["Components", "/components"], ["Patterns", "/patterns"], ["Agent skills", "/agent-skills"]]) {
       await expect(stats.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
@@ -255,7 +269,7 @@ test.describe("interactive accessibility", () => {
     const stats = page.locator(".ds-home-hero .ds-stats");
     await page.getByRole("button", { name: "Skip animation" }).click();
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["100", "27", "15", "11"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "11"]);
     for (const label of await stats.locator(".ds-stat-label").all()) {
       await expect(label).toBeVisible();
       await expect(label).toHaveCSS("opacity", "1");
@@ -269,7 +283,7 @@ test.describe("interactive accessibility", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const stats = page.locator(".ds-home-hero .ds-stats");
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["100", "27", "15", "11"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "11"]);
     await expect(page.getByRole("button", { name: "Skip animation", includeHidden: true })).toBeHidden();
     await expect(stats).toHaveCSS("animation-name", "none");
   });
@@ -318,7 +332,7 @@ test.describe("interactive accessibility", () => {
   test("testimonial slider dots move the track and mark the current slide", async ({
     page,
   }) => {
-    await openPage(page, "/components");
+    await openPage(page, "/patterns");
     const dots = page.locator("#testimonial-slider .fe-testimonial-slider__dot");
     await expect(dots).toHaveCount(5);
     await expect(dots.nth(0)).toHaveAttribute("aria-current", "true");
@@ -333,7 +347,7 @@ test.describe("interactive accessibility", () => {
   test("testimonial slider scroll region is keyboard reachable and named", async ({
     page,
   }) => {
-    await openPage(page, "/components");
+    await openPage(page, "/patterns");
     const viewport = page.locator(
       "#testimonial-slider .fe-testimonial-slider__viewport",
     );
