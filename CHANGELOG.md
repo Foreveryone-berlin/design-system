@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Changed
+
+- Credit Ruby as Graphic Designer.
+
 ## [1.29.1] - 2026-12-17
 
 ### Changed
