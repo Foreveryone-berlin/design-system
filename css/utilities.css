@@ -4,6 +4,10 @@
   width: fit-content;
   max-width: 100%;
 }
+/* A marked word inside heading or body text stays on its line. */
+:is(h1, h2, h3, h4, h5, h6, p) .fe-headline-with-underline {
+  display: inline-block;
+}
 .fe-headline-underline {
   display: block;
   /* The SVG's intrinsic width must not widen a short word. */
