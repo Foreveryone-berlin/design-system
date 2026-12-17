@@ -90,7 +90,7 @@ Automated scans are not a complete accessibility assessment. Known gaps, documen
 
 This design system is a community effort. Built with care by the people who make ForEveryone Berlin what it is: a warm, open space where everyone belongs.
 
-With thanks to Rie, Roxana, Marco, Pedram, Angelina, and Didem.
+With thanks to Rie, Roxana, Ruby, Marco, Pedram, Angelina, and Didem.
 
 ## License
 
