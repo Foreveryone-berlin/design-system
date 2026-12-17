@@ -4,6 +4,8 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-17
+
 ### Added
 
 - Add a guide for 16:9 slide decks with layouts, logo placement, speaker notes and export checks. ([#396](https://github.com/Foreveryone-berlin/design-system/issues/396))
