@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Stop iOS Safari from zooming into the footer newsletter field. ([#447](https://github.com/Foreveryone-berlin/design-system/issues/447))
+
 ## [1.31.0] - 2026-12-20
 
 ### Added
