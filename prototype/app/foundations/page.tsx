@@ -588,8 +588,8 @@ export default function TokensPage() {
           }}
         >
           <div>
-            <div className="fe-label">Heading 1 &middot; Bold &middot; Optional Blue word on Warm White, digital only</div>
-            <h2 className="fe-h1">Real <span style={{ color: "var(--color-brand-blue)" }}>Connections</span> Made Easy</h2>
+            <div className="fe-label">Heading 1 &middot; Bold &middot; Charcoal by default</div>
+            <h2 className="fe-h1">Real Connections Made Easy</h2>
           </div>
           <div>
             <div className="fe-label">Heading 2 &middot; Bold &middot; Charcoal by default</div>
