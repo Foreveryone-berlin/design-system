@@ -1237,7 +1237,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
     mask-size: calc(200% + 1.5rem) 100%;
     -webkit-mask-position: 100% center;
     mask-position: 100% center;
-    animation: ds-home-brush 560ms cubic-bezier(0.16, 0.72, 0.24, 1) 400ms both;
+    animation: ds-home-brush 500ms cubic-bezier(0.16, 0.72, 0.24, 1) 300ms both;
   }
 
   @keyframes ds-home-brush {
@@ -1251,20 +1251,22 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
     }
   }
 
-  /* The hero photo is the LCP element: it paints at once instead of fading in. */
+  /* One step every 200ms, in reading order: headline, underline, intro, link,
+     then the stats, which count up once their band has settled.
+     The hero photo is the LCP element: it paints at once instead of fading in. */
   .ds-home-hero .ds-hero-version,
   .ds-home-hero .ds-intro {
     animation: ds-home-follow var(--transition-slow) backwards;
-    animation-delay: 250ms;
+    animation-delay: 200ms;
   }
 
   .ds-home-hero .ds-home-start:not(:focus) {
-    animation: ds-home-follow var(--transition-slow) 1s backwards;
+    animation: ds-home-follow var(--transition-slow) 400ms backwards;
   }
 
   .ds-home-hero .ds-stats {
     animation: ds-home-enter var(--transition-slow) backwards;
-    animation-delay: 650ms;
+    animation-delay: 600ms;
   }
 
   .ds-home-hero .ds-stat-label {
@@ -2126,19 +2128,26 @@ a.ds-btn {
   color: var(--color-brand-dark);
   margin: 0 0 var(--spacing-3);
 }
+/* Narrow: a compact 2 x 2 set with hairline rules, so the numbers support the
+   headline instead of competing with it. The split hero restores the open row. */
 .ds-home-hero .ds-stats {
-  margin-block: var(--spacing-16) var(--spacing-8);
+  gap: var(--spacing-5) var(--spacing-4);
+  margin-block: var(--spacing-10) var(--spacing-8);
   padding: 0;
   background: none;
   border-radius: 0;
+}
+.ds-home-hero .ds-stat {
+  padding-block-start: var(--spacing-3);
+  border-block-start: 1px solid var(--color-theme-7);
 }
 .ds-home-hero .ds-stats:has(+ .ds-stats-reveal) {
   margin-bottom: 0;
 }
 .ds-home-hero .ds-stats-reveal {
   display: block;
-  margin-top: var(--spacing-5);
-  margin-bottom: var(--spacing-8);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
   padding: 0;
   border: 0;
   background: none;
@@ -2155,11 +2164,34 @@ a.ds-btn {
   pointer-events: none;
 }
 .ds-home-hero .ds-stats .ds-stat-value {
-  font-size: calc(var(--font-size-xl) * 2);
+  font-size: calc(var(--font-size-base) * 2);
   font-weight: var(--font-weight-bold);
+  margin-block-end: var(--spacing-1);
 }
 .ds-home-hero .ds-stat-label {
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
+}
+@container ds-content (min-width: 40rem) {
+  .ds-home-hero .ds-stats {
+    gap: var(--spacing-8) var(--spacing-6);
+    margin-block: var(--spacing-16) var(--spacing-8);
+  }
+  .ds-home-hero .ds-stat {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+  .ds-home-hero .ds-stats-reveal {
+    margin-top: var(--spacing-5);
+    margin-bottom: var(--spacing-8);
+  }
+  .ds-home-hero .ds-stats .ds-stat-value {
+    font-size: calc(var(--font-size-xl) * 2);
+    margin-block-end: var(--spacing-3);
+  }
+  .ds-home-hero .ds-stat-label {
+    font-size: var(--font-size-base);
+  }
 }
 .ds-stat-label {
   font-size: var(--font-size-base);
