@@ -11,6 +11,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Changed
 
 - Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
+- Enlarge the home headline on phones. ([#425](https://github.com/Foreveryone-berlin/design-system/issues/425))
 
 ### Fixed
 
