@@ -1,6 +1,6 @@
 {
   "name": "foreveryone-design-system",
-  "version": "1.30.2",
+  "version": "1.31.0",
   "docs": "https://github.com/Foreveryone-berlin/design-system",
   "tokens": "tokens.json",
   "brandPalette": "brand-palette.json",

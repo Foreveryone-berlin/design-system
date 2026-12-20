@@ -4,23 +4,22 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-20
+
 ### Added
 
-- Add previous and next page links at the end of every page. ([#427](https://github.com/Foreveryone-berlin/design-system/issues/427))
+- Add previous and next page links at the end of every page. ([#427](https://github.com/Foreveryone-berlin/design-system/issues/427), [#438](https://github.com/Foreveryone-berlin/design-system/pull/438))
 
 ### Changed
 
-- Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
-- Enlarge the home headline on phones. ([#425](https://github.com/Foreveryone-berlin/design-system/issues/425))
-- Reveal the home hero in reading order and show its stats as a compact grid on phones. ([#430](https://github.com/Foreveryone-berlin/design-system/issues/430))
-- Show the Heading 1 example in Charcoal, so no word in it reads as a link. ([#432](https://github.com/Foreveryone-berlin/design-system/issues/432))
-- Show contact icons closer to the size they appear beside a contact detail. ([#431](https://github.com/Foreveryone-berlin/design-system/issues/431))
+- Refresh the home hero on phones: a larger headline, compact stats and a reveal in reading order. ([#425](https://github.com/Foreveryone-berlin/design-system/issues/425), [#439](https://github.com/Foreveryone-berlin/design-system/pull/439), [#430](https://github.com/Foreveryone-berlin/design-system/issues/430), [#440](https://github.com/Foreveryone-berlin/design-system/pull/440))
+- Make two specimens clearer: the Heading 1 example in Charcoal, contact icons at a smaller size. ([#432](https://github.com/Foreveryone-berlin/design-system/issues/432), [#442](https://github.com/Foreveryone-berlin/design-system/pull/442), [#431](https://github.com/Foreveryone-berlin/design-system/issues/431), [#443](https://github.com/Foreveryone-berlin/design-system/pull/443))
+- Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434), [#435](https://github.com/Foreveryone-berlin/design-system/pull/435))
 
 ### Fixed
 
-- Keep keyboard focus rings whole at section and slider edges, without showing them after a tap or click. ([#426](https://github.com/Foreveryone-berlin/design-system/issues/426))
-- Stop iOS Safari from zooming into the search field and cropping the navigation. ([#433](https://github.com/Foreveryone-berlin/design-system/issues/433))
-- Wrap the button states example on small screens instead of scrolling sideways. ([#429](https://github.com/Foreveryone-berlin/design-system/issues/429))
+- Keep keyboard focus rings whole at section and slider edges, without showing them after a tap or click. ([#426](https://github.com/Foreveryone-berlin/design-system/issues/426), [#436](https://github.com/Foreveryone-berlin/design-system/pull/436))
+- Fit small screens better: the button states example wraps, and iOS Safari no longer zooms into search. ([#429](https://github.com/Foreveryone-berlin/design-system/issues/429), [#441](https://github.com/Foreveryone-berlin/design-system/pull/441), [#433](https://github.com/Foreveryone-berlin/design-system/issues/433), [#437](https://github.com/Foreveryone-berlin/design-system/pull/437))
 
 ## [1.30.2] - 2026-12-17
 
