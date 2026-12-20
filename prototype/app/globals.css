@@ -1139,8 +1139,8 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-theme-2);
   margin: 0 0 var(--spacing-10);
-  /* Scales down on narrow viewports; caps at ~2.75rem on desktop. */
-  font-size: clamp(1.25rem, 0.85rem + 3vw, 2.75rem);
+  /* About 2.1rem on a phone, capped at 2.75rem on desktop. */
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem);
 }
 
 .ds-headline-with-underline {
