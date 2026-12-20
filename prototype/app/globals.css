@@ -605,7 +605,8 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   width: 100%;
   padding: var(--spacing-2) var(--spacing-3);
   font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
+  /* 16px minimum: iOS Safari zooms the page into any smaller text field on focus. */
+  font-size: var(--font-size-base);
   color: var(--color-brand-dark);
   background: var(--color-white);
   border: 1px solid var(--color-theme-7);
