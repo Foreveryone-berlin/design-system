@@ -1,29 +1,33 @@
 # Changelog
 
-Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers can see or do. Group related changes by importance, use plain English and start each bullet with a verb. Keep each release to six bullets and each bullet to 120 visible characters. Link related work inline.
+Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers can see or do. Group related changes by importance, use plain English and start each bullet with a verb. Keep each release to six bullets and each bullet to 120 visible characters. End every bullet with links to its issue and pull request; `npm test` fails a bullet from 1.30.0 on that has neither.
 
 ## [Unreleased]
+
+### Changed
+
+- Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
 
 ## [1.30.2] - 2026-12-17
 
 ### Fixed
 
-- Keep a word marked with the sketched underline on the same line as the rest of its heading.
+- Keep a word marked with the sketched underline on the same line as the rest of its heading. ([#421](https://github.com/Foreveryone-berlin/design-system/issues/421), [#422](https://github.com/Foreveryone-berlin/design-system/pull/422))
 
 ## [1.30.1] - 2026-12-17
 
 ### Fixed
 
-- Restore the space before the orange button contrast note on the accessibility page.
+- Restore the space before the orange button contrast note on the accessibility page. ([#418](https://github.com/Foreveryone-berlin/design-system/pull/418))
 
 ## [1.30.0] - 2026-12-17
 
 ### Changed
 
-- Use white labels and icons on orange buttons and explain their contrast limits on the accessibility page.
-- Show when to use Navy for emphasis or Blue for a digital headline word. Keep Charcoal as the default.
-- Size the sketched underline to the word or heading it marks, with the same proportions on every screen.
-- Credit Ruby as Graphic Designer.
+- Use white labels and icons on orange buttons and explain their contrast limits on the accessibility page. ([#410](https://github.com/Foreveryone-berlin/design-system/issues/410), [#415](https://github.com/Foreveryone-berlin/design-system/pull/415))
+- Show when to use Navy for emphasis or Blue for a digital headline word. Keep Charcoal as the default. ([#409](https://github.com/Foreveryone-berlin/design-system/issues/409), [#414](https://github.com/Foreveryone-berlin/design-system/pull/414))
+- Size the sketched underline to the word or heading it marks, with the same proportions on every screen. ([#408](https://github.com/Foreveryone-berlin/design-system/issues/408), [#413](https://github.com/Foreveryone-berlin/design-system/pull/413))
+- Credit Ruby as Graphic Designer. ([#412](https://github.com/Foreveryone-berlin/design-system/pull/412))
 
 ## [1.29.1] - 2026-12-17
 

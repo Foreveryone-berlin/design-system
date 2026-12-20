@@ -17,6 +17,7 @@ Ship a version from `develop` to `main` and tag it (e.g. v1.0.0).
 1. **Finalize CHANGELOG**
    - Move or copy relevant items from `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD`.
    - Leave `## [Unreleased]` at the top for future changes.
+   - Every bullet ends with links to its issue and pull request. Add the pull request link a bullet still lacks in this commit. `npm test` fails any bullet from 1.30.0 on with neither link.
 
 2. **Commit on `develop`**
    - Use conventional commits, e.g. `chore: release 1.0.0` or `docs: finalize CHANGELOG for 1.0.0`.
