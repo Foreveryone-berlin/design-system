@@ -2583,6 +2583,11 @@ a.ds-btn {
   width: 120px;
   text-align: center;
 }
+/* Contact icons sit beside a line of text, so show them near that size. */
+.ds-icon-specimens--contact .ds-icon-specimen img {
+  width: var(--spacing-12);
+  height: var(--spacing-12);
+}
 /* Filled workshop-icon control: orange ground, white glyph (Brand Book p.24). */
 .ds-icon-chip {
   display: inline-flex;
