@@ -875,6 +875,36 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   color: var(--color-brand-secondary);
 }
 
+/* ---- End of page: previous and next page ---- */
+.ds-page-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-16);
+  padding-block-start: var(--spacing-8);
+  border-block-start: 1px solid var(--color-theme-7);
+}
+
+.ds-page-nav__link {
+  padding: var(--spacing-4) var(--spacing-5);
+}
+
+.ds-page-nav__link--next {
+  grid-column: -2;
+  text-align: end;
+}
+
+.ds-page-nav__direction {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-theme-4);
+  margin-block-end: var(--spacing-1);
+}
+
+.ds-page-nav .ds-overview-card__title {
+  margin: 0;
+}
+
 /* ---- Home: display section headings ----
    The home page has no "On this page" rail, so its sections use larger display
    headings instead of the ruled doc heading. */

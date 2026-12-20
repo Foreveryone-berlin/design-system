@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Added
+
+- Add previous and next page links at the end of every page. ([#427](https://github.com/Foreveryone-berlin/design-system/issues/427))
+
 ### Changed
 
 - Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
