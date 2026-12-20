@@ -8,6 +8,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 - Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
 
+### Fixed
+
+- Keep keyboard focus rings whole at section and slider edges, without showing them after a tap or click. ([#426](https://github.com/Foreveryone-berlin/design-system/issues/426))
+
 ## [1.30.2] - 2026-12-17
 
 ### Fixed

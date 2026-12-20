@@ -26,6 +26,22 @@ summary:focus-visible,
   outline-offset: 0.1875rem;
 }
 
+/* After a tap or click, a ring on focus that script moved (a dialog's close
+   button, or the trigger a closed dialog returns focus to) only distracts.
+   InputModality sets data-input; the first key press shows rings again.
+   Text fields keep their own focus style. */
+html[data-input="pointer"] :focus-visible:not(input, textarea, select),
+html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
+  outline: none;
+}
+
+/* Scroll containers clip on both axes, so links inside them draw their ring
+   just inside their own box. */
+.ds-table-wrap :is(a, button):focus-visible,
+.ds-on-this-page :is(a, summary):focus-visible {
+  outline-offset: -0.125rem;
+}
+
 /* ---- Accessibility: skip to main content ---- */
 /* Visually hidden until focused; jumps keyboard users past the nav.
    Requires the skip anchor + a matching #main-content target in markup. */
@@ -1253,10 +1269,17 @@ summary:focus-visible,
   }
 }
 
+/* Sections clip sideways overflow so a wide specimen cannot widen the page.
+   The inline padding, cancelled by an equal negative margin, gives focus rings
+   on the edge room inside that clip; flow-root keeps margins inside the section. */
 .ds-section {
+  --ds-focus-room: var(--spacing-2);
+  display: flow-root;
   margin-bottom: var(--spacing-16);
+  margin-inline: calc(-1 * var(--ds-focus-room));
+  padding-inline: var(--ds-focus-room);
   min-width: 0;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .ds-intro + .ds-section {
@@ -1267,6 +1290,7 @@ summary:focus-visible,
 /* Patterns page: header demo needs visible overflow so the dropdown menu
    isn't clipped by the section's overflow:hidden. */
 #header-pattern {
+  display: block;
   overflow: visible;
 }
 
@@ -1274,6 +1298,7 @@ summary:focus-visible,
    side, so override the section's overflow clip and add breathing padding. */
 #workshop-card {
   overflow: visible;
+  margin-inline: 0;
   padding: var(--spacing-3) var(--spacing-3) var(--spacing-6);
 }
 
