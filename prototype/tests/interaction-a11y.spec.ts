@@ -215,7 +215,7 @@ test.describe("interactive accessibility", () => {
     await openPage(page, "/");
     const line = page.locator(".ds-home-hero .ds-headline-underline");
     await expect(line).toHaveCSS("animation-name", "ds-home-brush");
-    await expect(line).toHaveCSS("animation-delay", "0.4s");
+    await expect(line).toHaveCSS("animation-delay", "0.3s");
     await expect(line.locator(".ds-headline-underline__mark")).toBeVisible();
   });
 
@@ -235,7 +235,7 @@ test.describe("interactive accessibility", () => {
     await expect(counters).toHaveText(["0", "0", "0", "0"]);
     for (const counter of await counters.all()) await expect(counter).toBeHidden();
     for (const label of await labels.all()) await expect(label).toBeHidden();
-    await expect(stats).toHaveCSS("animation-delay", "0.65s");
+    await expect(stats).toHaveCSS("animation-delay", "0.6s");
     // Sample each reveal in the page, before browser round trips can miss the next one.
     const reveals = await stats.evaluate(element => new Promise<string[]>(resolve => {
       const snapshots: string[] = [];

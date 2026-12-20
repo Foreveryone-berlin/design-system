@@ -12,6 +12,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 - Link every changelog entry and release note to its issue and pull request. ([#434](https://github.com/Foreveryone-berlin/design-system/issues/434))
 - Enlarge the home headline on phones. ([#425](https://github.com/Foreveryone-berlin/design-system/issues/425))
+- Reveal the home hero in reading order and show its stats as a compact grid on phones. ([#430](https://github.com/Foreveryone-berlin/design-system/issues/430))
 
 ### Fixed
 
