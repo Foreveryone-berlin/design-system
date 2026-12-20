@@ -1863,19 +1863,23 @@ a.ds-btn {
   color: var(--color-neutral-500);
 }
 
-/* Wider matrix: one row per component type, one column per state. The header
-   row labels the states; the first cell of each row labels the type. */
+/* Button state matrix. Narrow: each style is a row of labelled buttons that
+   wraps, so nothing scrolls sideways. Wide: one row per style, one column per
+   state, with the state names as column headers. */
 .ds-state-grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   padding: var(--spacing-2);
-  grid-template-columns: auto repeat(4, max-content);
   gap: var(--spacing-4) var(--spacing-5);
-  align-items: center;
-  justify-content: start;
-  overflow-x: auto;
+  align-items: flex-end;
+}
+.ds-state-grid__corner,
+.ds-state-grid__col {
+  display: none;
 }
 .ds-state-grid__col,
-.ds-state-grid__row-label {
+.ds-state-grid__row-label,
+.ds-state-grid__cell-label {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-neutral-500);
@@ -1884,13 +1888,37 @@ a.ds-btn {
   text-align: center;
 }
 .ds-state-grid__row-label {
+  flex-basis: 100%;
+  margin-block-start: var(--spacing-3);
   color: var(--color-theme-2);
   white-space: nowrap;
 }
 .ds-state-grid__cell {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+@container ds-content (min-width: 56rem) {
+  .ds-state-grid {
+    display: grid;
+    grid-template-columns: auto repeat(4, max-content);
+    align-items: center;
+    justify-content: start;
+  }
+  .ds-state-grid__corner,
+  .ds-state-grid__col {
+    display: block;
+  }
+  .ds-state-grid__row-label {
+    margin-block-start: 0;
+  }
+  .ds-state-grid__cell {
+    align-items: center;
+  }
+  .ds-state-grid__cell-label {
+    display: none;
+  }
 }
 /* Match the .ds-btn (orange/outline) rows to the .fe-btn pill size so all
    four rows of the state matrix read at one size. */

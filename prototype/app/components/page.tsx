@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { Fragment } from "react";
 import FeIcon from "../_components/FeIcon";
 import TestimonialCard from "../_components/TestimonialCard";
 import ContentSlider from "../_components/ContentSlider";
@@ -13,6 +14,20 @@ export const metadata = {
     "Buttons, inputs, cards, tags, and more: interactive UI elements built on the design tokens.",
   alternates: { canonical: "/components" },
 };
+
+const BUTTON_STATES = [
+  { state: "", label: "Default" },
+  { state: "is-hover", label: "Hover" },
+  { state: "is-focus", label: "Focused" },
+  { state: "disabled", label: "Disabled" },
+];
+
+const BUTTON_STYLES = [
+  { label: "Primary", className: "fe-btn-primary" },
+  { label: "Secondary", className: "fe-btn-secondary" },
+  { label: "Orange", className: "ds-btn ds-btn--orange" },
+  { label: "Outline", className: "ds-btn ds-btn--outline" },
+];
 
 const FaqDemo = dynamic(() => import("../FaqDemo"));
 const Popup = dynamic(() => import("../_components/Popup"));
@@ -70,62 +85,30 @@ export default function ComponentsPage() {
           fill. Tab to a button to see its keyboard focus ring.
         </p>
         <div className="ds-state-grid">
-          <span aria-hidden="true" />
-          <span className="ds-state-grid__col">Default</span>
-          <span className="ds-state-grid__col">Hover</span>
-          <span className="ds-state-grid__col">Focused</span>
-          <span className="ds-state-grid__col">Disabled</span>
-
-          <span className="ds-state-grid__row-label">Primary</span>
-          {["", "is-hover", "is-focus", "disabled"].map((state) => (
-            <span className="ds-state-grid__cell" key={`p-${state}`}>
-              <button
-                type="button"
-                className={`fe-btn-primary${state && state !== "disabled" ? ` ${state}` : ""}`}
-                disabled={state === "disabled"}
-              >
-                Book workshop
-              </button>
+          <span className="ds-state-grid__corner" aria-hidden="true" />
+          {BUTTON_STATES.map(({ label }) => (
+            <span className="ds-state-grid__col" key={label}>
+              {label}
             </span>
           ))}
-
-          <span className="ds-state-grid__row-label">Secondary</span>
-          {["", "is-hover", "is-focus", "disabled"].map((state) => (
-            <span className="ds-state-grid__cell" key={`s-${state}`}>
-              <button
-                type="button"
-                className={`fe-btn-secondary${state && state !== "disabled" ? ` ${state}` : ""}`}
-                disabled={state === "disabled"}
-              >
-                Book workshop
-              </button>
-            </span>
-          ))}
-
-          <span className="ds-state-grid__row-label">Orange</span>
-          {["", "is-hover", "is-focus", "disabled"].map((state) => (
-            <span className="ds-state-grid__cell" key={`o-${state}`}>
-              <button
-                type="button"
-                className={`ds-btn ds-btn--orange${state && state !== "disabled" ? ` ${state}` : ""}`}
-                disabled={state === "disabled"}
-              >
-                Book workshop
-              </button>
-            </span>
-          ))}
-
-          <span className="ds-state-grid__row-label">Outline</span>
-          {["", "is-hover", "is-focus", "disabled"].map((state) => (
-            <span className="ds-state-grid__cell" key={`ol-${state}`}>
-              <button
-                type="button"
-                className={`ds-btn ds-btn--outline${state && state !== "disabled" ? ` ${state}` : ""}`}
-                disabled={state === "disabled"}
-              >
-                Book workshop
-              </button>
-            </span>
+          {BUTTON_STYLES.map(({ label: style, className }) => (
+            <Fragment key={style}>
+              <span className="ds-state-grid__row-label">{style}</span>
+              {BUTTON_STATES.map(({ state, label }) => (
+                <span className="ds-state-grid__cell" key={`${style}-${label}`}>
+                  <span className="ds-state-grid__cell-label" aria-hidden="true">
+                    {label}
+                  </span>
+                  <button
+                    type="button"
+                    className={`${className}${state && state !== "disabled" ? ` ${state}` : ""}`}
+                    disabled={state === "disabled"}
+                  >
+                    Book workshop
+                  </button>
+                </span>
+              ))}
+            </Fragment>
           ))}
         </div>
       </section>

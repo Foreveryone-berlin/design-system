@@ -47,15 +47,6 @@ for (const route of routes) {
     await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
 
     if (route === "/") await expect(page.locator(".ds-stats")).toHaveAttribute("data-complete", "true");
-    if (route === "/components") {
-      // Axe only measures visible text. Centre the two orange columns on narrow screens.
-      await page.locator("#button-states .ds-state-grid").evaluate(grid => {
-        const hover = grid.querySelector(".fe-btn-primary.is-hover")!.getBoundingClientRect();
-        const focus = grid.querySelector(".fe-btn-primary.is-focus")!.getBoundingClientRect();
-        const bounds = grid.getBoundingClientRect();
-        grid.scrollLeft += (hover.left + focus.right - bounds.left - bounds.right) / 2;
-      });
-    }
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
