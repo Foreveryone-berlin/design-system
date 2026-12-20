@@ -11,6 +11,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Fixed
 
 - Keep keyboard focus rings whole at section and slider edges, without showing them after a tap or click. ([#426](https://github.com/Foreveryone-berlin/design-system/issues/426))
+- Stop iOS Safari from zooming into the search field and cropping the navigation. ([#433](https://github.com/Foreveryone-berlin/design-system/issues/433))
 
 ## [1.30.2] - 2026-12-17
 
