@@ -2027,6 +2027,12 @@
   text-align: center;
 }
 
+/* The ring sits inside the photo, so a slider or card that clips its overflow
+   cannot cut it. The button itself draws no second ring. */
+.fe-lightbox-trigger:focus-visible {
+  outline: none;
+}
+
 .fe-lightbox-trigger:focus-visible img {
   outline: var(--spacing-1) solid var(--color-brand-navy);
   outline-offset: calc(-1 * var(--spacing-1));

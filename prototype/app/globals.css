@@ -26,6 +26,22 @@ summary:focus-visible,
   outline-offset: 0.1875rem;
 }
 
+/* After a tap or click, a ring on focus that script moved (a dialog's close
+   button, or the trigger a closed dialog returns focus to) only distracts.
+   InputModality sets data-input; the first key press shows rings again.
+   Text fields keep their own focus style. */
+html[data-input="pointer"] :focus-visible:not(input, textarea, select),
+html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
+  outline: none;
+}
+
+/* Scroll containers clip on both axes, so links inside them draw their ring
+   just inside their own box. */
+.ds-table-wrap :is(a, button):focus-visible,
+.ds-on-this-page :is(a, summary):focus-visible {
+  outline-offset: -0.125rem;
+}
+
 /* ---- Accessibility: skip to main content ---- */
 /* Visually hidden until focused; jumps keyboard users past the nav.
    Requires the skip anchor + a matching #main-content target in markup. */
@@ -589,7 +605,8 @@ summary:focus-visible,
   width: 100%;
   padding: var(--spacing-2) var(--spacing-3);
   font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
+  /* 16px minimum: iOS Safari zooms the page into any smaller text field on focus. */
+  font-size: var(--font-size-base);
   color: var(--color-brand-dark);
   background: var(--color-white);
   border: 1px solid var(--color-theme-7);
@@ -858,6 +875,36 @@ summary:focus-visible,
   color: var(--color-brand-secondary);
 }
 
+/* ---- End of page: previous and next page ---- */
+.ds-page-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-16);
+  padding-block-start: var(--spacing-8);
+  border-block-start: 1px solid var(--color-theme-7);
+}
+
+.ds-page-nav__link {
+  padding: var(--spacing-4) var(--spacing-5);
+}
+
+.ds-page-nav__link--next {
+  grid-column: -2;
+  text-align: end;
+}
+
+.ds-page-nav__direction {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-theme-4);
+  margin-block-end: var(--spacing-1);
+}
+
+.ds-page-nav .ds-overview-card__title {
+  margin: 0;
+}
+
 /* ---- Home: display section headings ----
    The home page has no "On this page" rail, so its sections use larger display
    headings instead of the ruled doc heading. */
@@ -1092,8 +1139,8 @@ summary:focus-visible,
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-theme-2);
   margin: 0 0 var(--spacing-10);
-  /* Scales down on narrow viewports; caps at ~2.75rem on desktop. */
-  font-size: clamp(1.25rem, 0.85rem + 3vw, 2.75rem);
+  /* About 2.1rem on a phone, capped at 2.75rem on desktop. */
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem);
 }
 
 .ds-headline-with-underline {
@@ -1190,7 +1237,7 @@ summary:focus-visible,
     mask-size: calc(200% + 1.5rem) 100%;
     -webkit-mask-position: 100% center;
     mask-position: 100% center;
-    animation: ds-home-brush 560ms cubic-bezier(0.16, 0.72, 0.24, 1) 400ms both;
+    animation: ds-home-brush 500ms cubic-bezier(0.16, 0.72, 0.24, 1) 300ms both;
   }
 
   @keyframes ds-home-brush {
@@ -1204,20 +1251,22 @@ summary:focus-visible,
     }
   }
 
-  /* The hero photo is the LCP element: it paints at once instead of fading in. */
+  /* One step every 200ms, in reading order: headline, underline, intro, link,
+     then the stats, which count up once their band has settled.
+     The hero photo is the LCP element: it paints at once instead of fading in. */
   .ds-home-hero .ds-hero-version,
   .ds-home-hero .ds-intro {
     animation: ds-home-follow var(--transition-slow) backwards;
-    animation-delay: 250ms;
+    animation-delay: 200ms;
   }
 
   .ds-home-hero .ds-home-start:not(:focus) {
-    animation: ds-home-follow var(--transition-slow) 1s backwards;
+    animation: ds-home-follow var(--transition-slow) 400ms backwards;
   }
 
   .ds-home-hero .ds-stats {
     animation: ds-home-enter var(--transition-slow) backwards;
-    animation-delay: 650ms;
+    animation-delay: 600ms;
   }
 
   .ds-home-hero .ds-stat-label {
@@ -1253,10 +1302,17 @@ summary:focus-visible,
   }
 }
 
+/* Sections clip sideways overflow so a wide specimen cannot widen the page.
+   The inline padding, cancelled by an equal negative margin, gives focus rings
+   on the edge room inside that clip; flow-root keeps margins inside the section. */
 .ds-section {
+  --ds-focus-room: var(--spacing-2);
+  display: flow-root;
   margin-bottom: var(--spacing-16);
+  margin-inline: calc(-1 * var(--ds-focus-room));
+  padding-inline: var(--ds-focus-room);
   min-width: 0;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .ds-intro + .ds-section {
@@ -1267,6 +1323,7 @@ summary:focus-visible,
 /* Patterns page: header demo needs visible overflow so the dropdown menu
    isn't clipped by the section's overflow:hidden. */
 #header-pattern {
+  display: block;
   overflow: visible;
 }
 
@@ -1274,6 +1331,7 @@ summary:focus-visible,
    side, so override the section's overflow clip and add breathing padding. */
 #workshop-card {
   overflow: visible;
+  margin-inline: 0;
   padding: var(--spacing-3) var(--spacing-3) var(--spacing-6);
 }
 
@@ -1805,19 +1863,23 @@ a.ds-btn {
   color: var(--color-neutral-500);
 }
 
-/* Wider matrix: one row per component type, one column per state. The header
-   row labels the states; the first cell of each row labels the type. */
+/* Button state matrix. Narrow: each style is a row of labelled buttons that
+   wraps, so nothing scrolls sideways. Wide: one row per style, one column per
+   state, with the state names as column headers. */
 .ds-state-grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   padding: var(--spacing-2);
-  grid-template-columns: auto repeat(4, max-content);
   gap: var(--spacing-4) var(--spacing-5);
-  align-items: center;
-  justify-content: start;
-  overflow-x: auto;
+  align-items: flex-end;
+}
+.ds-state-grid__corner,
+.ds-state-grid__col {
+  display: none;
 }
 .ds-state-grid__col,
-.ds-state-grid__row-label {
+.ds-state-grid__row-label,
+.ds-state-grid__cell-label {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-neutral-500);
@@ -1826,13 +1888,37 @@ a.ds-btn {
   text-align: center;
 }
 .ds-state-grid__row-label {
+  flex-basis: 100%;
+  margin-block-start: var(--spacing-3);
   color: var(--color-theme-2);
   white-space: nowrap;
 }
 .ds-state-grid__cell {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+@container ds-content (min-width: 56rem) {
+  .ds-state-grid {
+    display: grid;
+    grid-template-columns: auto repeat(4, max-content);
+    align-items: center;
+    justify-content: start;
+  }
+  .ds-state-grid__corner,
+  .ds-state-grid__col {
+    display: block;
+  }
+  .ds-state-grid__row-label {
+    margin-block-start: 0;
+  }
+  .ds-state-grid__cell {
+    align-items: center;
+  }
+  .ds-state-grid__cell-label {
+    display: none;
+  }
 }
 /* Match the .ds-btn (orange/outline) rows to the .fe-btn pill size so all
    four rows of the state matrix read at one size. */
@@ -2070,19 +2156,26 @@ a.ds-btn {
   color: var(--color-brand-dark);
   margin: 0 0 var(--spacing-3);
 }
+/* Narrow: a compact 2 x 2 set with hairline rules, so the numbers support the
+   headline instead of competing with it. The split hero restores the open row. */
 .ds-home-hero .ds-stats {
-  margin-block: var(--spacing-16) var(--spacing-8);
+  gap: var(--spacing-5) var(--spacing-4);
+  margin-block: var(--spacing-10) var(--spacing-8);
   padding: 0;
   background: none;
   border-radius: 0;
+}
+.ds-home-hero .ds-stat {
+  padding-block-start: var(--spacing-3);
+  border-block-start: 1px solid var(--color-theme-7);
 }
 .ds-home-hero .ds-stats:has(+ .ds-stats-reveal) {
   margin-bottom: 0;
 }
 .ds-home-hero .ds-stats-reveal {
   display: block;
-  margin-top: var(--spacing-5);
-  margin-bottom: var(--spacing-8);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
   padding: 0;
   border: 0;
   background: none;
@@ -2099,11 +2192,34 @@ a.ds-btn {
   pointer-events: none;
 }
 .ds-home-hero .ds-stats .ds-stat-value {
-  font-size: calc(var(--font-size-xl) * 2);
+  font-size: calc(var(--font-size-base) * 2);
   font-weight: var(--font-weight-bold);
+  margin-block-end: var(--spacing-1);
 }
 .ds-home-hero .ds-stat-label {
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
+}
+@container ds-content (min-width: 40rem) {
+  .ds-home-hero .ds-stats {
+    gap: var(--spacing-8) var(--spacing-6);
+    margin-block: var(--spacing-16) var(--spacing-8);
+  }
+  .ds-home-hero .ds-stat {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+  .ds-home-hero .ds-stats-reveal {
+    margin-top: var(--spacing-5);
+    margin-bottom: var(--spacing-8);
+  }
+  .ds-home-hero .ds-stats .ds-stat-value {
+    font-size: calc(var(--font-size-xl) * 2);
+    margin-block-end: var(--spacing-3);
+  }
+  .ds-home-hero .ds-stat-label {
+    font-size: var(--font-size-base);
+  }
 }
 .ds-stat-label {
   font-size: var(--font-size-base);
@@ -2466,6 +2582,11 @@ a.ds-btn {
   gap: var(--spacing-2);
   width: 120px;
   text-align: center;
+}
+/* Contact icons sit beside a line of text, so show them near that size. */
+.ds-icon-specimens--contact .ds-icon-specimen img {
+  width: var(--spacing-12);
+  height: var(--spacing-12);
 }
 /* Filled workshop-icon control: orange ground, white glyph (Brand Book p.24). */
 .ds-icon-chip {

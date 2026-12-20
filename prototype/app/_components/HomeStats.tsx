@@ -6,7 +6,10 @@ import { stats } from "@/content/site-copy";
 import StatCounter from "./StatCounter";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const counterDuration = 1200;
+// Each counter starts a short beat after the one before it and runs past it,
+// so the four finish within about two seconds instead of one after another.
+const counterDuration = 900;
+const counterStagger = 250;
 
 function subscribe(callback: () => void) {
   const media = window.matchMedia(reducedMotionQuery);
@@ -49,7 +52,7 @@ export default function HomeStats() {
               <StatCounter
                 value={stat.value}
                 duration={counterDuration}
-                delay={index * counterDuration}
+                delay={index * counterStagger}
                 hideUntilStart
                 complete={complete}
                 onDone={() => markDone(index)}
