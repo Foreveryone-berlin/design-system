@@ -7,6 +7,7 @@ import HeadingAnchors from "./_components/HeadingAnchors";
 import OnThisPage from "./_components/OnThisPage";
 import ViewTransitions from "./_components/ViewTransitions";
 import NavigationHistory from "./_components/NavigationHistory";
+import InputModality from "./_components/InputModality";
 import packageJson from "@/package.json";
 
 const outfit = Outfit({
@@ -84,6 +85,7 @@ export default function RootLayout({
         <a href="#main-content" className="fe-skip-link">
           Skip to content
         </a>
+        <InputModality />
         <ViewTransitions />
         <NavigationHistory />
         <HeadingAnchors />
