@@ -1229,7 +1229,8 @@
 .fe-footer__newsletter .fe-input {
   min-width: 0;
   padding: var(--spacing-2) var(--spacing-3);
-  font-size: var(--font-size-sm);
+  /* 16px minimum: iOS Safari zooms the page into any smaller text field on focus. */
+  font-size: var(--font-size-base);
 }
 .fe-footer__newsletter .fe-btn-primary {
   align-self: flex-start;
