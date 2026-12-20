@@ -14,6 +14,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 - Enlarge the home headline on phones. ([#425](https://github.com/Foreveryone-berlin/design-system/issues/425))
 - Reveal the home hero in reading order and show its stats as a compact grid on phones. ([#430](https://github.com/Foreveryone-berlin/design-system/issues/430))
 - Show the Heading 1 example in Charcoal, so no word in it reads as a link. ([#432](https://github.com/Foreveryone-berlin/design-system/issues/432))
+- Show contact icons closer to the size they appear beside a contact detail. ([#431](https://github.com/Foreveryone-berlin/design-system/issues/431))
 
 ### Fixed
 

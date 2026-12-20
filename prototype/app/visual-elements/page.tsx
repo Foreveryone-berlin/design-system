@@ -383,7 +383,7 @@ export default function VisualElementsPage() {
         <section key={folder} id={folder} className="ds-section">
           <h2 className="ds-section-title">{title}</h2>
           <p className="fe-body">{guidance}</p>
-          <div className="ds-icon-specimens">
+          <div className={`ds-icon-specimens${folder === "contact-icons" ? " ds-icon-specimens--contact" : ""}`}>
             {files.map(file => {
               const src = `/illustrations/${folder}/${file}`;
               const label = file.replace(/^(Flat|Doodle)_/, "").replace(/\.svg$/, "").replaceAll("_", " ");
