@@ -7,6 +7,9 @@ test("lightbox opens the selected slide, wraps and returns focus", async ({ page
   const previews = page.locator("#slideshow-lightbox .fe-lightbox-trigger");
   await page.locator("#slideshow-lightbox").getByRole("button", { name: "Next slide" }).click();
   const opener = previews.nth(1);
+  // The slideshow sits above the page navigation; bring the whole photo into the window.
+  // Scroll the window only: scrollIntoView would also move the slider itself.
+  await opener.evaluate(element => window.scrollBy(0, element.getBoundingClientRect().top - 80));
   await expect(opener).toBeInViewport({ ratio: 0.95 });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: "Workshop and event photos" });
