@@ -57,8 +57,8 @@ Applies when editing files under `css/**/*.css`.
 - No `!important` unless overriding a host platform's inline styles (comment why)
 - Use logical properties where possible: `margin-inline`, `padding-block`, etc.
 - Mobile-first. All breakpoints use min-width.
-- Lengths are rem at the 16px root, borders and media queries included; no px in browser CSS. px stays only in print, fixed-size artwork canvases (slides, covers, OG images) and image `width`, `height` and `sizes` attributes
-- Breakpoints in the shared layer: 40rem, 48rem, 64rem (640, 768, 1024px). Use a container query where a component must respond to its own column rather than the viewport
+- Lengths are rem at the 16px root, borders included; no px in browser CSS except media query breakpoints. px stays only in print, fixed-size artwork canvases (slides, covers, OG images) and image `width`, `height` and `sizes` attributes
+- Breakpoints in the shared layer: 640px, 768px, 1024px, written in px. Use a container query where a component must respond to its own column rather than the viewport
 
 ## Design tokens
 

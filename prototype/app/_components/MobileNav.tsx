@@ -7,7 +7,7 @@ import { navGroups, overviewLink } from "./nav-sections";
 import Search from "./Search";
 import FeIcon from "./FeIcon";
 
-const MOBILE_QUERY = "(max-width: 47.99rem)";
+const MOBILE_QUERY = "(max-width: 767.98px)";
 
 export default function MobileNav() {
   const pathname = usePathname();
