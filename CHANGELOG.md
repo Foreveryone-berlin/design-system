@@ -8,6 +8,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 - Keep slideshow arrows and dots on one row on phones, showing up to five dots around the current slide. ([#451](https://github.com/Foreveryone-berlin/design-system/issues/451), [#452](https://github.com/Foreveryone-berlin/design-system/pull/452))
 - Fit the lightbox to each photo, so landscape photos no longer open with wide top and bottom margins. ([#453](https://github.com/Foreveryone-berlin/design-system/issues/453), [#454](https://github.com/Foreveryone-berlin/design-system/pull/454))
+- Stop lightbox and slideshow arrows staying orange after a tap on touch screens. ([#455](https://github.com/Foreveryone-berlin/design-system/issues/455), [#456](https://github.com/Foreveryone-berlin/design-system/pull/456))
 ## [1.31.1] - 2026-12-20
 
 ### Fixed
