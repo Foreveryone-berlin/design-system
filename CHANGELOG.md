@@ -10,6 +10,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 - Fit the lightbox to each photo, so landscape photos no longer open with wide top and bottom margins. ([#453](https://github.com/Foreveryone-berlin/design-system/issues/453), [#454](https://github.com/Foreveryone-berlin/design-system/pull/454))
 - Stop lightbox and slideshow arrows staying orange after a tap on touch screens. ([#455](https://github.com/Foreveryone-berlin/design-system/issues/455), [#456](https://github.com/Foreveryone-berlin/design-system/pull/456))
 - Open the previous or next page at its very top, not below the page title. ([#457](https://github.com/Foreveryone-berlin/design-system/issues/457), [#458](https://github.com/Foreveryone-berlin/design-system/pull/458))
+- Fit the decorative accent marks tables on a phone without sideways scrolling. ([#459](https://github.com/Foreveryone-berlin/design-system/issues/459), [#460](https://github.com/Foreveryone-berlin/design-system/pull/460))
 ## [1.31.1] - 2026-12-20
 
 ### Fixed

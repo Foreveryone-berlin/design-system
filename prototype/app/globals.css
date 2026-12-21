@@ -2754,13 +2754,18 @@ a.ds-btn {
 .ds-glyph-table--marks {
   max-width: 58ch;
 }
+/* Phones get a narrower specimen box, so Name and File fit beside it without
+   a sideways scroll; the 12rem box returns from 40rem. */
+.ds-glyph-table--marks :is(th, td) {
+  padding-inline: var(--spacing-3);
+}
 .ds-glyph-table--marks .ds-glyph-table__mark {
-  width: 12rem;
+  width: 6rem;
 }
 .ds-glyph-table__accent {
   display: block;
-  width: 11rem;
-  height: 3.5rem;
+  width: 5.5rem;
+  height: 2.5rem;
   background-color: var(--color-brand-primary);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -2772,8 +2777,24 @@ a.ds-btn {
 /* The two underline strokes already run the full width of the cell, so the
    larger specimen box would only stretch them. They keep the original size. */
 .ds-glyph-table__accent--underline {
-  width: 8rem;
-  height: 2.25rem;
+  width: 5.5rem;
+  height: 1.5rem;
+}
+@media (min-width: 40rem) {
+  .ds-glyph-table--marks :is(th, td) {
+    padding-inline: var(--spacing-4);
+  }
+  .ds-glyph-table--marks .ds-glyph-table__mark {
+    width: 12rem;
+  }
+  .ds-glyph-table__accent {
+    width: 11rem;
+    height: 3.5rem;
+  }
+  .ds-glyph-table__accent--underline {
+    width: 8rem;
+    height: 2.25rem;
+  }
 }
 
 /* Blob specimens — the seven organic Soft Lavender shapes (Brand Book v1.0
