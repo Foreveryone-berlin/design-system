@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep a lone Previous or Next link at half width instead of stretching across the page. ([#461](https://github.com/Foreveryone-berlin/design-system/issues/461), [#470](https://github.com/Foreveryone-berlin/design-system/pull/470))
+
 ## [1.32.0] - 2026-12-21
 
 ### Added
