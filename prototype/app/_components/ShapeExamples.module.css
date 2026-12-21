@@ -21,7 +21,7 @@
 .content span { font-size: var(--font-size-sm); }
 .after { background: var(--color-background-soft); }
 
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .example { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
 }
 

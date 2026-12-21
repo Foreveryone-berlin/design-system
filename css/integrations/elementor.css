@@ -17,7 +17,7 @@
   padding-inline: var(--section-padding-x-mobile);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .elementor-section {
     padding-block: var(--section-padding-y-desktop);
     padding-inline: var(--section-padding-x-desktop);
