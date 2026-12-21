@@ -4,6 +4,23 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-21
+
+### Added
+
+- Add a Next link at the end of the home page, so readers can move on without scrolling back up. ([#461](https://github.com/Foreveryone-berlin/design-system/issues/461), [#462](https://github.com/Foreveryone-berlin/design-system/pull/462))
+
+### Changed
+
+- Size every browser length in rem, so borders, corners, shadows and breakpoints follow the text size. ([#466](https://github.com/Foreveryone-berlin/design-system/issues/466), [#467](https://github.com/Foreveryone-berlin/design-system/pull/467))
+
+### Fixed
+
+- Keep slideshow arrows and dots on one row on phones. ([#451](https://github.com/Foreveryone-berlin/design-system/issues/451), [#452](https://github.com/Foreveryone-berlin/design-system/pull/452))
+- Fit the lightbox to each photo and stop its arrows staying orange after a tap. ([#453](https://github.com/Foreveryone-berlin/design-system/issues/453), [#454](https://github.com/Foreveryone-berlin/design-system/pull/454), [#455](https://github.com/Foreveryone-berlin/design-system/issues/455), [#456](https://github.com/Foreveryone-berlin/design-system/pull/456))
+- Open the previous or next page at its very top, not below the page title. ([#457](https://github.com/Foreveryone-berlin/design-system/issues/457), [#458](https://github.com/Foreveryone-berlin/design-system/pull/458))
+- Fit the decorative accent marks tables on a phone without sideways scrolling. ([#459](https://github.com/Foreveryone-berlin/design-system/issues/459), [#460](https://github.com/Foreveryone-berlin/design-system/pull/460))
+
 ## [1.31.1] - 2026-12-20
 
 ### Fixed

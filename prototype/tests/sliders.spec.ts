@@ -18,11 +18,14 @@ test("lightbox opens the selected slide, wraps and returns focus", async ({ page
   await expect(dialog.locator(".fe-lightbox__caption")).toContainText("yoga");
   await expect(dialog.getByRole("img")).toHaveAttribute("alt", (await opener.locator("img").getAttribute("alt"))!);
   await dialog.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
-  const next = dialog.getByRole("button", { name: "Next photo" });
-  const position = await next.boundingBox();
   await page.keyboard.press("ArrowLeft");
   await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
-  expect(await next.boundingBox()).toEqual(position);
+  // The frame fits the current photo: no letterbox margins as photos change shape.
+  await expect.poll(() => dialog.evaluate(element => {
+    const frame = element.querySelector(".fe-lightbox__frame")!.getBoundingClientRect();
+    const photo = element.querySelector(".fe-lightbox__photo")!.getBoundingClientRect();
+    return Math.abs(frame.width - photo.width) < 2 && Math.abs(frame.height - photo.height) < 2;
+  })).toBe(true);
   await dialog.getByRole("button", { name: "Previous photo" }).click();
   await expect(dialog.getByRole("status")).toHaveText(/^9 of 9: \S/);
   await page.keyboard.press("ArrowRight");

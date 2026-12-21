@@ -109,7 +109,7 @@ Prototype IA split:
 ### Social / neutral icon buttons
 
 - **Role:** Footer/social and “quiet” actions.
-- **CSS:** Base class `.fe-icon-btn`: neutral surface, orange on **hover**. `.fe-icon-btn--filled-brand` is the always-on orange variant.
+- **CSS:** Base class `.fe-icon-btn`: neutral surface, orange on **hover** (devices that can hover only, so a tap never leaves it orange). `.fe-icon-btn--filled-brand` is the always-on orange variant.
 
 ## Graphic shapes: blobs vs waves
 

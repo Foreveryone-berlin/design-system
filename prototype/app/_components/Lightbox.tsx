@@ -28,6 +28,7 @@ export default function Lightbox({ photos, label, children }: {
   const close = useRef<HTMLButtonElement>(null);
   const [previous, setPrevious] = useState<number | null>(null);
   const loading = useRef<HTMLImageElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const ratios = photos.map(photo => photo.width / photo.height);
   const current = index ?? pending ?? failed ?? 0;
   useEffect(() => {
@@ -48,6 +49,23 @@ export default function Lightbox({ photos, label, children }: {
     });
     return () => { active = false; };
   }, [pending, index]);
+
+  // The dialog width is the photo height times its ratio, so it needs the real
+  // height of the caption bar: a caption that wraps would otherwise letterbox the photo.
+  useEffect(() => {
+    const element = bar.current;
+    const box = dialog.current;
+    if (!element || !box) return;
+    const observer = new ResizeObserver(() => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const content = getComputedStyle(element.parentElement!);
+      const chrome = element.offsetHeight + parseFloat(content.rowGap) +
+        parseFloat(content.paddingBlockStart) + parseFloat(content.paddingBlockEnd);
+      box.style.setProperty("--lightbox-chrome", `${chrome / rem}rem`);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   function move(step: number) {
     if (photos.length < 2) return;
@@ -76,7 +94,7 @@ export default function Lightbox({ photos, label, children }: {
       ),
     })))}
     <dialog ref={dialog} className="fe-popup fe-lightbox" aria-modal="true" aria-label={label}
-      style={{ "--photo-ratio": Math.max(...ratios), "--frame-ratio": Math.min(...ratios) } as CSSProperties}
+      style={{ "--photo-ratio": ratios[current] } as CSSProperties}
       onPointerDown={event => { outside.current = event.target === event.currentTarget; }}
       onClick={event => {
         if (outside.current && event.target === event.currentTarget) event.currentTarget.close();
@@ -115,7 +133,7 @@ export default function Lightbox({ photos, label, children }: {
               aria-disabled={pending !== null} onClick={() => setPending(failed)}>Try again</button>
           </div>}
         </div>
-        {(photos.length > 1 || photos[0]?.caption) && <div className="fe-lightbox__bar">
+        {(photos.length > 1 || photos[0]?.caption) && <div ref={bar} className="fe-lightbox__bar">
           {photos.length > 1 && <>
           <button type="button" className="fe-icon-btn" aria-label="Previous photo" onClick={() => move(-1)}>
             <FeIcon set="ui" name="chevron-down" size="md" />

@@ -209,7 +209,7 @@ ${spacingCss}
   --transition-slow: ${getTokenValue(tokens, "motion.transition.slow")};
 
   /* ── Layout ──────────────────────────────────────────────────────────── */
-  --container-max-width: 1280px;
+  --container-max-width: 80rem;
   --section-padding-y-desktop: var(--spacing-20);  /* 80px */
   --section-padding-y-mobile:  var(--spacing-12);  /* 48px */
   --section-padding-x-desktop: var(--spacing-8);

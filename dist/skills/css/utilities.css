@@ -30,7 +30,7 @@
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-normal);
-  border: 2px solid transparent;
+  border: 0.125rem solid transparent;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
@@ -72,7 +72,7 @@
   font-family: var(--font-family-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
-  border: 2px solid var(--color-brand-secondary);
+  border: 0.125rem solid var(--color-brand-secondary);
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
@@ -112,7 +112,7 @@
   height: 2.5rem;
   padding: 0;
   background-color: var(--color-white);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-circle);
   color: var(--color-brand-dark);
   cursor: pointer;
@@ -121,11 +121,19 @@
     border-color var(--transition-fast),
     color var(--transition-fast);
 }
-.fe-icon-btn:hover,
 .fe-icon-btn.is-hover {
   background-color: var(--color-accent-icon);
   border-color: var(--color-accent-icon);
   color: var(--color-white);
+}
+/* Touch browsers keep :hover after a tap, which left a tapped arrow orange;
+   only devices that can really hover get the hover colour. */
+@media (hover: hover) {
+  .fe-icon-btn:hover {
+    background-color: var(--color-accent-icon);
+    border-color: var(--color-accent-icon);
+    color: var(--color-white);
+  }
 }
 .fe-icon-btn:active,
 .fe-icon-btn:focus-visible,
@@ -181,7 +189,7 @@
   height: 2.5rem;
   padding: 0;
   background-color: var(--color-accent-icon);
-  border: 2px solid var(--color-accent-icon);
+  border: 0.125rem solid var(--color-accent-icon);
   border-radius: var(--radius-circle);
   color: var(--color-white);
   cursor: pointer;
@@ -309,7 +317,7 @@
     background-color var(--transition-fast),
     color var(--transition-fast);
   cursor: pointer;
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
 }
 .fe-tag-pill:hover {
   background-color: var(--color-blush);
@@ -380,7 +388,7 @@
 /* Workshop Card */
 .fe-card {
   background: var(--color-white);
-  border: 1px solid var(--color-light-gray);
+  border: 0.0625rem solid var(--color-light-gray);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   overflow: visible;
@@ -412,7 +420,7 @@
   padding: var(--spacing-1) var(--spacing-3);
   background-color: var(--color-background-default);
   color: var(--color-brand-dark);
-  border: 2px solid var(--color-accent-border);
+  border: 0.125rem solid var(--color-accent-border);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   border-radius: var(--radius-pill);
@@ -458,7 +466,7 @@
   flex-wrap: wrap;
   margin-top: var(--spacing-4);
   padding-top: var(--spacing-4);
-  border-top: 1px solid var(--color-theme-7);
+  border-top: 0.0625rem solid var(--color-theme-7);
 }
 .fe-card-price__amount {
   flex: 0 0 auto;
@@ -538,7 +546,7 @@
   line-height: var(--line-height-normal);
   color: var(--color-theme-2);
   background: var(--color-white);
-  border: 1px solid var(--color-light-gray);
+  border: 0.0625rem solid var(--color-light-gray);
   border-radius: var(--radius-md);
   transition:
     border-color var(--transition-fast),
@@ -637,7 +645,7 @@
   padding-block: var(--section-padding-y-mobile);
   padding-inline: var(--section-padding-x-mobile);
 }
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .fe-section {
     padding-block: var(--section-padding-y-desktop);
     padding-inline: var(--section-padding-x-desktop);
@@ -651,7 +659,7 @@
 /* FAQ / Accordion Item: bordered card that lifts on hover; expanded when active. */
 .fe-faq-item {
   background: var(--color-white);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: visible;
@@ -794,7 +802,7 @@
   gap: var(--spacing-1);
   padding: var(--spacing-4);
   background: var(--color-white);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-md);
 }
 .fe-label-card__label {
@@ -889,7 +897,7 @@
 .fe-header__nav {
   display: none;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .fe-header__nav {
     display: flex;
     align-items: center;
@@ -923,7 +931,7 @@
   height: 2.5rem;
   padding: 0;
   background-color: var(--color-white);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-md);
   color: var(--color-brand-dark);
   cursor: pointer;
@@ -944,7 +952,7 @@
 .fe-header__menu-btn.is-focus {
   outline: none;
   border-color: var(--color-focus-visible-accent);
-  box-shadow: 0 0 0 3px
+  box-shadow: 0 0 0 0.1875rem
     color-mix(in srgb, var(--color-focus-visible-accent) 20%, transparent);
 }
 
@@ -1058,7 +1066,7 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  border-top: 1px solid var(--color-theme-7);
+  border-top: 0.0625rem solid var(--color-theme-7);
   max-height: 0;
   overflow: hidden;
   opacity: 0;
@@ -1082,7 +1090,7 @@
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-regular);
   color: var(--color-brand-dark);
-  border-bottom: 1px solid var(--color-theme-7);
+  border-bottom: 0.0625rem solid var(--color-theme-7);
   background-color: transparent;
   background-image: none;
   text-decoration: none;
@@ -1125,7 +1133,7 @@
   color: var(--color-brand-dark);
   text-align: center;
   justify-content: center;
-  border-bottom: 1px solid var(--color-theme-7);
+  border-bottom: 0.0625rem solid var(--color-theme-7);
   background-image: none;
   text-decoration: none;
 }
@@ -1133,7 +1141,7 @@
   margin: var(--spacing-4) var(--spacing-4) 0;
   justify-content: center;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .fe-header__menu-btn {
     display: none;
   }
@@ -1157,7 +1165,7 @@
   display: block;
   width: 100%;
   height: 3rem;
-  margin-bottom: -1px;
+  margin-bottom: -0.0625rem;
   fill: var(--color-soft-lavender);
 }
 .fe-footer__inner {
@@ -1180,7 +1188,7 @@
   height: 1.375rem;
   width: auto;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .fe-footer__brand {
     margin-bottom: var(--spacing-6);
   }
@@ -1202,12 +1210,12 @@
   gap: var(--spacing-8);
   grid-template-columns: 1fr;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .fe-footer__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .fe-footer__grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1243,7 +1251,7 @@
 .fe-footer__bottom {
   margin-top: var(--spacing-10);
   padding-top: var(--spacing-6);
-  border-top: 1px solid var(--color-theme-7);
+  border-top: 0.0625rem solid var(--color-theme-7);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1252,7 +1260,7 @@
   font-size: var(--font-size-sm);
   color: var(--color-brand-dark);
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .fe-footer__bottom {
     flex-direction: row;
     justify-content: space-between;
@@ -1353,7 +1361,7 @@
 }
 .fe-step {
   background: var(--color-accent);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-lg);
   padding: var(--spacing-6);
 }
@@ -1493,7 +1501,7 @@
    the start because centred copy stops being readable past two lines. */
 .fe-person--card {
   background: var(--color-accent);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-lg);
   padding: var(--spacing-6);
 }
@@ -1535,7 +1543,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .fe-split-list {
     grid-template-columns: 1fr 1.2fr;
     gap: var(--spacing-8);
@@ -1548,7 +1556,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .fe-steps {
     gap: var(--spacing-2);
   }
@@ -1588,7 +1596,7 @@
 /* Static multi-up grid. The slider below is the one-at-a-time alternative. */
 .fe-testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
   gap: var(--spacing-6);
 }
 
@@ -1596,7 +1604,7 @@
   margin: 0;
   padding: var(--spacing-8) var(--spacing-6);
   background: var(--color-theme-5);
-  border: 1px solid var(--color-theme-7);
+  border: 0.0625rem solid var(--color-theme-7);
   border-radius: var(--radius-card);
   /* Body copy stays left-aligned (Brand Book v1.0 p.23: never centre-align body
      copy of three or more lines). The large quote mark leads the card. */
@@ -1713,13 +1721,13 @@
   scroll-snap-align: start;
 }
 
-@container fe-facilitators (min-width: 640px) {
+@container fe-facilitators (min-width: 40rem) {
   .fe-facilitator-gallery .fe-testimonial-slider__slide {
     flex-basis: calc((100% - var(--spacing-6) * 2) / 3);
   }
 }
 
-@container fe-facilitators (min-width: 880px) {
+@container fe-facilitators (min-width: 55rem) {
   .fe-facilitator-gallery .fe-testimonial-slider__slide {
     flex-basis: calc((100% - var(--spacing-6) * 3) / 4);
   }
@@ -1850,6 +1858,24 @@
   }
 }
 
+/* A script that shows only as many compact dots as fit (data-windowed on the
+   group, hidden on the rest) keeps them on the arrows' row at every width. */
+.fe-testimonial-slider--arrows .fe-testimonial-slider__dots[data-windowed] {
+  grid-column: 3;
+  grid-row: 2;
+  gap: 0;
+  margin-block-start: var(--spacing-4);
+}
+
+.fe-testimonial-slider__dots[data-windowed] .fe-testimonial-slider__dot {
+  padding-inline: var(--spacing-1);
+  min-inline-size: var(--spacing-6);
+}
+
+.fe-testimonial-slider__dot[hidden] {
+  display: none;
+}
+
 .fe-testimonial-slider__dot::before {
   content: "";
   display: block;
@@ -1891,9 +1917,9 @@
 /* Visually hidden but available to screen readers and live regions. */
 .fe-visually-hidden {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
   padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
@@ -1966,7 +1992,7 @@
   inset-block-start: var(--spacing-4);
   inset-inline-end: var(--spacing-4);
   background: none;
-  border: 1px dashed var(--color-theme-7);
+  border: 0.0625rem dashed var(--color-theme-7);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-lg);
   line-height: 1;
@@ -2048,7 +2074,10 @@
   /* Dynamic viewport units keep the dialog clear of mobile browser chrome; viewport
      units are layout primitives, not tokens. */
   max-block-size: calc(100dvh - var(--spacing-8));
-  inline-size: max(min(100%, var(--spacing-24) * 3), (100dvh - var(--spacing-24) - var(--spacing-8)) * var(--photo-ratio, 1) + var(--spacing-6));
+  /* --lightbox-chrome: optional measured height of the caption bar plus the
+     content padding and gap; a script sets it so a wrapping caption cannot
+     letterbox the photo. Without it, --spacing-24 is the estimate. */
+  inline-size: max(min(100%, var(--spacing-24) * 3), (100dvh - var(--lightbox-chrome, var(--spacing-24)) - var(--spacing-8)) * var(--photo-ratio, 1) + var(--spacing-6));
   background: var(--color-brand-warm-white);
 }
 
@@ -2236,10 +2265,10 @@
 
 .fe-popup__sr-label {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

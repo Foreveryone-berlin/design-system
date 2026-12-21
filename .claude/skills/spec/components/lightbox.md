@@ -23,7 +23,7 @@ track. Each slide or standalone photo has its own button.
 |---|---|
 | Closed | Show the preview. Hover adds a shadow. Keyboard focus outlines the photo. |
 | Open | Enter, Space or a tap opens the selected photo with `showModal()`. Focus Close. Fit the full image without cropping. Cap the frame at the container maximum. Optional captions sit below photos, never above as titles. |
-| Multiple photos | Use Previous, a `role="status"` position and Next. The status also names the current photo (caption, else alt text) in visually hidden text. Left and Right wrap. Set `--photo-ratio` to the widest ratio and `--frame-ratio` to the narrowest. Keep the current image visible until the next one decodes. Crossfade unless reduced motion is enabled. |
+| Multiple photos | Use Previous, a `role="status"` position and Next. The status also names the current photo (caption, else alt text) in visually hidden text. Left and Right wrap. Set `--photo-ratio` to the current photo’s ratio and update it on each move, so the frame fits every photo; set `--frame-ratio` too only for a fixed frame. A script may set `--lightbox-chrome` to the measured caption bar height plus the content padding and gap, so a wrapping caption cannot letterbox the photo. Keep the current image visible until the next one decodes. Crossfade unless reduced motion is enabled. |
 | Single photo | Omit navigation and position. |
 | Load failure | Keep the current photo if available. Announce the failed photo and let the reader retry, navigate or close. |
 | Dismissed | Close, a backdrop click or Escape restores focus to the original preview. |

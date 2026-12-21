@@ -45,8 +45,9 @@ start with `fe-`.
 Put platform-neutral styles in `css/utilities.css` (or `css/base.css` /
 `css/typography.css` when that is the layer). Every value is a `var(--*)` from
 `css/custom-properties.css`. Use logical properties (`margin-inline`,
-`padding-block`). Breakpoints are mobile-first `min-width` at 640px, 768px, and
-1024px. A component that responds to its column uses a container query.
+`padding-block`). Lengths are rem, never px. Breakpoints are mobile-first
+`min-width` at 40rem, 48rem, and 64rem. A component that responds to its column
+uses a container query.
 
 ```css
 .fe-widget {
@@ -56,7 +57,7 @@ Put platform-neutral styles in `css/utilities.css` (or `css/base.css` /
   color: var(--color-theme-2);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .fe-widget {
     padding-inline: var(--spacing-8);
   }

@@ -155,5 +155,25 @@ if (!fs.existsSync(OUTPUT_PATH)) {
   } else ok("ordinary headings never select display sizes");
 }
 
+console.log("\n# browser CSS uses rem, not px");
+{
+  const files = [
+    "css/base.css",
+    "css/typography.css",
+    "css/utilities.css",
+    ...fs.readdirSync(path.join(ROOT_DIR, "css", "integrations")).map((f) => `css/integrations/${f}`),
+    "prototype/app/globals.css",
+    ...fs.readdirSync(path.join(ROOT_DIR, "prototype", "app", "_components"))
+      .filter((f) => f.endsWith(".css"))
+      .map((f) => `prototype/app/_components/${f}`),
+  ];
+  for (const file of files) {
+    const source = fs.readFileSync(path.join(ROOT_DIR, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const hits = source.match(/(?<![\w.])\d*\.?\d+px\b/g) ?? [];
+    if (hits.length) fail(`${file} has no px lengths`, hits.slice(0, 5).join(", "));
+    else ok(`${file} has no px lengths`);
+  }
+}
+
 console.log(`\n# results: ${passed} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);

@@ -322,20 +322,20 @@ const spacingCode = `/* Spacing (4px base grid) */
 --spacing-32: 8rem;     /* 128px */`;
 
 const radiusShadowCode = `/* Border Radius */
---radius-sm: 4px;
---radius-md: 8px;
---radius-lg: 16px;
---radius-xl: 24px;
---radius-card: 16px;
---radius-pill: 9999px;
+--radius-sm: 0.25rem;  /*  4px */
+--radius-md: 0.5rem;   /*  8px */
+--radius-lg: 1rem;     /* 16px */
+--radius-xl: 1.5rem;   /* 24px */
+--radius-card: 1rem;   /* 16px */
+--radius-pill: 625rem;
 --radius-circle: 50%;
 
 /* Shadows */
---shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
---shadow-md: 0 4px 12px rgba(0,0,0,0.08);
---shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
---shadow-card: 0 2px 8px rgba(0,0,0,0.08);
---shadow-header: 0 2px 12px rgba(0,0,0,0.1);`;
+--shadow-sm: 0 0.0625rem 0.1875rem rgba(0,0,0,0.06);
+--shadow-md: 0 0.25rem 0.75rem rgba(0,0,0,0.08);
+--shadow-lg: 0 0.5rem 1.5rem rgba(0,0,0,0.12);
+--shadow-card: 0 0.125rem 0.5rem rgba(0,0,0,0.08);
+--shadow-header: 0.1875rem 0.25rem 1.875rem rgba(0,0,0,0.25);`;
 
 const motionDurations = [
   { token: "--transition-fast", value: "150ms", use: "Button hover, focus ring, icon swaps" },
@@ -489,7 +489,7 @@ export default function TokensPage() {
             style={{
               background: "var(--color-background-default)",
               color: "var(--color-brand-dark)",
-              border: "1px solid var(--color-theme-7)",
+              border: "0.0625rem solid var(--color-theme-7)",
             }}
           >
             <strong>Warm White</strong>
@@ -559,7 +559,7 @@ export default function TokensPage() {
             style={{
               background: "var(--color-background-default)",
               color: "var(--color-brand-dark)",
-              border: "2px dashed var(--color-status-error)",
+              border: "0.125rem dashed var(--color-status-error)",
             }}
           >
             <strong>Orange #FF7A3A</strong>
