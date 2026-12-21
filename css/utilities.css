@@ -1850,6 +1850,24 @@
   }
 }
 
+/* A script that shows only as many compact dots as fit (data-windowed on the
+   group, hidden on the rest) keeps them on the arrows' row at every width. */
+.fe-testimonial-slider--arrows .fe-testimonial-slider__dots[data-windowed] {
+  grid-column: 3;
+  grid-row: 2;
+  gap: 0;
+  margin-block-start: var(--spacing-4);
+}
+
+.fe-testimonial-slider__dots[data-windowed] .fe-testimonial-slider__dot {
+  padding-inline: var(--spacing-1);
+  min-inline-size: var(--spacing-6);
+}
+
+.fe-testimonial-slider__dot[hidden] {
+  display: none;
+}
+
 .fe-testimonial-slider__dot::before {
   content: "";
   display: block;

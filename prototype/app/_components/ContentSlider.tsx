@@ -3,6 +3,15 @@
 import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import FeIcon from "./FeIcon";
 
+const MAX_DOTS = 5;
+// Rem widths from css/utilities.css: below FULL_ROW the arrows and full-size dots
+// no longer share a row; ARROWS is both arrow buttons; DOT is one compact dot,
+// plus ACTIVE_EXTRA for the wider current-dot pill.
+const FULL_ROW = 17;
+const ARROWS = 6;
+const DOT = 1.5;
+const ACTIVE_EXTRA = 0.5;
+
 export default function ContentSlider({ items, label, itemLabel, gallery = false }: {
   items: { id: string; content: ReactNode; caption?: string }[];
   label: string;
@@ -14,11 +23,20 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
   const slideRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [perPage, setPerPage] = useState(1);
   const [active, setActive] = useState(0);
+  const [widthRem, setWidthRem] = useState(Infinity);
   // Mouse drag needs this script, so the grab cursor waits for hydration.
   const [hydrated, setHydrated] = useState(false);
   const drag = useRef<{ id: number; x: number; left: number; page: number } | null>(null);
   const dragged = useRef(false);
   const pageCount = Math.ceil(items.length / perPage);
+  // With many pages or a narrow column, show compact dots in a window around the
+  // current page, so the arrows and dots always share one row; the arrows and
+  // the live status still reach every page.
+  // Too narrow for even one dot beside the arrows: keep the stacked fallback.
+  const fit = Math.floor((widthRem - ARROWS - ACTIVE_EXTRA) / DOT);
+  const windowed = (pageCount > MAX_DOTS || widthRem < FULL_ROW) && fit >= 1;
+  const dotCount = Math.min(pageCount, MAX_DOTS, Math.max(1, fit));
+  const firstDot = Math.min(Math.max(0, active - Math.floor(dotCount / 2)), pageCount - dotCount);
 
   const pageStart = (page: number, count: number) =>
     Math.min(page * count, Math.max(0, items.length - count));
@@ -50,6 +68,7 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
         ? items.length
         : Math.max(1, Math.round((viewport.clientWidth + gap) / (first.getBoundingClientRect().width + gap)));
       setPerPage(count);
+      setWidthRem(viewport.clientWidth / parseFloat(getComputedStyle(document.documentElement).fontSize));
       updateActive();
     });
     resize.observe(viewport);
@@ -134,9 +153,11 @@ export default function ContentSlider({ items, label, itemLabel, gallery = false
           onClick={() => goTo((active - 1 + pageCount) % pageCount)}>
           <FeIcon set="ui" name="chevron-down" size="md" />
         </button>
-        <div className="fe-testimonial-slider__dots" role="group" aria-label={`Choose a ${itemLabel.toLowerCase()}`}>
+        <div className="fe-testimonial-slider__dots" role="group" aria-label={`Choose a ${itemLabel.toLowerCase()}`}
+          data-windowed={windowed ? "" : undefined}>
           {Array.from({ length: pageCount }, (_, i) => (
             <button key={i} type="button" className="fe-testimonial-slider__dot"
+              hidden={windowed && (i < firstDot || i >= firstDot + dotCount)}
               aria-current={i === active} aria-label={`${itemLabel} ${i + 1} of ${pageCount}`}
               aria-controls={viewportId} onClick={() => goTo(i)} />
           ))}

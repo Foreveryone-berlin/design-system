@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep slideshow arrows and dots on one row on phones, showing up to five dots around the current slide. ([#451](https://github.com/Foreveryone-berlin/design-system/issues/451), [#452](https://github.com/Foreveryone-berlin/design-system/pull/452))
+
 ## [1.31.1] - 2026-12-20
 
 ### Fixed
