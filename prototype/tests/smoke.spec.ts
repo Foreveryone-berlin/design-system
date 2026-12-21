@@ -42,3 +42,13 @@ test("homepage hero image is reachable", async ({ page }) => {
   const hero = page.locator('img[src*="hero-community"]').first();
   await expect(hero).toBeVisible();
 });
+
+test("previous and next page links open the new page at the top", async ({ page }) => {
+  await page.goto("/foundations");
+  const next = page.getByRole("navigation", { name: "Previous and next page" }).getByRole("link", { name: /Next/ });
+  await next.scrollIntoViewIfNeeded();
+  await next.click();
+  await page.waitForURL("**/visual-elements");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+});
