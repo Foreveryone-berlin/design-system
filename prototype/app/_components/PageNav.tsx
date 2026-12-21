@@ -7,8 +7,8 @@ import { allNavLinks } from "./nav-sections";
 
 /**
  * Previous and next page at the end of every page, in sidebar order, so a
- * reader who reaches the bottom has an obvious place to go. The home page has
- * its own "Explore the system" cards, so it shows none.
+ * reader who reaches the bottom has an obvious place to go. The home page shows
+ * only Next, so a reader who scrolled past the cards can keep moving forward.
  */
 export default function PageNav() {
   const pathname = usePathname();
@@ -25,13 +25,13 @@ export default function PageNav() {
     toTop.current = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   };
   const index = allNavLinks.findIndex((link) => link.href === pathname);
-  if (index <= 0) return null;
+  if (index < 0) return null;
 
   const previous = allNavLinks[index - 1];
   const next = allNavLinks[index + 1];
 
   return (
-    <nav className="ds-page-nav" aria-label="Previous and next page">
+    <nav className="ds-page-nav" aria-label={previous ? "Previous and next page" : "Next page"}>
       {previous && (
         <Link className="ds-overview-card ds-page-nav__link" href={previous.href} rel="prev"
           scroll={false} onClick={followLink}>
