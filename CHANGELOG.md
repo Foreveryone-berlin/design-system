@@ -16,6 +16,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 - Add a Next link at the end of the home page, so readers can move on without scrolling back up. ([#461](https://github.com/Foreveryone-berlin/design-system/issues/461), [#462](https://github.com/Foreveryone-berlin/design-system/pull/462))
 
+### Changed
+
+- Size every browser length in rem, so borders, corners, shadows and breakpoints follow the reader's text size. ([#466](https://github.com/Foreveryone-berlin/design-system/issues/466), [#467](https://github.com/Foreveryone-berlin/design-system/pull/467))
+
 ## [1.31.1] - 2026-12-20
 
 ### Fixed
