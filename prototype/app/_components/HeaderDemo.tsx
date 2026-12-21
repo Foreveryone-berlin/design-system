@@ -64,7 +64,7 @@ export default function HeaderDemo() {
   }, []);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 64rem)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
       const focused = document.activeElement;
       if (desktop.matches && (

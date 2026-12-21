@@ -211,7 +211,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
      instead of centering; max-width still bounds the reading width. */
   margin-inline: 0;
 }
-@media (min-width: 75rem) {
+@media (min-width: 1200px) {
   .ds-content-row {
     flex-direction: row;
     align-items: flex-start;
@@ -220,7 +220,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
     justify-content: flex-start;
   }
 }
-@media (min-width: 100rem) {
+@media (min-width: 1600px) {
   .ds-content-row .ds-page {
     max-width: 88rem;
   }
@@ -245,7 +245,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   max-height: min(70vh, 100%);
   overflow-y: auto;
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   /* Tablet band (sidebar visible, no mobile header): stick to the top. */
   .ds-on-this-page--compact {
     inset-block-start: 0;
@@ -293,12 +293,12 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
 .ds-on-this-page--compact .ds-on-this-page__list {
   padding-bottom: var(--spacing-2);
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-on-this-page--compact {
     padding-inline: var(--section-padding-x-desktop);
   }
 }
-@media (min-width: 75rem) {
+@media (min-width: 1200px) {
   .ds-on-this-page--compact {
     display: none;
   }
@@ -314,7 +314,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
     padding: var(--spacing-8) var(--spacing-6) var(--spacing-8) 0;
   }
 }
-@media (min-width: 100rem) {
+@media (min-width: 1600px) {
   .ds-on-this-page--rail {
     flex-basis: 17rem;
     width: 17rem;
@@ -803,7 +803,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   inset-inline: var(--spacing-6);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-sidebar {
     display: block;
   }
@@ -887,7 +887,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
 
 /* A lone link (home: Next only; last page: Previous only) keeps the half-width
    card of a two-link page instead of stretching across the column. */
-@media (min-width: 40rem) {
+@media (min-width: 640px) {
   .ds-page-nav:has(> :only-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1304,7 +1304,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   overflow-x: clip;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-page {
     padding: var(--spacing-8) var(--section-padding-x-desktop);
   }
@@ -1395,13 +1395,13 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   gap: var(--spacing-3);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-swatch-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-@media (min-width: 75rem) {
+@media (min-width: 1200px) {
   .ds-swatch-grid {
     grid-template-columns: repeat(6, 1fr);
   }
@@ -1436,12 +1436,12 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   gap: var(--spacing-4);
   margin-block-end: var(--spacing-8);
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-role-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 75rem) {
+@media (min-width: 1200px) {
   .ds-role-grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1451,7 +1451,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
 .ds-role-grid:has(> :nth-child(3):last-child) {
   grid-template-columns: 1fr;
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-role-grid:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1554,7 +1554,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   gap: var(--spacing-1);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-ramp-row {
     grid-template-columns: repeat(11, 1fr);
   }
@@ -1615,13 +1615,13 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   margin: calc(-1 * var(--spacing-2));
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 1024px) {
   .ds-events-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 100rem) {
+@media (min-width: 1600px) {
   .ds-events-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1655,7 +1655,7 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   gap: var(--spacing-4);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-dodont {
     grid-template-columns: 1fr 1fr;
   }
@@ -2244,7 +2244,7 @@ a.ds-btn {
   gap: var(--spacing-4);
   margin-top: var(--spacing-4);
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-mv-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2290,7 +2290,7 @@ a.ds-btn {
   gap: var(--spacing-4);
   margin-top: var(--spacing-4);
 }
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-personality {
     grid-template-columns: 1fr 1fr;
   }
@@ -2788,7 +2788,7 @@ a.ds-btn {
   width: 5.5rem;
   height: 1.5rem;
 }
-@media (min-width: 40rem) {
+@media (min-width: 640px) {
   .ds-glyph-table--marks :is(th, td) {
     padding-inline: var(--spacing-4);
   }
@@ -2971,7 +2971,7 @@ a.ds-btn {
   margin-bottom: var(--spacing-8);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-wave-section {
     padding: var(--spacing-10) var(--section-padding-x-desktop);
     margin-inline: calc(-1 * var(--section-padding-x-desktop));
@@ -2998,7 +2998,7 @@ a.ds-btn {
   gap: var(--spacing-2);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   .ds-footer {
     padding: var(--spacing-6) var(--section-padding-x-desktop);
   }
@@ -3180,7 +3180,7 @@ svg.ds-icon-glyph--lg {
 .ds-motion-table__row > span {
   color: var(--color-brand-dark);
 }
-@media (min-width: 40rem) {
+@media (min-width: 640px) {
   .ds-motion-table {
     grid-template-columns: minmax(10rem, auto) auto minmax(7rem, auto) 1fr;
   }

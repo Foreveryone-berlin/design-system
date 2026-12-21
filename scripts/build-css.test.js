@@ -155,7 +155,7 @@ if (!fs.existsSync(OUTPUT_PATH)) {
   } else ok("ordinary headings never select display sizes");
 }
 
-console.log("\n# browser CSS uses rem, not px");
+console.log("\n# browser CSS uses rem, not px (media query breakpoints use px)");
 {
   const files = [
     "css/base.css",
@@ -169,9 +169,12 @@ console.log("\n# browser CSS uses rem, not px");
   ];
   for (const file of files) {
     const source = fs.readFileSync(path.join(ROOT_DIR, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    const hits = source.match(/(?<![\w.])\d*\.?\d+px\b/g) ?? [];
-    if (hits.length) fail(`${file} has no px lengths`, hits.slice(0, 5).join(", "));
-    else ok(`${file} has no px lengths`);
+    const mediaRem = (source.match(/@media[^{]*\{/g) ?? []).filter((prelude) => /\d(\.\d+)?rem\b/.test(prelude));
+    if (mediaRem.length) fail(`${file} media queries use px`, mediaRem.slice(0, 3).join(" | "));
+    else ok(`${file} media queries use px`);
+    const hits = source.replace(/@media[^{]*\{/g, "").match(/(?<![\w.])\d*\.?\d+px\b/g) ?? [];
+    if (hits.length) fail(`${file} has no px lengths outside media queries`, hits.slice(0, 5).join(", "));
+    else ok(`${file} has no px lengths outside media queries`);
   }
 }
 
