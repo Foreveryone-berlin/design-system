@@ -11,6 +11,11 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 - Stop lightbox and slideshow arrows staying orange after a tap on touch screens. ([#455](https://github.com/Foreveryone-berlin/design-system/issues/455), [#456](https://github.com/Foreveryone-berlin/design-system/pull/456))
 - Open the previous or next page at its very top, not below the page title. ([#457](https://github.com/Foreveryone-berlin/design-system/issues/457), [#458](https://github.com/Foreveryone-berlin/design-system/pull/458))
 - Fit the decorative accent marks tables on a phone without sideways scrolling. ([#459](https://github.com/Foreveryone-berlin/design-system/issues/459), [#460](https://github.com/Foreveryone-berlin/design-system/pull/460))
+
+### Added
+
+- Add a Next link at the end of the home page, so readers can move on without scrolling back up. ([#461](https://github.com/Foreveryone-berlin/design-system/issues/461), [#462](https://github.com/Foreveryone-berlin/design-system/pull/462))
+
 ## [1.31.1] - 2026-12-20
 
 ### Fixed

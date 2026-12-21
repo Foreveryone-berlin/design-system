@@ -52,3 +52,10 @@ test("previous and next page links open the new page at the top", async ({ page 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
 });
+
+test("the home page ends with a link to the next page", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Next page" });
+  await expect(nav.getByRole("link")).toHaveCount(1);
+  await expect(nav.getByRole("link", { name: /Next\s*Foundations/ })).toHaveAttribute("href", "/foundations");
+});
