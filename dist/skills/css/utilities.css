@@ -121,11 +121,19 @@
     border-color var(--transition-fast),
     color var(--transition-fast);
 }
-.fe-icon-btn:hover,
 .fe-icon-btn.is-hover {
   background-color: var(--color-accent-icon);
   border-color: var(--color-accent-icon);
   color: var(--color-white);
+}
+/* Touch browsers keep :hover after a tap, which left a tapped arrow orange;
+   only devices that can really hover get the hover colour. */
+@media (hover: hover) {
+  .fe-icon-btn:hover {
+    background-color: var(--color-accent-icon);
+    border-color: var(--color-accent-icon);
+    color: var(--color-white);
+  }
 }
 .fe-icon-btn:active,
 .fe-icon-btn:focus-visible,
