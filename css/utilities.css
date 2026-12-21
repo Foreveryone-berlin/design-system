@@ -2066,7 +2066,10 @@
   /* Dynamic viewport units keep the dialog clear of mobile browser chrome; viewport
      units are layout primitives, not tokens. */
   max-block-size: calc(100dvh - var(--spacing-8));
-  inline-size: max(min(100%, var(--spacing-24) * 3), (100dvh - var(--spacing-24) - var(--spacing-8)) * var(--photo-ratio, 1) + var(--spacing-6));
+  /* --lightbox-chrome: optional measured height of the caption bar plus the
+     content padding and gap; a script sets it so a wrapping caption cannot
+     letterbox the photo. Without it, --spacing-24 is the estimate. */
+  inline-size: max(min(100%, var(--spacing-24) * 3), (100dvh - var(--lightbox-chrome, var(--spacing-24)) - var(--spacing-8)) * var(--photo-ratio, 1) + var(--spacing-6));
   background: var(--color-brand-warm-white);
 }
 
