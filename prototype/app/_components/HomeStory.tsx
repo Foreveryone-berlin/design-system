@@ -47,8 +47,7 @@ export default function HomeStory() {
             src={c.listing.image}
             alt={i === index ? c.listing.alt : ""}
             aria-hidden={i === index ? undefined : true}
-            width={360}
-            height={200}
+            fill
             sizes="(max-width: 768px) 100vw, 360px"
             className={`ds-story__photo${i === index ? " is-active" : ""}`}
           />
