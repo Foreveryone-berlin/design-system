@@ -6,7 +6,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ### Changed
 
-- Write media query breakpoints in px (640, 768 and 1024px); every other length stays in rem. ([#473](https://github.com/Foreveryone-berlin/design-system/issues/473), [#PENDING](https://github.com/Foreveryone-berlin/design-system/pull/PENDING))
+- Write media query breakpoints in px (640, 768 and 1024px); every other length stays in rem. ([#473](https://github.com/Foreveryone-berlin/design-system/issues/473), [#474](https://github.com/Foreveryone-berlin/design-system/pull/474))
 
 ## [1.32.1] - 2026-12-21
 
