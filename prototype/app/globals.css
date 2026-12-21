@@ -885,6 +885,14 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   border-block-start: 0.0625rem solid var(--color-theme-7);
 }
 
+/* A lone link (home: Next only; last page: Previous only) keeps the half-width
+   card of a two-link page instead of stretching across the column. */
+@media (min-width: 40rem) {
+  .ds-page-nav:has(> :only-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .ds-page-nav__link {
   padding: var(--spacing-4) var(--spacing-5);
 }
