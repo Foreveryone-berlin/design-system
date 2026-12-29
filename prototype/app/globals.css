@@ -372,9 +372,19 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   border-inline-start-color: var(--color-brand-secondary);
   font-weight: var(--font-weight-medium);
 }
+/* Keep a heading that was jumped to clear of the sticky bars above it: header
+   and contents bar on phones, contents bar alone on tablets. */
+.ds-section[id],
 .ds-section-title,
 .ds-subsection-title {
-  scroll-margin-top: var(--spacing-16);
+  scroll-margin-block-start: calc(var(--ds-mobile-header-height) + var(--spacing-16));
+}
+@media (min-width: 768px) {
+  .ds-section[id],
+  .ds-section-title,
+  .ds-subsection-title {
+    scroll-margin-block-start: var(--spacing-16);
+  }
 }
 
 .ds-heading-anchor {
