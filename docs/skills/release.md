@@ -8,7 +8,7 @@ Ship a version from `develop` to `main` and tag it (e.g. v1.0.0).
 
 ## Prerequisites
 
-- All work for the release is on `develop`.
+- All work for the release is on `develop`, and the maintainer has checked its preview and said go ([review stop](../../AGENTS.md#release)).
 - Build and checks pass: `node scripts/build-css.js`, token JSON valid, no unintended diffs.
 - `CHANGELOG.md` has the new version section with date and entries; `[Unreleased]` is ready for next cycle.
 
