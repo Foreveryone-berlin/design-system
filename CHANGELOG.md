@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Open every search result at the chosen heading, also on phones and slow connections. ([#477](https://github.com/Foreveryone-berlin/design-system/issues/477))
+
 ## [1.32.2] - 2026-12-21
 
 ### Changed

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { searchDocs, type SearchEntry } from "./search-index";
+import { landOn, setSearchLanding } from "./search-landing";
 
 export default function Search({
   onNavigate,
@@ -43,34 +44,19 @@ export default function Search({
     setQuery("");
     onNavigate?.();
 
-    const hashIndex = entry.href.indexOf("#");
-    const path = hashIndex === -1 ? entry.href : entry.href.slice(0, hashIndex);
-    const hash = hashIndex === -1 ? "" : entry.href.slice(hashIndex + 1);
-
-    router.push(path);
-
-    if (!hash) return;
-
-    // Heading IDs are assigned on the destination page after mount. Wait for
-    // the target, scroll/focus, then reflect the hash with replaceState so back
-    // through the sidebar does not stop on intermediate hash-only entries.
-    // Match the pathname first: the same heading id can exist on the page being
-    // left, which is still mounted for a few frames after router.push.
-    let frames = 0;
-    const findAndScroll = () => {
-      const onDestination = window.location.pathname === path;
-      const target = onDestination ? document.getElementById(hash) : null;
-      if (target) {
-        target.scrollIntoView({ block: "start" });
-        if (!target.hasAttribute("tabindex"))
-          target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        history.replaceState(null, "", `${path}#${hash}`);
-        return;
-      }
-      if (frames++ < 120) requestAnimationFrame(findAndScroll);
-    };
-    requestAnimationFrame(findAndScroll);
+    const [path, hash = ""] = entry.href.split("#");
+    // Next's own scroll runs after ours and would pull the page back to the top.
+    const options = { scroll: false };
+    if (path === window.location.pathname) {
+      setSearchLanding(null);
+      // Replace, so back does not stop on hash-only entries.
+      router.replace(entry.href, options);
+      // Wait for the mobile menu to close: the page behind it is inert until then.
+      requestAnimationFrame(() => landOn(hash));
+      return;
+    }
+    setSearchLanding({ path, hash });
+    router.push(entry.href, options);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -130,10 +116,9 @@ export default function Search({
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
-        onBlur={() => {
-          // Delay so a click on a result registers before the list closes.
-          window.setTimeout(() => setOpen(false), 120);
-        }}
+        // Pressing a result keeps focus here, so the list can close at once. A delay
+        // would close a list that was reopened in the meantime.
+        onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
       />
       {open && results.length > 0 && (
@@ -149,7 +134,7 @@ export default function Search({
               }`}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => {
-                // mousedown fires before blur, so the navigation still runs.
+                // Keep focus in the field, so blur does not close the list first.
                 e.preventDefault();
                 go(entry);
               }}
