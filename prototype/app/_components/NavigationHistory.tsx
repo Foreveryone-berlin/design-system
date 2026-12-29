@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { landOn } from "./search-landing";
 
 /**
  * Next.js can leave the rendered route stale after browser back/forward when
@@ -13,6 +14,19 @@ export default function NavigationHistory() {
   const pathname = usePathname();
   const router = useRouter();
   const pathnameRef = useRef(pathname);
+  const shownPathname = useRef(pathname);
+  const wentBackOrForward = useRef(false);
+
+  // Next.js scrolls only until the new page's content is in view, which leaves
+  // the title against the window edge. Start every new page at the very top.
+  // This runs before Next's own scroll, which then has nothing left to do.
+  useLayoutEffect(() => {
+    if (shownPathname.current === pathname) return;
+    shownPathname.current = pathname;
+    const keepPosition = wentBackOrForward.current || window.location.hash;
+    wentBackOrForward.current = false;
+    if (!keepPosition) landOn("");
+  }, [pathname]);
 
   useEffect(() => {
     pathnameRef.current = pathname;
@@ -35,8 +49,10 @@ export default function NavigationHistory() {
         window.location.pathname +
         window.location.search +
         window.location.hash;
-      if (window.location.pathname !== pathnameRef.current) {
-        router.replace(target);
+      wentBackOrForward.current = window.location.pathname !== pathnameRef.current;
+      if (wentBackOrForward.current) {
+        // The browser restores the position; a scroll by Next would undo that.
+        router.replace(target, { scroll: false });
       }
     };
 
