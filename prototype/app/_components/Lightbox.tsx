@@ -84,7 +84,10 @@ export default function Lightbox({ photos, label, children }: {
       content: (
         <button ref={node => { triggers.current[i] = node; }} type="button" className="fe-lightbox-trigger" aria-haspopup="dialog"
           aria-label={`Enlarge photo ${i + 1}: ${alt}`}
-          onClick={() => {
+          onClick={event => {
+            // The dialog hands focus back by itself to what had it on opening. Firefox
+            // then scrolls the slideshow to this photo, after onClose moved it on.
+            event.currentTarget.blur();
             setPending(i);
             dialog.current?.showModal();
           }}>
