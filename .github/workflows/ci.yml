@@ -86,8 +86,20 @@ jobs:
       - run: npm run build
 
   prototype-a11y:
-    name: Prototype (accessibility e2e)
+    name: Prototype (e2e, ${{ matrix.project }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium
+            browser: chromium
+          - project: firefox
+            browser: firefox
+          - project: webkit
+            browser: webkit
+          - project: mobile-safari
+            browser: webkit
     defaults:
       run:
         working-directory: prototype
@@ -102,11 +114,11 @@ jobs:
 
       - run: npm ci
 
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - run: npm run build
 
-      - name: E2e + accessibility (chromium)
+      - name: E2e + accessibility
         run: |
           PORT=3100 npm run start &
           for i in $(seq 1 30); do
@@ -114,4 +126,4 @@ jobs:
             sleep 2
           done
           curl -sf http://localhost:3100/ >/dev/null
-          PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e -- --project=chromium
+          PLAYWRIGHT_BASE_URL=http://localhost:3100 npm run test:e2e -- --project=${{ matrix.project }}

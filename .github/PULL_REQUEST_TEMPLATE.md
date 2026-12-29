@@ -12,6 +12,10 @@ One or two sentences. Link the issue, audit finding, or doc that asked for this.
 
 -
 
+## Same cause elsewhere
+
+For a bug fix: the cause, the other places you checked for it, and what you found.
+
 ## Checks
 
 - [ ] `npm run build` re-run; `css/custom-properties.css` and `spec/tokens.json` are generated output, not hand-edited
