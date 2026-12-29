@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Open every page at its very top from the menu, the logo and home cards, and return to your place on Back. ([#483](https://github.com/Foreveryone-berlin/design-system/issues/483))
+
 ## [1.32.3] - 2026-12-29
 
 ### Fixed

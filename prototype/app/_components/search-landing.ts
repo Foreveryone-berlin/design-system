@@ -8,15 +8,19 @@ export function setSearchLanding(landing: typeof pending): void {
   pending = landing;
 }
 
-/** Jump to a heading, or to the very top of the page without one. */
-export function landOn(hash: string): void {
+/**
+ * Go to a heading and focus it, or to the very top of the page without one.
+ * Every jump on the site uses this: "instant" after a page change, "auto" within
+ * a page, where the stylesheet decides between smooth and reduced motion.
+ */
+export function landOn(hash: string, behavior: ScrollBehavior = "instant"): void {
   if (!hash) {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior });
     return;
   }
   const target = document.getElementById(hash);
   if (!target) return;
-  target.scrollIntoView({ block: "start", behavior: "instant" });
+  target.scrollIntoView({ block: "start", behavior });
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
 }
