@@ -75,7 +75,95 @@ test("lightbox retries failed first and subsequent photos without losing the sel
   await expect(dialog.getByRole("status")).toHaveText(/^2 of 9: \S/);
   await expect(retry).toHaveCount(0);
   await page.keyboard.press("Escape");
-  await expect(opener).toBeFocused();
+  await expect(page.locator("#slideshow-lightbox .fe-lightbox-trigger").nth(1)).toBeFocused();
+});
+
+for (const width of [1440, 390]) {
+  test(`closing the lightbox leaves the slideshow on the photo last shown at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/patterns");
+    await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+    const section = page.locator("#slideshow-lightbox");
+    const triggers = section.locator(".fe-lightbox-trigger");
+    const viewport = section.locator(".fe-testimonial-slider__viewport");
+    const dialog = page.getByRole("dialog", { name: "Workshop and event photos" });
+    const shown = dialog.getByRole("status");
+
+    async function expectSlide(number: number) {
+      await expect(dialog).not.toBeVisible();
+      await expect(triggers.nth(number - 1)).toBeFocused();
+      await expect(section.locator(".fe-testimonial-slider > [role=status]")).toHaveText(`Slide ${number} of 9`);
+      await expect(section.locator(".fe-testimonial-slider__dot").nth(number - 1)).toHaveAttribute("aria-current", "true");
+      // Flush with the slider edge, not merely in view, and settled there.
+      await page.waitForTimeout(400);
+      expect(await triggers.nth(number - 1).evaluate((trigger) => {
+        const slide = trigger.closest("li")!.getBoundingClientRect();
+        return Math.abs(slide.left - trigger.closest(".fe-testimonial-slider__viewport")!.getBoundingClientRect().left);
+      })).toBeLessThan(2);
+      await expect(viewport).toBeInViewport();
+    }
+
+    // Forward with the arrow button, closed with the close button.
+    await triggers.first().click();
+    for (const number of [2, 3, 4]) {
+      await dialog.getByRole("button", { name: "Next photo" }).click();
+      await expect(shown).toHaveText(new RegExp(`^${number} of 9`));
+    }
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expectSlide(4);
+
+    // Around the start to the last photo with the keyboard, closed with Escape.
+    await triggers.nth(3).press("Enter");
+    await expect(shown).toHaveText(/^4 of 9/);
+    for (const number of [3, 2, 1, 9]) {
+      await page.keyboard.press("ArrowLeft");
+      await expect(shown).toHaveText(new RegExp(`^${number} of 9`));
+    }
+    await page.keyboard.press("Escape");
+    await expectSlide(9);
+
+    // Around the end to the first photo, closed on the backdrop.
+    await triggers.nth(8).click();
+    await expect(shown).toHaveText(/^9 of 9/);
+    await page.keyboard.press("ArrowRight");
+    await expect(shown).toHaveText(/^1 of 9/);
+    await page.mouse.click(5, 5);
+    await expectSlide(1);
+
+    // The slideshow keeps working from the photo it returned to.
+    await section.getByRole("button", { name: "Next slide" }).click();
+    await expect(section.locator(".fe-testimonial-slider__dot").nth(1)).toHaveAttribute("aria-current", "true");
+  });
+}
+
+test("closing the lightbox while the next photo loads or failed returns to the photo on screen", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/_next/image**", async route => {
+    const url = route.request().url();
+    // The slider asks for smaller previews of the same photos; only hold the large ones.
+    if (url.includes("us-pottery.jpg") && await page.locator("dialog[open]").count()) return route.abort();
+    if (url.includes("us-wellbeing.jpg") && await page.locator("dialog[open]").count()) await held;
+    return route.continue().catch(() => {});
+  });
+  await page.goto("/patterns");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  const triggers = page.locator("#slideshow-lightbox .fe-lightbox-trigger");
+  const dialog = page.locator("dialog[open]");
+  // Photo 1 fails before anything was shown: stay on it.
+  await triggers.first().click();
+  await expect(dialog.getByRole("alert")).toContainText("Photo 1");
+  await page.keyboard.press("Escape");
+  await expect(triggers.first()).toBeFocused();
+  // Photo 2 is still loading behind photo 3.
+  await triggers.nth(2).press("Enter");
+  await expect(dialog.getByRole("status")).toHaveText(/^3 of 9/);
+  await expect(dialog.getByRole("img")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog.locator(".fe-lightbox__pending")).toBeAttached();
+  await page.keyboard.press("Escape");
+  await expect(triggers.nth(2)).toBeFocused();
+  release();
 });
 
 test("lightbox reserves the decoded photo's space on slow connections", async ({ page }) => {

@@ -19,7 +19,7 @@ export default function Lightbox({ photos, label, children }: {
   children: (slides: { id: string; content: ReactNode; caption?: string }[]) => ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const outside = useRef(false);
   const [index, setIndex] = useState<number | null>(null);
   const [pending, setPending] = useState<number | null>(null);
@@ -82,10 +82,9 @@ export default function Lightbox({ photos, label, children }: {
       id: image,
       caption,
       content: (
-        <button type="button" className="fe-lightbox-trigger" aria-haspopup="dialog"
+        <button ref={node => { triggers.current[i] = node; }} type="button" className="fe-lightbox-trigger" aria-haspopup="dialog"
           aria-label={`Enlarge photo ${i + 1}: ${alt}`}
-          onClick={event => {
-            trigger.current = event.currentTarget;
+          onClick={() => {
             setPending(i);
             dialog.current?.showModal();
           }}>
@@ -104,7 +103,11 @@ export default function Lightbox({ photos, label, children }: {
         setIndex(null);
         setPending(null);
         setPrevious(null);
-        trigger.current?.focus();
+        // Return to the photo last shown, so a slideshow behind the dialog follows along.
+        // Scroll separately: the slide should line up at once, without a smooth scroll past the others.
+        const trigger = triggers.current[current];
+        trigger?.scrollIntoView({ block: "nearest", inline: "start", behavior: "instant" });
+        trigger?.focus({ preventScroll: true });
       }}
       onKeyDown={event => {
         if (event.key === "ArrowLeft") move(-1);

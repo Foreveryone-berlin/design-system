@@ -7,6 +7,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Fixed
 
 - Open every search result at the chosen heading, also on phones and slow connections. ([#477](https://github.com/Foreveryone-berlin/design-system/issues/477))
+- Keep the slideshow on the photo last shown when the lightbox closes. ([#478](https://github.com/Foreveryone-berlin/design-system/issues/478))
 
 ## [1.32.2] - 2026-12-21
 
