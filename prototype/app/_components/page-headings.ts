@@ -1,3 +1,4 @@
+import { landOn } from "./search-landing";
 import { slugify } from "./slugify";
 
 export type PageHeading = {
@@ -113,11 +114,7 @@ function labelHeadingFromText(node: HTMLElement, id: string): void {
 
 function navigateToHeading(id: string): void {
   history.replaceState(null, "", `#${id}`);
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.scrollIntoView({ block: "start" });
-  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-  target.focus({ preventScroll: true });
+  landOn(id, "auto");
 }
 
 export function ensureHeadingAnchors(

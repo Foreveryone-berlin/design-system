@@ -117,10 +117,18 @@ Do not duplicate rule text in tool-specific files.
 5. **Done when:** e.g. `node scripts/build-css.js` if tokens changed; prototype builds if you touched `prototype/`; changelog updated if `tokens/` or `css/` changed.
 6. **Changelog:** follow the in-flight section in `CHANGELOG.md` (see [`docs/skills/release.md`](docs/skills/release.md)).
 
+## Bug fixes
+
+- Name the cause before editing, then search for every place that shares it. A report about one link, field or page is an example of the bug, not its extent.
+- Fix it once, in the shared code. Do not patch the reported place and leave the others; if one has to stay, name it in the PR.
+- Add a test that fails without the fix and covers every place the cause reaches. A rule that holds on every page goes in `prototype/tests/site-rules.spec.ts`.
+- When a test expects the reported behaviour, the test is part of the bug: correct it.
+
 ## Verification
 
 - **Tokens:** after any `tokens/*.json` edit, run `node scripts/build-css.js` and confirm `css/custom-properties.css` updated as expected.
 - **Prototype:** from `prototype/`, `npm run build` or `npm run lint` when you change app code.
+- **Behaviour and layout:** try the change by hand at desktop and phone width, and look at the pages next to it, not only the one named in the request. Green CI alone does not show that a visible change is right.
 - **CSS:** no raw hex or font-family literals in authored layers (only `var(--…)`), and no host-platform selectors outside `css/integrations/`.
 - **Integrations:** if a change affects a consuming target, say which one in the PR and run [`docs/integration-checklist.md`](docs/integration-checklist.md) against it.
 
@@ -147,8 +155,9 @@ network installs that pull unaudited code, or work missing its required changelo
 A force push requires an explicit request for that exact action; never rewrite
 history on a shared branch without that authorization.
 
-A ship request authorizes the documented PR, integration, production promotion,
-deployment, and release cycle. It does not authorize history rewrites or separate
+A ship request authorizes the documented PRs and integration, then stops at the
+[review stop](#release). The maintainer's go there authorizes production promotion,
+deployment, and the rest of the release cycle. Neither authorizes history rewrites or separate
 live consuming-site edits. Run the [integration checklist](docs/integration-checklist.md)
 for affected targets. Use only task-owned processes and ports, and run the checks
 claimed before marking work complete.
@@ -157,6 +166,9 @@ claimed before marking work complete.
 
 Run by the user-level `ship` skill on its release track. This section is what that skill cannot derive from the repo on its own; [docs/skills/release.md](docs/skills/release.md) is the manual fallback.
 
+- **Review stop:** this overrides the `ship` skill's rule to run without stopping. Once everything is merged into `develop`, and before the version is cut, give the maintainer the `develop` preview URL and a short list of what changed and where to look. Promote only after they reply that the preview is right. "Ship it" before that point covers the work up to this stop; only "ship without review" skips it.
+- **One release per batch:** collect fixes under `## [Unreleased]` and release them together, at most once a day. A problem found after a release waits for the next one, unless pages do not load, content is unreadable, or a main task is blocked.
+- **Changed conventions:** when a release changes a repo-wide rule (units, naming, breakpoints), get the maintainer's yes to the exact rule before converting files.
 - **Branch model:** `develop` is the integration branch, `main` is production. There is no staging branch.
 - **Deploy trigger:** Vercel auto-deploys `main` on push. No GitHub Action deploys anything; `.github/workflows/release.yml` only publishes the GitHub Release from a `v*.*.*` tag, so the tag push is the release step, not the deploy.
 - **Version files:** `package.json` and `prototype/package.json`, both to `X.Y.Z`.

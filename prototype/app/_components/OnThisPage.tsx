@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { collectPageHeadings } from "./page-headings";
-import { settleSearchLanding } from "./search-landing";
+import { landOn, settleSearchLanding } from "./search-landing";
 
 type Heading = { id: string; text: string; level: 2 | 3 };
 
@@ -51,12 +51,8 @@ export default function OnThisPage() {
     closeCompact: boolean,
   ) {
     event.preventDefault();
-    const target = document.getElementById(id);
-    if (!target) return;
-    target.scrollIntoView({ block: "start" });
     history.replaceState(null, "", `#${id}`);
-    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
+    landOn(id, "auto");
     // Compact disclosure: collapse after a jump so the stuck bar does not
     // cover the section the user just navigated to.
     if (closeCompact && compactRef.current?.open) {

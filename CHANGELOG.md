@@ -4,6 +4,13 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.32.4] - 2026-12-29
+
+### Fixed
+
+- Open every page at its very top from the menu, the logo and home cards, and return to your place on Back. ([#483](https://github.com/Foreveryone-berlin/design-system/issues/483), [#486](https://github.com/Foreveryone-berlin/design-system/pull/486))
+- Keep the slideshow on the photo last shown in Firefox too, also when the lightbox goes around the end. ([#484](https://github.com/Foreveryone-berlin/design-system/issues/484), [#487](https://github.com/Foreveryone-berlin/design-system/pull/487))
+
 ## [1.32.3] - 2026-12-29
 
 ### Fixed
