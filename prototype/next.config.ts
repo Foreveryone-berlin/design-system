@@ -26,10 +26,20 @@ const nextConfig: NextConfig = {
       key: "Content-Signal",
       value: "ai-train=no, search=no, ai-input=no",
     };
+    // No form here sends anything, so the browser refuses every form post, also an
+    // injected one, and other sites cannot frame a page to trick a reader.
+    const security = [
+      {
+        key: "Content-Security-Policy",
+        value: "form-action 'none'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+      },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    ];
     return [
       {
         source: "/(.*)",
-        headers: [noIndex, blockAiInput],
+        headers: [noIndex, blockAiInput, ...security],
       },
     ];
   },

@@ -156,10 +156,10 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
    viewport @media block in css/utilities.css for the prototype context only;
    the live marketing site is unaffected (it keeps the viewport breakpoint).
 
-   Base = mobile mode (column < 1024): hide desktop nav + CTA, show hamburger,
+   Base = mobile mode (column < 1100): hide desktop nav + CTA, show hamburger,
    and force the mobile nav back to `display: flex` so it can open even on a
    wide viewport whose column is still narrow (utilities.css would otherwise
-   hide it at viewport >= 1024). The base .fe-header__mobile-nav rule keeps it
+   hide it at viewport >= 1100). The base .fe-header__mobile-nav rule keeps it
    collapsed until .is-open. */
 .ds-page .fe-header__nav {
   display: none;
@@ -174,9 +174,9 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
 .ds-page .fe-header__mobile-nav {
   display: flex;
 }
-/* Column >= 1024: desktop mode (in practice viewport >= 1024 + the sidebar and
+/* Column >= 1100: desktop mode (in practice viewport >= 1100 + the sidebar and
    On-this-page rail widths). */
-@container ds-content (min-width: 64rem) {
+@container ds-content (min-width: 68.75rem) {
   .ds-page .fe-header__nav {
     display: flex;
     align-items: center;
@@ -611,31 +611,9 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
   padding: 0 var(--spacing-3) var(--spacing-2);
 }
 
-.ds-search__input {
-  width: 100%;
+/* Same field as every form (.fe-input), only tighter. */
+.ds-search .ds-search__input {
   padding: var(--spacing-2) var(--spacing-3);
-  font-family: var(--font-family-body);
-  /* 16px minimum: iOS Safari zooms the page into any smaller text field on focus. */
-  font-size: var(--font-size-base);
-  color: var(--color-brand-dark);
-  background: var(--color-white);
-  border: 0.0625rem solid var(--color-theme-7);
-  border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast);
-}
-
-.ds-search__input:hover {
-  border-color: var(--color-neutral-600);
-}
-
-/* Match the documented form-input focus state (.fe-input): orange border plus
-   a soft orange glow, no outline ring. Suppress the browser default. */
-.ds-search__input:focus {
-  border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 0.1875rem
-    color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
-  outline: 0.125rem solid var(--color-brand-primary);
-  outline-offset: 0.0625rem;
 }
 
 .ds-search__results {

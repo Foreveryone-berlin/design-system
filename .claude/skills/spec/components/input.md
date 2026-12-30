@@ -17,7 +17,8 @@ with a decorative `.fe-select__icon` sibling.
 
 | State | Behaviour |
 |---|---|
-| Default | Light-grey border |
+| Default | Mid-grey border, softer grey placeholder |
+| Hover | Darker grey border |
 | Focus | Softened orange accent border + soft glow |
 | Error | `.fe-input--error` red border; stronger red on hover, focus, and press |
 | Disabled | Reduced emphasis |
