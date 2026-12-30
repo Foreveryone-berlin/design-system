@@ -65,6 +65,19 @@ for (const width of [1440, 768, 390]) {
       }
     });
 
+    test("a direct link opens its section, also when the fonts come late", async ({ page }) => {
+      await page.route(/\.woff2?(\?|$)/, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        await route.continue();
+      });
+      for (const href of ["/foundations#motion", "/components#overlays"]) {
+        await page.goto("about:blank");
+        await ready(page, href);
+        await page.evaluate(() => document.fonts.ready);
+        await expectLanding(page, sectionOf(href));
+      }
+    });
+
     test("search opens a page at its very top", async ({ page }) => {
       await ready(page, "/components#overlays");
       for (const href of ["/logo", "/logo#incorrect-usage", "/logo"]) {

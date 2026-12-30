@@ -286,3 +286,44 @@ for (const width of [1440, 1024, 768, 390]) {
     });
   }
 }
+
+test("closing the lightbox with Escape outlines the photo only for keyboard readers", async ({ page }) => {
+  await page.goto("/patterns");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  const trigger = page.locator("#slideshow-lightbox .fe-lightbox-trigger").first();
+  const outline = () => trigger.locator("img").evaluate(img => getComputedStyle(img).outlineStyle);
+
+  await trigger.click();
+  await page.locator("dialog[open] .fe-lightbox__photo").waitFor();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  expect(await outline()).toBe("none");
+
+  // A photo opened with a key keeps its outline.
+  await trigger.press("Enter");
+  await page.locator("dialog[open] .fe-lightbox__photo").waitFor();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  expect(await outline()).toBe("solid");
+});
+
+test("the lightbox fades the old photo out while the next one fades in", async ({ page }) => {
+  await page.goto("/patterns");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  await page.locator("#slideshow-lightbox .fe-lightbox-trigger").first().click();
+  const photo = page.locator("dialog[open] .fe-lightbox__photo");
+  await photo.waitFor();
+  await photo.evaluate(img => Promise.all(img.getAnimations().map(animation => animation.finished)));
+  const opacities = await page.evaluate(() => new Promise<number[]>(resolve => {
+    const seen: number[] = [];
+    const watch = () => {
+      const old = document.querySelector("dialog[open] .fe-lightbox__outgoing");
+      if (old) seen.push(Number(getComputedStyle(old).opacity));
+      if (!old && seen.length) resolve(seen);
+      else requestAnimationFrame(watch);
+    };
+    document.querySelector<HTMLButtonElement>('dialog[open] [aria-label="Next photo"]')!.click();
+    watch();
+  }));
+  expect(opacities.some(opacity => opacity > 0.2 && opacity < 0.95)).toBe(true);
+});

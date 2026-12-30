@@ -108,7 +108,7 @@ export default function Search({
         }
         aria-label="Search the design system"
         placeholder="Search…"
-        className="ds-search__input"
+        className="fe-input ds-search__input"
         value={query}
         onChange={(e) => {
           setActive(0);

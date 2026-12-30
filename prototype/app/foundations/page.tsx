@@ -777,6 +777,22 @@ export default function TokensPage() {
           </li>
         </ul>
 
+        <h3 className="ds-subsection-title">Page width and header gap</h3>
+        <ul className="ds-rule-list">
+          <li>
+            <strong>Normal pages, header and footer content:</strong>{" "}
+            <code>.fe-container</code>, up to 75rem (1200px).
+          </li>
+          <li>
+            <strong>Text pages</strong> (legal, privacy, funding):{" "}
+            <code>.fe-container.fe-container--text</code>, up to 56.25rem (900px).
+          </li>
+          <li>
+            <strong>Header to page title:</strong> <code>.fe-page-top</code>, 5rem
+            (80px) from 768px and 3rem (48px) below.
+          </li>
+        </ul>
+
         <h3 className="ds-subsection-title">QR codes</h3>
         <p className="fe-body">
           Use Charcoal on Warm White. Leave clear space inside the rounded

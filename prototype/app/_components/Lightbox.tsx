@@ -128,7 +128,7 @@ export default function Lightbox({ photos, label, children }: {
               className={i === pending ? "fe-lightbox__pending" : i === index ? "fe-lightbox__photo" : "fe-lightbox__outgoing"}
               src={photo.image} width={photo.width} height={photo.height}
               style={{ "--image-ratio": ratios[i] } as CSSProperties}
-              sizes="(max-width: 1280px) 100vw, 1280px" loading="eager"
+              sizes="(max-width: 1200px) 100vw, 1200px" loading="eager"
               alt={i === index ? photo.alt : ""} aria-hidden={i !== index}
               onAnimationEnd={i === index ? () => setPrevious(null) : undefined} />;
           })}

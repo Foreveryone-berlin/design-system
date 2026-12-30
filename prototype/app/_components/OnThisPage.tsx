@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { collectPageHeadings } from "./page-headings";
-import { landOn, settleSearchLanding } from "./search-landing";
+import { landOn, settleDirectLink, settleSearchLanding } from "./search-landing";
 
 type Heading = { id: string; text: string; level: 2 | 3 };
 
@@ -43,7 +43,10 @@ export default function OnThisPage() {
 
   // The headings are new on every page, so this runs once per navigation, after
   // heading ids exist and the compact bar above the page has taken its space.
-  useEffect(settleSearchLanding, [headings]);
+  useEffect(() => {
+    if (headings.length > 0) settleDirectLink();
+    settleSearchLanding();
+  }, [headings]);
 
   function handleClick(
     event: React.MouseEvent<HTMLAnchorElement>,

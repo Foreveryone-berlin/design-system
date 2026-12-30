@@ -209,7 +209,10 @@ ${spacingCss}
   --transition-slow: ${getTokenValue(tokens, "motion.transition.slow")};
 
   /* ── Layout ──────────────────────────────────────────────────────────── */
-  --container-max-width: 80rem;
+  --container-max-width: 75rem;
+  --container-text-width: 56.25rem;  /* 900px: legal and other text-only pages */
+  --page-top-desktop: var(--spacing-20);  /* 80px: header to page title */
+  --page-top-mobile:  var(--spacing-12);  /* 48px */
   --section-padding-y-desktop: var(--spacing-20);  /* 80px */
   --section-padding-y-mobile:  var(--spacing-12);  /* 48px */
   --section-padding-x-desktop: var(--spacing-8);

@@ -4,6 +4,26 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-30
+
+### Added
+
+- Add form error and success messages, an icon list and an external link with an arrow. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+
+### Changed
+
+- Limit pages, header and footer to 1200px, text pages to 900px, and show the menu button below 1100px. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+- Darken field borders, soften placeholders and give the search field the same style. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+
+### Removed
+
+- Remove the unused Dropdown. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+
+### Fixed
+
+- Fade the old lightbox photo out, and show the outline after Escape only to keyboard users. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+- Open direct section links at the right section. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491), [#492](https://github.com/Foreveryone-berlin/design-system/pull/492))
+
 ## [1.32.4] - 2026-12-29
 
 ### Fixed

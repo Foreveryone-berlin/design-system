@@ -26,9 +26,11 @@ Copy `prototype/public/illustrations/headline-underline.svg` alongside the page 
 | Testimonial | `.fe-testimonial` | [testimonial.md](testimonial.md) |
 | Slideshow | `.fe-testimonial-slider` | [Slide structure](testimonial.md#anatomy), with any content in each list item |
 | Input | `.fe-input` | [input.md](input.md) |
+| Form and messages | `.fe-form`, `.fe-form-message` | [form.md](form.md) |
+| Icon list | `.fe-icon-list` | [icon-list.md](icon-list.md) |
+| External link | `.fe-link-external` | [external-link.md](external-link.md) |
 | FAQ accordion | `.fe-faq-item` | [faq.md](faq.md) |
 | Header | `.fe-header` | [header.md](header.md) |
-| Dropdown | `.fe-dropdown` | [dropdown.md](dropdown.md) |
 | Popup | `.fe-popup` | [popup.md](popup.md) |
 | Lightbox | `.fe-lightbox` | [lightbox.md](lightbox.md) |
 | Footer | `.fe-footer` | [footer.md](footer.md) |
