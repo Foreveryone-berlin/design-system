@@ -26,6 +26,6 @@ track. Each slide or standalone photo has its own button.
 | Multiple photos | Use Previous, a `role="status"` position and Next. The status also names the current photo (caption, else alt text) in visually hidden text. Left and Right wrap. Set `--photo-ratio` to the current photo’s ratio and update it on each move, so the frame fits every photo; set `--frame-ratio` too only for a fixed frame. A script may set `--lightbox-chrome` to the measured caption bar height plus the content padding and gap, so a wrapping caption cannot letterbox the photo. Keep the current image visible until the next one decodes. Crossfade unless reduced motion is enabled. |
 | Single photo | Omit navigation and position. |
 | Load failure | Keep the current photo if available. Announce the failed photo and let the reader retry, navigate or close. |
-| Dismissed | Close, a backdrop click or Escape restores focus to the original preview. |
+| Dismissed | Close, a backdrop click or Escape returns focus to the preview of the photo last shown. The outline shows only when the reader opened the photo with the keyboard; otherwise add `.is-quiet` to the button until its next key press or blur. |
 
 [Working example](../../prototype/app/_components/LightboxDemo.tsx)

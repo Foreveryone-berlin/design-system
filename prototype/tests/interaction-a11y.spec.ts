@@ -382,3 +382,29 @@ test.describe("interactive accessibility", () => {
     await expect(page.locator("#main-content h1")).toHaveText("Patterns");
   });
 });
+
+test("the demo form treats input as text and sends nothing", async ({ page }) => {
+  await page.goto("/components");
+  await page.locator("#main-content[data-anchors-ready]").waitFor({ state: "attached" });
+  const section = page.locator("#form-messages");
+  const attack = '"><img src=x onerror="window.hacked=1"><script>window.hacked=1</script>';
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (request.method() !== "GET" || decodeURIComponent(request.url()).includes("hacked")) requests.push(request.url());
+  });
+
+  await section.getByRole("textbox", { name: "Name" }).fill(attack);
+  await section.getByRole("textbox", { name: "Email" }).fill("reader@example.com");
+  await section.getByRole("textbox", { name: "Message" }).fill(attack);
+  await section.getByRole("button", { name: "Send" }).click();
+  await expect(section.getByRole("status")).toHaveText("Thank you. We will get back to you soon.");
+  await expect(section.getByRole("textbox", { name: "Name" })).toHaveValue("");
+  expect(await page.evaluate(() => "hacked" in window)).toBe(false);
+  expect(requests).toEqual([]);
+  expect(new URL(page.url()).search).toBe("");
+
+  // A submit that skips the script still has nothing to send, and the browser refuses it.
+  await expect(section.locator("[name]")).toHaveCount(0);
+  const response = await page.request.get("/components");
+  expect(response.headers()["content-security-policy"]).toContain("form-action 'none'");
+});

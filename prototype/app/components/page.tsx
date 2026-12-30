@@ -7,6 +7,7 @@ import PhotoCredit from "../_components/PhotoCredit";
 import Image from "next/image";
 import { photos } from "@/content/slideshow-photos";
 import LightboxDemo from "../_components/LightboxDemo";
+import { ContactForm } from "../_components/FormDemo";
 
 export const metadata = {
   title: "Components",
@@ -259,25 +260,23 @@ export default function ComponentsPage() {
         </div>
       </section>
 
-      <section id="dropdown" className="ds-section">
-        <h3 className="ds-subsection-title">Dropdown</h3>
+      <section id="form-messages" className="ds-section">
+        <h3 className="ds-subsection-title">Form messages</h3>
         <p className="ds-section-intro">
-          Menu surface with item states: Default, Hover, Selected, and Disabled.
-          Hover and selected are shown statically here.
+          Send the empty form to see the messages. Each one names the problem
+          below its field, focus moves to the first field to correct, and the
+          message goes away as soon as the entry is right. This form is a demo:
+          nothing you type is sent or stored.
         </p>
-        <div className="fe-dropdown" role="group" aria-label="Dropdown states demo">
-          <a href="#dropdown" className="fe-dropdown-item">
-            Default item
-          </a>
-          <a href="#dropdown" className="fe-dropdown-item is-hover">
-            Hover item
-          </a>
-          <a href="#dropdown" className="fe-dropdown-item is-active" aria-current="true">
-            Selected item
-          </a>
-          <a className="fe-dropdown-item" role="link" aria-disabled="true">
-            Disabled item
-          </a>
+        <div style={{ maxWidth: "28rem" }}>
+          <ContactForm id="ds-form" />
+        </div>
+        <p className="ds-section-intro" style={{ marginBlockStart: "var(--spacing-8)" }}>
+          A message about the whole form sits below the button.
+        </p>
+        <div style={{ display: "grid", gap: "var(--spacing-3)", maxWidth: "28rem" }}>
+          <p className="fe-form-message fe-form-message--success">Thank you. We will get back to you soon.</p>
+          <p className="fe-form-message fe-form-message--error">Your message was not sent. Please try again.</p>
         </div>
       </section>
 
@@ -474,6 +473,36 @@ export default function ComponentsPage() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section id="icon-list" className="ds-section">
+        <h3 className="ds-subsection-title">Icon list</h3>
+        <p className="ds-section-intro">
+          For an address, an email and similar facts. Icons line up with the
+          first line of the text.
+        </p>
+        <ul className="fe-icon-list" role="list">
+          <li className="fe-icon-list__item">
+            <span className="fe-icon-list__icon"><FeIcon set="ui" name="location-pin" /></span>
+            <span>Venue name<br />Street and number, Berlin</span>
+          </li>
+          <li className="fe-icon-list__item">
+            <span className="fe-icon-list__icon"><FeIcon set="ui" name="mail" /></span>
+            <span>name@example.com</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="external-link" className="ds-section">
+        <h3 className="ds-subsection-title">External link</h3>
+        <p className="ds-section-intro">
+          An arrow marks a link that leaves the site, in the menu and in text.
+        </p>
+        <a className="fe-link-external" href="https://www.instagram.com/foreveryone.berlin/">
+          Instagram
+          <FeIcon set="file" name="external-link" size="sm" />
+          <span className="fe-visually-hidden">, external site</span>
+        </a>
       </section>
 
       <section id="testimonials" className="ds-section">

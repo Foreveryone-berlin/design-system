@@ -546,7 +546,7 @@
   line-height: var(--line-height-normal);
   color: var(--color-theme-2);
   background: var(--color-white);
-  border: 0.0625rem solid var(--color-light-gray);
+  border: 0.0625rem solid var(--color-neutral-400);
   border-radius: var(--radius-md);
   transition:
     border-color var(--transition-fast),
@@ -554,7 +554,8 @@
   outline: none;
 }
 .fe-input::placeholder {
-  color: var(--color-theme-4);
+  color: var(--color-neutral-500);
+  opacity: 1;
 }
 .fe-input:hover,
 .fe-input.is-hover {
@@ -636,8 +637,54 @@
   color: var(--color-brand-dark);
 }
 .fe-input-error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  margin: 0;
   font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
   color: var(--color-status-error);
+}
+/* The mark repeats the error without colour; the empty alt text keeps it silent. */
+.fe-input-error-msg::before {
+  content: "!";
+  content: "!" / "";
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--radius-circle);
+  background: var(--color-status-error);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* Form: stacked fields, one action, one message about the whole form. */
+.fe-form {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.fe-form > * {
+  margin-block: 0;
+}
+.fe-form > .fe-btn-primary {
+  justify-self: start;
+}
+.fe-form-message {
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 0.0625rem solid var(--color-status-error);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+.fe-form-message--success {
+  border-color: var(--color-status-success);
+  background: var(--color-status-success);
 }
 
 /* Section wrapper */
@@ -654,6 +701,51 @@
 .fe-container {
   max-width: var(--container-max-width);
   margin-inline: auto;
+}
+/* Legal and other text-only pages. */
+.fe-container--text {
+  max-width: var(--container-text-width);
+}
+/* First section of a page: the same gap between header and title everywhere. */
+.fe-page-top {
+  padding-block-start: var(--page-top-mobile);
+}
+@media (min-width: 768px) {
+  .fe-page-top {
+    padding-block-start: var(--page-top-desktop);
+  }
+}
+
+/* Link that leaves the site: a trailing arrow that stays on the last word. */
+.fe-link-external {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+.fe-link-external .fe-icon-glyph {
+  flex: none;
+}
+
+/* Icon list: address, email and similar facts, icon first. */
+.fe-icon-list {
+  display: grid;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fe-icon-list__item {
+  display: grid;
+  grid-template-columns: var(--spacing-6) minmax(0, 1fr);
+  gap: var(--spacing-3);
+  align-items: start;
+  line-height: var(--line-height-normal);
+}
+.fe-icon-list__icon {
+  display: grid;
+  place-items: center;
+  block-size: var(--spacing-6);
+  color: var(--color-brand-dark);
 }
 
 /* FAQ / Accordion Item: bordered card that lifts on hover; expanded when active. */
@@ -725,46 +817,6 @@
 .fe-faq-item.is-active .fe-faq-item__content {
   padding: var(--spacing-4) var(--spacing-5);
   transition: padding var(--transition-base);
-}
-
-/* Dropdown */
-.fe-dropdown {
-  background: var(--color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  padding: var(--spacing-2);
-  min-width: 12rem;
-}
-.fe-dropdown-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: var(--spacing-3) var(--spacing-4);
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-base);
-  color: var(--color-theme-2);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
-  text-decoration: none;
-}
-.fe-dropdown-item:hover,
-.fe-dropdown-item.is-hover {
-  background-color: var(--color-theme-5);
-}
-.fe-dropdown-item.is-active {
-  background-color: var(--color-blush);
-  color: var(--color-brand-dark);
-  font-weight: var(--font-weight-medium);
-}
-.fe-dropdown-item:disabled,
-.fe-dropdown-item[aria-disabled="true"] {
-  color: var(--color-theme-4);
-  cursor: not-allowed;
 }
 
 /* Joy badge: small brand pill. Pink ground with a Charcoal label (Orange is
@@ -2060,7 +2112,7 @@
   outline: none;
 }
 
-.fe-lightbox-trigger:focus-visible img {
+.fe-lightbox-trigger:focus-visible:not(.is-quiet) img {
   outline: var(--spacing-1) solid var(--color-brand-navy);
   outline-offset: calc(-1 * var(--spacing-1));
 }
@@ -2159,14 +2211,20 @@
     mix-blend-mode: plus-lighter;
   }
 
+  /* Its own name: a finished fade-in does not run again when only its direction changes. */
   .fe-lightbox__outgoing {
-    animation-direction: reverse;
+    animation-name: fe-photo-out;
   }
 }
 
 @keyframes fe-photo-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes fe-photo-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 .fe-lightbox__close {
