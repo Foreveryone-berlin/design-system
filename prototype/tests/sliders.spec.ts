@@ -299,9 +299,7 @@ test("closing the lightbox with Escape outlines the photo only for keyboard read
   await expect(trigger).toBeFocused();
   expect(await outline()).toBe("none");
 
-  // Any key brings the outline back, and a photo opened with a key keeps it.
-  await page.keyboard.press("Shift");
-  expect(await outline()).toBe("solid");
+  // A photo opened with a key keeps its outline.
   await trigger.press("Enter");
   await page.locator("dialog[open] .fe-lightbox__photo").waitFor();
   await page.keyboard.press("Escape");

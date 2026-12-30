@@ -276,7 +276,7 @@ export default function ComponentsPage() {
         </p>
         <div style={{ display: "grid", gap: "var(--spacing-3)", maxWidth: "28rem" }}>
           <p className="fe-form-message fe-form-message--success">Thank you. We will get back to you soon.</p>
-          <p className="fe-form-message fe-form-message--error">Your message was not sent. Please try again.</p>
+          <p className="fe-form-message">Your message was not sent. Please try again.</p>
         </div>
       </section>
 

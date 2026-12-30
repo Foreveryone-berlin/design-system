@@ -4,6 +4,7 @@
 
 `.fe-header` — site header bar with logo, navigation, optional CTA, and mobile
 menu. Mobile panel: `.fe-header__mobile-nav` toggled with `.is-open`.
+Below 1100px the menu button replaces the navigation and the CTA.
 
 ## Accessibility
 

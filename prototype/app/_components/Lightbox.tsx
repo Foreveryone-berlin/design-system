@@ -21,7 +21,6 @@ export default function Lightbox({ photos, label, children }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const outside = useRef(false);
-  const keyboard = useRef(false);
   const [index, setIndex] = useState<number | null>(null);
   const [pending, setPending] = useState<number | null>(null);
   const [failed, setFailed] = useState<number | null>(null);
@@ -89,12 +88,9 @@ export default function Lightbox({ photos, label, children }: {
             // The dialog hands focus back by itself to what had it on opening. Firefox
             // then scrolls the slideshow to this photo, after onClose moved it on.
             event.currentTarget.blur();
-            keyboard.current = event.detail === 0;
             setPending(i);
             dialog.current?.showModal();
-          }}
-          onKeyDown={event => event.currentTarget.classList.remove("is-quiet")}
-          onBlur={event => event.currentTarget.classList.remove("is-quiet")}>
+          }}>
           <Image src={preview?.src ?? image} alt={alt} width={preview?.width ?? width} height={preview?.height ?? height} />
         </button>
       ),
@@ -114,9 +110,6 @@ export default function Lightbox({ photos, label, children }: {
         // Scroll separately: the slide should line up at once, without a smooth scroll past the others.
         const trigger = triggers.current[current];
         trigger?.scrollIntoView({ block: "nearest", inline: "start", behavior: "instant" });
-        // Escape is a key press, so browsers would outline the photo even for a reader
-        // who opened it with a mouse or a finger. Any key brings the outline back.
-        trigger?.classList.toggle("is-quiet", !keyboard.current);
         trigger?.focus({ preventScroll: true });
       }}
       onKeyDown={event => {

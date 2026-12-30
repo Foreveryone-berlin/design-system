@@ -6,7 +6,7 @@ Use [`.fe-input`](input.md) for each field. This contract covers the form around
 |---|---|
 | Stacked fields and one button | `.fe-form` |
 | Problem with one field | `.fe-input-error-msg`, below the field |
-| Result for the whole form | `.fe-form-message` with `--success` or `--error`, below the button |
+| Result for the whole form | `.fe-form-message` for a problem, plus `--success` when sent, below the button |
 
 ## States
 
@@ -15,7 +15,7 @@ Use [`.fe-input`](input.md) for each field. This contract covers the form around
 | Submit with errors | Do not send. Show one message per field and move focus to the first one. |
 | Correcting | Check a marked field again on each change. Remove its message once the entry is right. |
 | Sent | Redirect to a thank-you page, or show `.fe-form-message--success`. |
-| Failed | Keep what the reader wrote and show `.fe-form-message--error`. |
+| Failed | Keep what the reader wrote and show `.fe-form-message`. |
 
 ## Accessibility
 

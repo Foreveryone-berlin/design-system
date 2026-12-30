@@ -156,10 +156,10 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
    viewport @media block in css/utilities.css for the prototype context only;
    the live marketing site is unaffected (it keeps the viewport breakpoint).
 
-   Base = mobile mode (column < 1024): hide desktop nav + CTA, show hamburger,
+   Base = mobile mode (column < 1100): hide desktop nav + CTA, show hamburger,
    and force the mobile nav back to `display: flex` so it can open even on a
    wide viewport whose column is still narrow (utilities.css would otherwise
-   hide it at viewport >= 1024). The base .fe-header__mobile-nav rule keeps it
+   hide it at viewport >= 1100). The base .fe-header__mobile-nav rule keeps it
    collapsed until .is-open. */
 .ds-page .fe-header__nav {
   display: none;
@@ -174,9 +174,9 @@ html[data-input="pointer"] .fe-lightbox-trigger:focus-visible img {
 .ds-page .fe-header__mobile-nav {
   display: flex;
 }
-/* Column >= 1024: desktop mode (in practice viewport >= 1024 + the sidebar and
+/* Column >= 1100: desktop mode (in practice viewport >= 1100 + the sidebar and
    On-this-page rail widths). */
-@container ds-content (min-width: 64rem) {
+@container ds-content (min-width: 68.75rem) {
   .ds-page .fe-header__nav {
     display: flex;
     align-items: center;

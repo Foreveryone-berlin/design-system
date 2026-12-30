@@ -11,7 +11,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ### Changed
 
-- Limit normal pages, header and footer content to 1200px. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491))
+- Limit normal pages, header and footer content to 1200px, and show the menu button below 1100px. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491))
 - Darken field borders, soften placeholders and give the search field the same style. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491))
 
 ### Removed
@@ -21,6 +21,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Fixed
 
 - Fade the old lightbox photo out, and show the outline after Escape only to keyboard users. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491))
+- Open direct section links at the right section. ([#491](https://github.com/Foreveryone-berlin/design-system/issues/491))
 
 ## [1.32.4] - 2026-12-29
 

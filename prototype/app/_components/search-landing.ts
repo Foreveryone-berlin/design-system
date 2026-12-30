@@ -25,6 +25,20 @@ export function landOn(hash: string, behavior: ScrollBehavior = "instant"): void
   target.focus({ preventScroll: true });
 }
 
+// The address the site was opened with. Loading the page interrupts the browser's
+// own smooth scroll to it, which then stops at the wrong section.
+let opened = typeof window === "undefined" ? "" : window.location.pathname + window.location.hash;
+
+/** Finish the browser's jump to a direct link, once, when the headings are ready. */
+export function settleDirectLink(): void {
+  const { pathname, hash } = window.location;
+  const direct = hash !== "" && opened === pathname + hash;
+  opened = "";
+  // After a reload or Back, the browser restores the reader's own position.
+  const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (direct && entry?.type === "navigate") landOn(decodeURIComponent(hash.slice(1)));
+}
+
 /** Apply the remembered target, unless the reader ended up on another page. */
 export function settleSearchLanding(): void {
   const landing = pending;
