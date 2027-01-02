@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { settledAxe } from "./axe";
 
 async function openPage(page: Page, path: string) {
   await page.goto(path);
@@ -18,11 +18,20 @@ test.describe("interactive accessibility", () => {
     await expect(dialog).toBeVisible();
     // aria-modal alone proves nothing; :modal is true only after showModal().
     expect(await dialog.evaluate((el) => el.matches(":modal"))).toBe(true);
-    await expect((await new AxeBuilder({ page }).include("dialog[open]").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("dialog[open]").analyze()).violations).toEqual([]);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(openBtn).toBeFocused();
+  });
+
+  test("popup scan waits for the fade-in to end", async ({ page }) => {
+    await openPage(page, "/components");
+    // Slow enough that a scan started right after opening reads half-faded text.
+    await page.addStyleTag({ content: ".fe-popup__content { animation-duration: 2s }" });
+    await page.getByRole("button", { name: "Open popup", exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect((await (await settledAxe(page)).include("dialog[open]").analyze()).violations).toEqual([]);
   });
 
   test("FAQ accordion syncs aria-expanded with toggle", async ({ page }) => {
@@ -32,7 +41,7 @@ test.describe("interactive accessibility", () => {
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect((await new AxeBuilder({ page }).include("#faq").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("#faq").analyze()).violations).toEqual([]);
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -61,7 +70,7 @@ test.describe("interactive accessibility", () => {
 
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#ds-mobile-nav")).toBeVisible();
-    await expect((await new AxeBuilder({ page }).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
   });
 
   test("on-this-page disclosure works below the rail breakpoint", async ({

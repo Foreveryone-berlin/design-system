@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { settledAxe } from "./axe";
 
 const routes = [
   "/",
@@ -47,7 +47,7 @@ for (const route of routes) {
     await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
 
     if (route === "/") await expect(page.locator(".ds-stats")).toHaveAttribute("data-complete", "true");
-    const results = await new AxeBuilder({ page })
+    const results = await (await settledAxe(page))
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
 
