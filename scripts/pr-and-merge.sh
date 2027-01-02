@@ -37,6 +37,18 @@ if printf '%s\n' "$FILES" | grep -qE '^(tokens/|css/)' \
   exit 1
 fi
 
+# CI rebuilds these and fails on any difference, so find it before pushing.
+GENERATED="css/custom-properties.css spec tokens/brand.json llms.txt docs/color-audit-2026.md skills dist/skills .claude/skills .agents/skills"
+echo "Rebuilding generated files..."
+npm run build > /dev/null
+# shellcheck disable=SC2086
+STALE=$(git status --porcelain -- $GENERATED)
+if [ -n "$STALE" ]; then
+  echo "Error: generated files are not committed. Commit these, then run again:"
+  printf '%s\n' "$STALE"
+  exit 1
+fi
+
 wait_and_merge() {
   local pr="$1"
   # Checks can take a few seconds to register after a push or PR create.
