@@ -25,10 +25,16 @@ for (const route of routes) {
       const joined = [...document.querySelectorAll("main p, main li, main td, main dd, main figcaption")]
         .filter((element) => !element.querySelector("p, li, pre, br, div"))
         .flatMap((element) => (element.textContent ?? "").match(/\S*[a-z)][.!?][A-Z][a-z]+ \S*/g) ?? []);
-      return { fields, joined };
+      // A block that scrolls sideways hides content on a phone. Only slideshows are meant to.
+      const sideways = [...document.querySelectorAll<HTMLElement>("main *")]
+        .filter((block) => !block.matches(".fe-testimonial-slider__viewport"))
+        .filter((block) => /auto|scroll/.test(getComputedStyle(block).overflowX) && block.scrollWidth > block.clientWidth + 1)
+        .map((block) => `${block.closest("section[id]")?.id ?? "page"}: ${block.className || block.tagName}`);
+      return { fields, joined, sideways };
     });
     expect(found.fields, "text fields below 16px").toEqual([]);
     expect(found.joined, "sentences without a space between them").toEqual([]);
+    expect(found.sideways, "blocks that scroll sideways").toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scrolling").toBe(true);
   });
 }

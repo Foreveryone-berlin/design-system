@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { settledAxe } from "./axe";
+import { stats as homeStats } from "../content/site-copy";
 
 async function openPage(page: Page, path: string) {
   await page.goto(path);
@@ -18,11 +19,20 @@ test.describe("interactive accessibility", () => {
     await expect(dialog).toBeVisible();
     // aria-modal alone proves nothing; :modal is true only after showModal().
     expect(await dialog.evaluate((el) => el.matches(":modal"))).toBe(true);
-    await expect((await new AxeBuilder({ page }).include("dialog[open]").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("dialog[open]").analyze()).violations).toEqual([]);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(openBtn).toBeFocused();
+  });
+
+  test("popup scan waits for the fade-in to end", async ({ page }) => {
+    await openPage(page, "/components");
+    // Slow enough that a scan started right after opening reads half-faded text.
+    await page.addStyleTag({ content: ".fe-popup__content { animation-duration: 2s }" });
+    await page.getByRole("button", { name: "Open popup", exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect((await (await settledAxe(page)).include("dialog[open]").analyze()).violations).toEqual([]);
   });
 
   test("FAQ accordion syncs aria-expanded with toggle", async ({ page }) => {
@@ -32,7 +42,7 @@ test.describe("interactive accessibility", () => {
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect((await new AxeBuilder({ page }).include("#faq").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("#faq").analyze()).violations).toEqual([]);
 
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -61,7 +71,7 @@ test.describe("interactive accessibility", () => {
 
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#ds-mobile-nav")).toBeVisible();
-    await expect((await new AxeBuilder({ page }).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
+    await expect((await (await settledAxe(page)).include("#ds-mobile-nav").analyze()).violations).toEqual([]);
   });
 
   test("on-this-page disclosure works below the rail breakpoint", async ({
@@ -205,7 +215,7 @@ test.describe("interactive accessibility", () => {
     await expect(hero.locator(".ds-headline-underline")).toHaveCSS("mask-image", "none");
     await expect(hero.locator(".ds-headline-underline__mark")).toBeVisible();
     await expect(hero.locator(".ds-stats")).toHaveCSS("animation-name", "none");
-    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     await expect(hero.locator(".ds-stat-value [aria-hidden]").first()).toBeHidden();
     await expect(hero.locator(".ds-stat-value .ds-visually-hidden").first()).toBeVisible();
   });
@@ -257,7 +267,7 @@ test.describe("interactive accessibility", () => {
       element.getAnimations().forEach(animation => animation.finish());
     }));
     expect(reveals).toEqual(["1000", "1100", "1110", "1111"]);
-    await expect(counters).toHaveText(["103", "28", "17", "12"]);
+    await expect(counters).toHaveText(homeStats.map((stat) => stat.value));
     for (const [name, href] of [["Color tokens", "/foundations#colors"], ["Components", "/components"], ["Patterns", "/patterns"], ["Agent skills", "/agent-skills"]]) {
       await expect(stats.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
@@ -269,7 +279,7 @@ test.describe("interactive accessibility", () => {
     const stats = page.locator(".ds-home-hero .ds-stats");
     await page.getByRole("button", { name: "Skip animation" }).click();
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     for (const label of await stats.locator(".ds-stat-label").all()) {
       await expect(label).toBeVisible();
       await expect(label).toHaveCSS("opacity", "1");
@@ -283,7 +293,7 @@ test.describe("interactive accessibility", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const stats = page.locator(".ds-home-hero .ds-stats");
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     await expect(page.getByRole("button", { name: "Skip animation", includeHidden: true })).toBeHidden();
     await expect(stats).toHaveCSS("animation-name", "none");
   });

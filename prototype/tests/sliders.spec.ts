@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { settledAxe } from "./axe";
 
 test("lightbox opens the selected slide, wraps and returns focus", async ({ page }) => {
   await page.goto("/patterns");
@@ -32,7 +32,7 @@ test("lightbox opens the selected slide, wraps and returns focus", async ({ page
   await expect(dialog.getByRole("status")).toHaveText(/^1 of 9: \S/);
   await dialog.getByRole("button", { name: "Next photo" }).click();
   await expect(dialog.getByRole("status")).toHaveText(/^2 of 9: \S/);
-  await expect((await new AxeBuilder({ page }).include(".fe-lightbox").analyze()).violations).toEqual([]);
+  await expect((await (await settledAxe(page)).include(".fe-lightbox").analyze()).violations).toEqual([]);
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(() => dialog.evaluate(element =>
     element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth
@@ -277,7 +277,7 @@ for (const width of [1440, 1024, 768, 390]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(await viewport.evaluate((e) => getComputedStyle(e).scrollBehavior)).toBe("auto");
 
-      const results = await new AxeBuilder({ page }).include(specimen.section).analyze();
+      const results = await (await settledAxe(page)).include(specimen.section).analyze();
       expect(results.violations).toEqual([]);
       await dots.first().click();
       await expect(dots.first()).toHaveAttribute("aria-current", "true");

@@ -3,6 +3,8 @@
  * Agnostic of product/marketing; for design.foreveryone.berlin.
  */
 
+import { components } from "./components";
+
 export const hero = {
   headline: "ForEveryone Design System",
   tagline:
@@ -39,7 +41,7 @@ export const story = {
 
 export const stats = [
   { label: "Color tokens", value: "103", href: "/foundations#colors" },
-  { label: "Components", value: "28", href: "/components" },
+  { label: "Components", value: String(components.length), href: "/components" },
   { label: "Patterns", value: "17", href: "/patterns" },
   { label: "Agent skills", value: "12", href: "/agent-skills" },
 ] as const;
