@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { settledAxe } from "./axe";
+import { stats as homeStats } from "../content/site-copy";
 
 async function openPage(page: Page, path: string) {
   await page.goto(path);
@@ -214,7 +215,7 @@ test.describe("interactive accessibility", () => {
     await expect(hero.locator(".ds-headline-underline")).toHaveCSS("mask-image", "none");
     await expect(hero.locator(".ds-headline-underline__mark")).toBeVisible();
     await expect(hero.locator(".ds-stats")).toHaveCSS("animation-name", "none");
-    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(hero.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     await expect(hero.locator(".ds-stat-value [aria-hidden]").first()).toBeHidden();
     await expect(hero.locator(".ds-stat-value .ds-visually-hidden").first()).toBeVisible();
   });
@@ -266,7 +267,7 @@ test.describe("interactive accessibility", () => {
       element.getAnimations().forEach(animation => animation.finish());
     }));
     expect(reveals).toEqual(["1000", "1100", "1110", "1111"]);
-    await expect(counters).toHaveText(["103", "28", "17", "12"]);
+    await expect(counters).toHaveText(homeStats.map((stat) => stat.value));
     for (const [name, href] of [["Color tokens", "/foundations#colors"], ["Components", "/components"], ["Patterns", "/patterns"], ["Agent skills", "/agent-skills"]]) {
       await expect(stats.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
@@ -278,7 +279,7 @@ test.describe("interactive accessibility", () => {
     const stats = page.locator(".ds-home-hero .ds-stats");
     await page.getByRole("button", { name: "Skip animation" }).click();
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     for (const label of await stats.locator(".ds-stat-label").all()) {
       await expect(label).toBeVisible();
       await expect(label).toHaveCSS("opacity", "1");
@@ -292,7 +293,7 @@ test.describe("interactive accessibility", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const stats = page.locator(".ds-home-hero .ds-stats");
     await expect(stats).toHaveAttribute("data-complete", "true");
-    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(["103", "28", "17", "12"]);
+    await expect(stats.locator(".ds-stat-value [aria-hidden]")).toHaveText(homeStats.map((stat) => stat.value));
     await expect(page.getByRole("button", { name: "Skip animation", includeHidden: true })).toBeHidden();
     await expect(stats).toHaveCSS("animation-name", "none");
   });

@@ -7,6 +7,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 ### Fixed
 
 - Stop the component guide for agents from linking to the removed Dropdown. ([#503](https://github.com/Foreveryone-berlin/design-system/issues/503))
+- Correct the number of components on the home page from 28 to 30. ([#504](https://github.com/Foreveryone-berlin/design-system/issues/504))
 
 ## [1.33.0] - 2026-12-30
 
