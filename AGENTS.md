@@ -183,6 +183,8 @@ curl -sI -H "Host: fe-design-system.vercel.app" https://fe-design-system.vercel.
 # expect: HTTP/2 301 and location: https://design.foreveryone.berlin/
 ```
 
+- **Update Claude Design** after the deploy is verified, when the release changes tokens, brand rules or components: bring the shared Claude project in line with the release, using [its checklist](integrations/claude-design/README.md). Skip it when only the prototype site, tests or tooling changed. The release report says "Claude Design: updated" or "not needed".
+
 See [docs/prototype-deploy.md](docs/prototype-deploy.md). This is not a published package; there is no `npm publish` step.
 
 ## Audit contract
