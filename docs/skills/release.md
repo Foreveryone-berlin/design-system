@@ -53,7 +53,10 @@ Ship a version from `develop` to `main` and tag it (e.g. v1.0.0).
      Expect `HTTP/2 301` and `location: https://design.foreveryone.berlin/`.
    - Re-fetch og tags on the official domain and run them through the Facebook Sharing Debugger and the Twitter Card Validator. Expect `og:image` 1200×630 (under 1 MB) and a non-empty `alt`.
 
-8. **Optional**
+8. **Update Claude Design**
+   - Follow the [release rule](../../AGENTS.md#release): needed when tokens, brand rules or components changed.
+
+9. **Optional**
    - Create a GitHub Release from the tag and paste in the relevant CHANGELOG section.
 
 ## Branch rules
