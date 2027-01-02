@@ -4,6 +4,10 @@ Based on [Keep a Changelog](https://keepachangelog.com/). Lead with what readers
 
 ## [Unreleased]
 
+### Fixed
+
+- Stop the component guide for agents from linking to the removed Dropdown. ([#503](https://github.com/Foreveryone-berlin/design-system/issues/503))
+
 ## [1.33.0] - 2026-12-30
 
 ### Added
